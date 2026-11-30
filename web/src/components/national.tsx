@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { CropPicture } from '@/components/picture'
+import { NationalDisasterCard } from '@/components/disaster'
 import { Skeletons, dateLabel, kg } from '@/components/ui'
 import { useApp, useData } from '@/lib/app'
 import { HEALTH, type Health } from '@/lib/types'
@@ -98,6 +99,7 @@ export function NationalHome() {
       <p className="sub">{user?.organization ?? t('জাতীয় পর্যবেক্ষণ', 'National monitoring')}</p>
 
       {alerts.length > 0 && <div className="alert-row">{alerts.map((a) => <div key={a.text} className={`notice ${a.tone}`} role="status"><span aria-hidden>⚠️</span>{a.text}</div>)}</div>}
+      <NationalDisasterCard />
 
       <div className="tiles">
         <Tile label={t('মোট বিক্রি', 'Total sales')} value={money(s.sold_value)} note={`${amount(s.sold_kg)}, ${num(s.deals)} ${t('চুক্তি', 'deals')}`} />

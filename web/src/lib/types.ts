@@ -121,3 +121,86 @@ export const HEALTH: Record<Health, { color: string; text: string; bn: string; e
   urgent: { color: '#d9443f', text: '#ad2a25', bn: 'জরুরি', en: 'Urgent' },
   unknown: { color: '#3a9db0', text: '#1d6573', bn: 'স্ক্যান হয়নি', en: 'Not scanned' },
 }
+
+/* ---------- Disaster Shield ---------- */
+
+export type DisasterType = 'flood' | 'flash_flood' | 'cyclone' | 'hailstorm' | 'drought' | 'cold_wave'
+export type DamageType = 'submerged' | 'washed_away' | 'lodging' | 'hail' | 'dried' | 'cold_injury' | 'sand_cast' | 'other'
+export type DamageStatus = 'pending' | 'approved' | 'adjusted' | 'rejected'
+
+export type DisasterEvent = {
+  id: number
+  type: DisasterType
+  type_label: Localized
+  name: string
+  districts: string[]
+  upazilas: string[]
+  starts_on: string
+  ends_on: string | null
+  status: 'suggested' | 'active' | 'closed'
+  source: string
+  note: string | null
+  declared_by: string | null
+  notified_at: string | null
+  accepts_reports: boolean
+  can_manage: boolean
+  is_demo: boolean
+  stats: { reports: number; pending: number; verified: number; verified_loss_kg: number; verified_loss_bdt: number }
+  my_fields: { id: number; name: string; village: string | null; farmer_id: number; farmer: string | null; report_id: number | null; report_status: DamageStatus | null }[]
+}
+
+export type DisasterMeta = {
+  types: Record<DisasterType, Localized>
+  damage_types: Record<DamageType, Localized & { default_pct: number }>
+}
+export type DisasterList = DisasterMeta & { events: DisasterEvent[]; can_declare: boolean }
+
+export type DamageReport = {
+  id: number
+  event_id: number
+  event: { id: number; name: string; type: DisasterType } | null
+  field: { id: number; name: string; village: string | null } | null
+  farmer: { id: number; name: string; phone?: string } | null
+  submitted_by: string | null
+  on_behalf: boolean
+  crop: string
+  crop_label: Localized
+  damage_type: DamageType
+  damage_label: Localized
+  loss_pct: number
+  area_acres: number
+  expected_kg: number
+  price_per_kg: number
+  price_source: string
+  loss_kg: number
+  loss_bdt: number
+  status: DamageStatus
+  verified_loss_pct: number | null
+  verified_loss_kg: number | null
+  verified_loss_bdt: number | null
+  reviewer: string | null
+  reviewed_at: string | null
+  review_note: string | null
+  note: string | null
+  photos: number
+  has_voice: boolean
+  district: string | null
+  upazila: string | null
+  can_verify: boolean
+  created_at: string
+}
+
+export type LossTotals = {
+  farmers: number; reports: number; pending: number; verified: number; rejected: number
+  hectares: number; verified_hectares: number; claimed_loss_kg: number; claimed_loss_bdt: number
+  verified_loss_kg: number; verified_loss_tonnes: number; verified_loss_bdt: number
+}
+export type CropLoss = Omit<LossTotals, 'farmers'> & Localized & { crop: string }
+
+export type DisasterSummary = {
+  event_id: number
+  scope: string
+  totals: LossTotals
+  districts: (LossTotals & { district: string; upazilas: (LossTotals & { upazila: string; crops: CropLoss[] })[] })[]
+  crops: CropLoss[]
+}

@@ -1,0 +1,41 @@
+/* Disaster Shield. Uses the app's tokens; nothing here overrides shared classes. */
+.ds-banner { text-decoration: none; color: inherit; }
+.ds-banner b { display: block; }
+.ds-head { display: flex; align-items: center; gap: 12px; }
+.ds-emoji { font-size: 30px; line-height: 1; flex: none; }
+.ds-events { display: grid; gap: 10px; margin-top: 14px; }
+.ds-event { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: var(--r-lg); background: var(--card); color: inherit; text-decoration: none; min-width: 0; }
+.ds-event .grow { min-width: 0; }
+.ds-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+
+.ds-fields { display: grid; gap: 10px; }
+.ds-field { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border-radius: var(--r-lg); border: 2px solid transparent; background: var(--card); font-size: 16px; text-align: left; cursor: pointer; width: 100%; }
+.ds-field.on { border-color: var(--sage); background: var(--tint); }
+.ds-field:disabled { opacity: .55; cursor: default; }
+
+.ds-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .ds-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ds-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 112px; padding: 12px 8px; border-radius: var(--r-lg); border: 2px solid transparent; background: var(--card); font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
+.ds-choice .ds-emoji { font-size: 40px; }
+.ds-choice.on { border-color: var(--sage); background: var(--tint); }
+
+.ds-pct { display: grid; gap: 8px; padding: 14px; border-radius: var(--r-lg); background: var(--card); }
+.ds-pct output { font-size: 34px; font-weight: 700; text-align: center; }
+.ds-pct input[type='range'] { width: 100%; height: 44px; accent-color: var(--sage); }
+.ds-pct .row { justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+
+.ds-photos { display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-photos img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; background: var(--tint); }
+.ds-photo { position: relative; }
+.ds-photo button { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--urgent); color: #fff; cursor: pointer; }
+
+.ds-verify { display: grid; gap: 10px; margin-top: 10px; }
+.ds-report { padding: 14px; border-radius: var(--r-lg); background: var(--card); display: grid; gap: 8px; min-width: 0; }
+.ds-report .row { gap: 10px; }
+.ds-loss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px; }
+.ds-loss b { display: block; font-size: 16px; }
+.ds-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-actions .btn { flex: 1 1 140px; }
+.ds-form { display: grid; gap: 12px; }
+.ds-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.ds-tag { display: inline-block; padding: 2px 8px; border-radius: 99px; background: var(--tint); font-size: 12px; font-weight: 600; }

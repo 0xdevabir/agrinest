@@ -9,6 +9,7 @@ import { MapStage, addLandSteps, type StageHandle } from './MapStage'
 import { TabGlyph } from './tab-icons'
 import { CropPicture, Mark, type MarkName } from './picture'
 import { CachedBadge } from './network'
+import { DisasterBanner } from './disaster'
 import { Sheet, StepBar, kg } from './ui'
 
 /** Floats under the HUD when the map data came from the offline cache. */
@@ -131,6 +132,7 @@ export function FarmHome() {
       )}
 
       <div className="hud-bottom">
+        <DisasterBanner />
         {alert && (
           <div className={`notice map-alert ${alert.level === 'high' ? 'high' : 'warn'}`} role="status">
             <button className="map-alert-open" onClick={() => { hideAlert(alert); stage.current?.open(alert.field_id) }}>
@@ -229,6 +231,7 @@ export function AgentHome() {
       )}
       {!picking && (
         <div className="hud-bottom">
+          <DisasterBanner />
           <div className="quests">
             {(data?.visit_queue ?? []).map((f) => <LandCard key={f.id} field={f} onOpen={() => stage.current?.open(f.id, 'scan')} />)}
             {data && !data.visit_queue.length && <div className="quest glass" style={{ cursor: 'default' }}><span className="icon-tile" aria-hidden><Mark name="done" /></span><b>{t('সব ভিজিট শেষ', 'All visits done')}</b></div>}

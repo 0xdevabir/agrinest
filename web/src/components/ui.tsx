@@ -106,6 +106,7 @@ const TABS: Record<Role, { href: string; icon: TabIcon; bn: string; en: string }
   officer: [
     { href: '/', icon: 'map', bn: 'এলাকা', en: 'Area' },
     { href: '/reviews', icon: 'review', bn: 'রিভিউ', en: 'Reviews' },
+    { href: '/disaster', icon: 'shield', bn: 'দুর্যোগ', en: 'Disaster' },
     { href: '/profile', icon: 'person', bn: 'প্রোফাইল', en: 'Profile' },
   ],
   admin: [
