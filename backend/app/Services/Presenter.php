@@ -112,9 +112,12 @@ class Presenter
         ];
     }
 
+    /** Everything offer() reads. Eager-load this on lists of offers to avoid a query per row. */
+    public const OFFER_RELATIONS = ['rounds.user:id,name', 'buyer:id,name,organization,buyer_type', 'farmer:id,name,district', 'listing:id,crop', 'buyPost:id,crop'];
+
     public function offer(Offer $offer, int $viewerId): array
     {
-        $offer->loadMissing('rounds.user', 'buyer', 'farmer', 'listing', 'buyPost');
+        $offer->loadMissing(self::OFFER_RELATIONS);
         $crop = $offer->listing?->crop ?? $offer->buyPost?->crop;
 
         return [
