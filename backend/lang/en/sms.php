@@ -6,6 +6,7 @@ return [
     'weather_high' => 'AgriNest alert: bad weather risk at ":field" in the next few days. Clear drains and do not spray.',
     'offer_accepted' => 'AgriNest: your :crop offer (:qty kg at Tk :price/kg) was accepted.',
     'offer_countered' => 'AgriNest: new terms on your :crop offer: :qty kg at Tk :price/kg. Reply in the app.',
+    'outbreak_nearby' => 'AgriNest alert: :disease found within :km km of your area. Check your leaves and scan if needed.',
 
     'verdicts' => [
         'healthy' => 'healthy',

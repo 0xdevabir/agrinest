@@ -95,3 +95,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/alerts', [\App\Http\Controllers\AlertController::class, 'index']);
     Route::get('/fields/{field}/ndvi', [\App\Http\Controllers\NdviController::class, 'show']);
 });
+
+// Outbreak Radar: disease clusters from verified scans, district risk forecast, farmer warnings.
+Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
+    Route::get('/outbreaks', [\App\Http\Controllers\OutbreakController::class, 'index']);
+    Route::get('/outbreaks/risk', [\App\Http\Controllers\OutbreakController::class, 'risk']);
+    Route::get('/outbreaks/nearby', [\App\Http\Controllers\OutbreakController::class, 'nearby']);
+    Route::get('/outbreaks/{outbreak}', [\App\Http\Controllers\OutbreakController::class, 'show'])->whereNumber('outbreak');
+});
