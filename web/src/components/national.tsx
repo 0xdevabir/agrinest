@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { CropPicture } from '@/components/picture'
+import { EarlyWarningPanel } from '@/components/OutbreakPanel'
 import { Skeletons, dateLabel, kg } from '@/components/ui'
 import { useApp, useData } from '@/lib/app'
 import { HEALTH, type Health } from '@/lib/types'
@@ -115,6 +116,8 @@ export function NationalHome() {
         <section className="card"><h2>{t('সাপ্তাহিক বিক্রি', 'Weekly sales')}</h2><Trend weeks={data.weeks} /></section>
         <section className="card"><h2>{t('জমির অবস্থা', 'Land health')}</h2><HealthBar health={data.health} /></section>
       </div>
+
+      <EarlyWarningPanel />
 
       <h2 className="section-title">{t('ফসল অনুযায়ী', 'By crop')}</h2>
       <div className="table-wrap card">

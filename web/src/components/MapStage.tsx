@@ -3,7 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api } from '@/lib/api'
 import { useApp } from '@/lib/app'
-import type { Field } from '@/lib/types'
+import type { Field, Outbreak } from '@/lib/types'
 import { metres } from '@/lib/landGeo'
 import { FarmMap, type MapBase, type MapHandle, type RouteLine } from './FarmMap'
 import { FieldSheet, type FieldIntent } from './FieldSheet'
@@ -29,13 +29,15 @@ type Props = {
   drawFarmer?: { id: number; name: string; village?: string | null } | null
   /** Leaves the draw step for the step before it. Without one, the flow is cancelled. */
   onDrawBack?: () => void
+  /** Outbreak Radar circles, drawn under the land. */
+  outbreaks?: { list: Outbreak[]; visible: boolean } | null
 }
 
 export function addLandSteps(t: (bn: string, en: string) => string, forFarmer: boolean) {
   return [...(forFarmer ? [t('কৃষক', 'Farmer')] : []), t('আঁকুন', 'Draw'), t('নাম', 'Name'), t('ফসল', 'Crop')]
 }
 
-export const MapStage = forwardRef<StageHandle, Props>(function MapStage({ fields, onChange, children, showFarmer, drawing: adding, onDrawingChange, drawFarmer, onDrawBack }, ref) {
+export const MapStage = forwardRef<StageHandle, Props>(function MapStage({ fields, onChange, children, showFarmer, drawing: adding, onDrawingChange, drawFarmer, onDrawBack, outbreaks }, ref) {
   const { t, num, toast, user } = useApp()
   const map = useRef<MapHandle>(null)
   const [selected, setSelected] = useState<{ id: number; intent?: FieldIntent } | null>(null)
@@ -205,6 +207,7 @@ export const MapStage = forwardRef<StageHandle, Props>(function MapStage({ field
         base={base}
         me={loc.me}
         route={routeLine}
+        outbreaks={outbreaks}
         onSelect={(f) => { map.current?.flyTo(f.lng, f.lat); setSelected({ id: f.id }) }}
       />
 

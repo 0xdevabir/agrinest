@@ -4,7 +4,9 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
-import { HEALTH, type Claim, type Field, type Health, type Localized } from '@/lib/types'
+import { HEALTH, type Claim, type Field, type Health, type Localized, type OutbreakList } from '@/lib/types'
+import { OutbreakToggle } from './OutbreakLayer'
+import { OutbreakBanner } from './OutbreakPanel'
 import { FarmerForm } from './actions'
 import { AlertBell } from './alerts'
 import { MapStage, addLandSteps, type StageHandle } from './MapStage'
@@ -140,6 +142,7 @@ export function FarmHome() {
 
       <div className="hud-bottom">
         {data?.claims?.[0] && <ClaimCard claim={data.claims[0]} more={data.claims.length - 1} onDone={reload} />}
+        <OutbreakBanner onScan={(id) => stage.current?.open(id, 'scan')} />
         {alert && (
           <div className={`notice map-alert ${alert.level === 'high' ? 'high' : 'warn'}`} role="status">
             <button className="map-alert-open" onClick={() => { hideAlert(alert); stage.current?.open(alert.field_id) }}>
@@ -322,6 +325,9 @@ export function OfficerHome() {
   const { data, cachedAt, reload } = useData<OfficerData>('/dashboard/officer')
   const stage = useRef<StageHandle>(null)
   const [filter, setFilter] = useState<Filter>('attention')
+  const radar = useData<OutbreakList>(data?.district ? `/outbreaks?district=${encodeURIComponent(data.district)}` : null)
+  const [showRadar, setShowRadar] = useState(true)
+  const outbreaks = useMemo(() => ({ list: radar.data?.outbreaks ?? [], visible: showRadar }), [radar.data, showRadar])
 
   const shown = useMemo(() => {
     const all = data?.fields ?? []
@@ -342,7 +348,7 @@ export function OfficerHome() {
 
   return (
     // The whole district stays on the map; the filter only narrows the land list.
-    <MapStage ref={stage} fields={data?.fields ?? []} onChange={reload} showFarmer>
+    <MapStage ref={stage} fields={data?.fields ?? []} onChange={reload} showFarmer outbreaks={outbreaks}>
       <div className="hud-top"><HudCached cachedAt={cachedAt} />
         <div className="glass hud-pill grow row between">
           <div className="grow">
@@ -361,6 +367,7 @@ export function OfficerHome() {
         )}
         <div className="chips" style={{ padding: '0 12px' }}>
           {chips.map((c) => <button key={c.id} className={`chip glass${filter === c.id ? ' on' : ''}`} onClick={() => setFilter(c.id)}>{c.label}</button>)}
+          <OutbreakToggle on={showRadar} onChange={setShowRadar} count={radar.data?.outbreaks.length ?? 0} />
         </div>
         <div className="quests">
           {shown.map((f) => <LandCard key={f.id} field={f} onOpen={() => stage.current?.open(f.id)} />)}

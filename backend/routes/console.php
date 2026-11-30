@@ -45,3 +45,9 @@ Schedule::command('agrinest:sync-weather')->hourly()->withoutOverlapping();
 // WS4: nightly DAM prices (Dhaka evening, after markets report) and weekly NASA POWER warm-up.
 Schedule::command('agrinest:prices:fetch')->dailyAt('21:30')->timezone('Asia/Dhaka')->withoutOverlapping(60);
 Schedule::command('agrinest:nasa-power:warm')->weekly()->withoutOverlapping()->when(fn () => (bool) config('agri.yield.use_nasa_power'));
+
+// Outbreak Radar: cluster verified scans, refresh district risk, warn nearby farmers (also runs after each verdict).
+Artisan::command('agrinest:outbreaks:detect', function (\App\Services\Outbreak\OutbreakDetector $detector) {
+    $this->info('Outbreak Radar: '.json_encode($detector->run()));
+})->purpose('Detect crop-disease outbreaks and alert nearby farmers');
+Schedule::command('agrinest:outbreaks:detect')->everyThirtyMinutes()->withoutOverlapping(10);

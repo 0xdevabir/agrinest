@@ -7,8 +7,9 @@ import { getToken } from '@/lib/api'
 import { useApp } from '@/lib/app'
 import { metres } from '@/lib/landGeo'
 import { cropSrc } from '@/components/picture'
-import { HEALTH, type Field } from '@/lib/types'
+import { HEALTH, type Field, type Outbreak } from '@/lib/types'
 import type { MyLocation } from './useMyLocation'
+import { syncOutbreakLayer } from './OutbreakLayer'
 
 export type MapHandle = {
   flyTo: (lng: number, lat: number, zoom?: number, pitch?: number) => void
@@ -28,6 +29,8 @@ type Props = {
   base?: MapBase
   me?: MyLocation | null
   route?: RouteLine | null
+  /** Outbreak Radar circles (blurred areas) and whether they are shown. */
+  outbreaks?: { list: Outbreak[]; visible: boolean } | null
 }
 
 export type MapBase = 'satellite' | 'map'
@@ -83,8 +86,8 @@ function accuracyRing([lng, lat]: number[], radius: number): GeoJSON.Polygon {
   return { type: 'Polygon', coordinates: [ring] }
 }
 
-export const FarmMap = forwardRef<MapHandle, Props>(function FarmMap({ fields, selectedId, onSelect, draw, showFarmer, base = 'satellite', me, route }, ref) {
-  const { pick, lang } = useApp()
+export const FarmMap = forwardRef<MapHandle, Props>(function FarmMap({ fields, selectedId, onSelect, draw, showFarmer, base = 'satellite', me, route, outbreaks }, ref) {
+  const { pick, lang, t, num } = useApp()
   const labelLang = useRef(lang)
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<MapLibre | null>(null)
@@ -406,6 +409,13 @@ export const FarmMap = forwardRef<MapHandle, Props>(function FarmMap({ fields, s
     if (route?.walkIn) features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: route.walkIn }, properties: { kind: 'walk' } })
     ;(m.getSource('route') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features })
   }, [route, loaded])
+
+  // Outbreak Radar areas, under the land polygons.
+  useEffect(() => {
+    const m = map.current
+    if (!loaded || !m || !outbreaks) return
+    syncOutbreakLayer(m, outbreaks.list, outbreaks.visible, t, num)
+  }, [outbreaks, loaded, t, num])
 
   // Land polygons
   useEffect(() => {
