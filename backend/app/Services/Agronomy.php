@@ -136,7 +136,10 @@ class Agronomy
         $health = ['healthy' => 1.0, 'watch' => 0.92, 'treat' => 0.8, 'urgent' => 0.65, 'unknown' => 0.95][$field->health_status] ?? 0.95;
         $weather = ['none' => 1.0, 'low' => 0.98, 'medium' => 0.95, 'high' => 0.9][$field->weather_risk] ?? 1.0;
 
-        $past = $field->cycles()->where('status', 'harvested')->where('crop', $cycle->crop)->whereNotNull('actual_yield_kg')->get();
+        // Dashboards eager-load harvested `cycles` so a list of fields costs one query, not one each.
+        $past = $field->relationLoaded('cycles')
+            ? $field->cycles->filter(fn ($c) => $c->status === 'harvested' && $c->crop === $cycle->crop && $c->actual_yield_kg !== null)->values()
+            : $field->cycles()->where('status', 'harvested')->where('crop', $cycle->crop)->whereNotNull('actual_yield_kg')->get();
         $learned = 1.0;
         if ($past->isNotEmpty()) {
             $ratio = $past->avg(fn ($c) => $c->actual_yield_kg / max(1, $baselineKg));

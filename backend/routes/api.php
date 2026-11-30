@@ -3,24 +3,34 @@
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FarmerClaimController;
 use App\Http\Controllers\FieldController;
 use App\Http\Controllers\GuidanceController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\MarketController;
 use App\Http\Controllers\OversightController;
 use App\Http\Controllers\ScanController;
+use App\Http\Middleware\RefreshTokenExpiry;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => ['status' => 'ok']);
 
+Route::get('/auth/config', [AuthController::class, 'config']);
+Route::get('/districts', [AuthController::class, 'districts']);
+
 Route::middleware('throttle:auth')->group(function () {
     Route::post('/auth/register', [AuthController::class, 'register']);
     Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/demo/{role}', [AuthController::class, 'demo'])->whereAlpha('role');
 });
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+    Route::get('/claims', [FarmerClaimController::class, 'index']);
+    Route::post('/claims/{claim}/approve', [FarmerClaimController::class, 'approve']);
+    Route::post('/claims/{claim}/decline', [FarmerClaimController::class, 'decline']);
 
     Route::get('/catalog', [DashboardController::class, 'catalog']);
     Route::get('/dashboard/farm', [DashboardController::class, 'farm']);
