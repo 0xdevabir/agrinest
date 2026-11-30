@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('agrinest:sync-weather', function (WeatherSync $weather) {
-    Field::query()->chunkById(100, fn ($fields) => $fields->each(fn ($field) => $weather->sync($field)));
-    $this->info('Weather synced for '.Field::count().' fields.');
-})->purpose('Refresh Atlas weather and risk for every field');
+    $counts = $weather->syncAll((int) config('services.weather_breaker.sync_budget', 1500));
+    $this->info("Weather: {$counts['synced']} synced, {$counts['failed']} failed, {$counts['skipped']} skipped (time budget).");
+})->purpose('Refresh weather (Atlas, then Open-Meteo) and risk for every field');
 
 // Government accounts are never self-registered; this is how they are created.
 Artisan::command('agrinest:provision {role : admin, officer or agent} {phone} {name} {--district=} {--organization=}', function () {
@@ -41,3 +41,7 @@ Artisan::command('agrinest:provision {role : admin, officer or agent} {phone} {n
 })->purpose('Create an admin, officer or agent account');
 
 Schedule::command('agrinest:sync-weather')->hourly()->withoutOverlapping();
+
+// WS4: nightly DAM prices (Dhaka evening, after markets report) and weekly NASA POWER warm-up.
+Schedule::command('agrinest:prices:fetch')->dailyAt('21:30')->timezone('Asia/Dhaka')->withoutOverlapping(60);
+Schedule::command('agrinest:nasa-power:warm')->weekly()->withoutOverlapping()->when(fn () => (bool) config('agri.yield.use_nasa_power'));

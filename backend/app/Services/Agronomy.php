@@ -145,6 +145,10 @@ class Agronomy
         }
 
         $mid = $baselineKg * $health * $weather * $learned;
+        // Season heat stress from NASA POWER (cache only). Off by default, so default numbers are unchanged.
+        if (config('agri.yield.use_nasa_power')) {
+            $mid *= app(NasaPowerClient::class)->yieldFactor($field->lat, $field->lng);
+        }
         $spread = max(0.08, 0.25 - 0.05 * $past->count());
 
         return [

@@ -25,7 +25,10 @@ class AtlasClient
         }
 
         try {
-            $response = $this->http()->get('/v1/weather/forecast', ['lat' => $lat, 'lng' => $lng]);
+            // Retry only dropped connections; WeatherSync falls back to Open-Meteo if this still fails.
+            $response = $this->http()
+                ->retry(2, fn (int $attempt) => 300 * $attempt, fn ($e) => $e instanceof ConnectionException, throw: false)
+                ->get('/v1/weather/forecast', ['lat' => $lat, 'lng' => $lng]);
         } catch (ConnectionException) {
             return null;
         }

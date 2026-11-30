@@ -1,0 +1,1801 @@
+price_date,commodity,variety,district,market,unit,wholesale_min,wholesale_max,retail_min,retail_max,source
+2026-10-01,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.14,29.29,33.21,35.73,seed_demo
+2026-10-02,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.32,29.48,33.42,35.97,seed_demo
+2026-10-03,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.29,29.44,33.38,35.92,seed_demo
+2026-10-04,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.51,29.67,33.64,36.2,seed_demo
+2026-10-05,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.18,29.33,33.25,35.78,seed_demo
+2026-10-06,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,27.95,29.09,32.98,35.49,seed_demo
+2026-10-07,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28,29.14,33.04,35.55,seed_demo
+2026-10-08,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.09,29.23,33.15,35.66,seed_demo
+2026-10-09,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,27.83,28.96,32.84,35.33,seed_demo
+2026-10-10,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.34,29.49,33.44,35.98,seed_demo
+2026-10-11,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.14,29.29,33.21,35.73,seed_demo
+2026-10-12,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,27.81,28.94,32.82,35.31,seed_demo
+2026-10-13,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,27.84,28.97,32.85,35.34,seed_demo
+2026-10-14,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.41,29.57,33.52,36.08,seed_demo
+2026-10-15,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.15,29.3,33.22,35.75,seed_demo
+2026-10-16,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.04,29.18,33.09,35.6,seed_demo
+2026-10-17,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.14,29.28,33.21,35.72,seed_demo
+2026-10-18,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.15,29.3,33.22,35.75,seed_demo
+2026-10-19,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.56,29.73,33.7,36.27,seed_demo
+2026-10-20,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.27,29.42,33.36,35.89,seed_demo
+2026-10-21,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.16,29.3,33.23,35.75,seed_demo
+2026-10-22,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.67,29.84,33.83,36.4,seed_demo
+2026-10-23,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.07,30.26,34.3,36.92,seed_demo
+2026-10-24,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.66,29.83,33.82,36.39,seed_demo
+2026-10-25,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.19,30.39,34.44,37.08,seed_demo
+2026-10-26,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.18,30.37,34.43,37.05,seed_demo
+2026-10-27,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.76,29.94,33.94,36.53,seed_demo
+2026-10-28,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,28.96,30.14,34.17,36.77,seed_demo
+2026-10-29,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.25,30.44,34.52,37.14,seed_demo
+2026-10-30,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.68,30.89,35.02,37.69,seed_demo
+2026-10-31,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.49,30.69,34.8,37.44,seed_demo
+2026-11-01,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.39,30.59,34.68,37.32,seed_demo
+2026-11-02,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.04,31.27,35.45,38.15,seed_demo
+2026-11-03,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.98,31.2,35.38,38.06,seed_demo
+2026-11-04,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.85,31.07,35.22,37.91,seed_demo
+2026-11-05,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.99,31.22,35.39,38.09,seed_demo
+2026-11-06,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.33,31.57,35.79,38.52,seed_demo
+2026-11-07,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.86,31.08,35.23,37.92,seed_demo
+2026-11-08,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.55,31.8,36.05,38.8,seed_demo
+2026-11-09,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.28,31.51,35.73,38.44,seed_demo
+2026-11-10,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.39,31.63,35.86,38.59,seed_demo
+2026-11-11,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.6,31.85,36.11,38.86,seed_demo
+2026-11-12,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.42,31.66,35.9,38.63,seed_demo
+2026-11-13,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.37,31.61,35.84,38.56,seed_demo
+2026-11-14,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.2,31.43,35.64,38.34,seed_demo
+2026-11-15,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.3,31.53,35.75,38.47,seed_demo
+2026-11-16,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.75,32,36.29,39.04,seed_demo
+2026-11-17,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.87,32.13,36.43,39.2,seed_demo
+2026-11-18,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.43,31.67,35.91,38.64,seed_demo
+2026-11-19,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.29,31.52,35.74,38.45,seed_demo
+2026-11-20,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.64,31.89,36.16,38.91,seed_demo
+2026-11-21,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.41,31.66,35.88,38.63,seed_demo
+2026-11-22,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.62,31.87,36.13,38.88,seed_demo
+2026-11-23,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.6,31.85,36.11,38.86,seed_demo
+2026-11-24,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.07,31.3,35.48,38.19,seed_demo
+2026-11-25,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.53,31.77,36.03,38.76,seed_demo
+2026-11-26,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.14,31.37,35.57,38.27,seed_demo
+2026-11-27,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.86,31.07,35.23,37.91,seed_demo
+2026-11-28,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,29.88,31.1,35.26,37.94,seed_demo
+2026-11-29,rice,"ধান (মোটা, আমন)",Mymensingh,"Mymensingh sadar (seed)",kg,30.04,31.26,35.45,38.14,seed_demo
+2026-10-01,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.58,25.58,29,31.21,seed_demo
+2026-10-02,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.24,26.27,29.78,32.05,seed_demo
+2026-10-03,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.8,25.82,29.26,31.5,seed_demo
+2026-10-04,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.8,25.82,29.26,31.5,seed_demo
+2026-10-05,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.62,25.62,29.05,31.26,seed_demo
+2026-10-06,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.03,26.05,29.54,31.78,seed_demo
+2026-10-07,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.05,26.07,29.56,31.81,seed_demo
+2026-10-08,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.74,25.75,29.19,31.42,seed_demo
+2026-10-09,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.53,26.57,30.13,32.42,seed_demo
+2026-10-10,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.48,26.52,30.07,32.35,seed_demo
+2026-10-11,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.35,26.38,29.91,32.18,seed_demo
+2026-10-12,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.84,25.85,29.31,31.54,seed_demo
+2026-10-13,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.98,26,29.48,31.72,seed_demo
+2026-10-14,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.93,25.94,29.42,31.65,seed_demo
+2026-10-15,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.04,26.06,29.55,31.79,seed_demo
+2026-10-16,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,25.36,26.39,29.92,32.2,seed_demo
+2026-10-17,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.48,25.48,28.89,31.09,seed_demo
+2026-10-18,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.8,25.81,29.26,31.49,seed_demo
+2026-10-19,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.68,25.68,29.12,31.33,seed_demo
+2026-10-20,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.65,25.66,29.09,31.31,seed_demo
+2026-10-21,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.43,25.42,28.83,31.01,seed_demo
+2026-10-22,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,24.4,25.4,28.79,30.99,seed_demo
+2026-10-23,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.73,24.69,28,30.12,seed_demo
+2026-10-24,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.98,24.96,28.3,30.45,seed_demo
+2026-10-25,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.93,24.9,28.24,30.38,seed_demo
+2026-10-26,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.42,24.38,27.64,29.74,seed_demo
+2026-10-27,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.41,24.36,27.62,29.72,seed_demo
+2026-10-28,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.56,24.52,27.8,29.91,seed_demo
+2026-10-29,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.08,24.02,27.23,29.3,seed_demo
+2026-10-30,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.71,23.64,26.8,28.84,seed_demo
+2026-10-31,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,23.38,24.33,27.59,29.68,seed_demo
+2026-11-01,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.74,23.67,26.83,28.88,seed_demo
+2026-11-02,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.64,23.57,26.72,28.76,seed_demo
+2026-11-03,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.93,23.87,27.06,29.12,seed_demo
+2026-11-04,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.55,23.47,26.61,28.63,seed_demo
+2026-11-05,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.99,22.89,25.95,27.93,seed_demo
+2026-11-06,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.74,22.62,25.65,27.6,seed_demo
+2026-11-07,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.71,22.6,25.62,27.57,seed_demo
+2026-11-08,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.57,23.49,26.63,28.66,seed_demo
+2026-11-09,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.53,22.41,25.41,27.34,seed_demo
+2026-11-10,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.42,22.29,25.28,27.19,seed_demo
+2026-11-11,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.28,23.19,26.29,28.29,seed_demo
+2026-11-12,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.26,22.12,25.09,26.99,seed_demo
+2026-11-13,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.6,22.49,25.49,27.44,seed_demo
+2026-11-14,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.65,22.53,25.55,27.49,seed_demo
+2026-11-15,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.88,22.77,25.82,27.78,seed_demo
+2026-11-16,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.2,23.11,26.2,28.19,seed_demo
+2026-11-17,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.31,22.18,25.15,27.06,seed_demo
+2026-11-18,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.24,22.11,25.06,26.97,seed_demo
+2026-11-19,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.95,22.84,25.9,27.86,seed_demo
+2026-11-20,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.51,22.39,25.38,27.32,seed_demo
+2026-11-21,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.86,22.75,25.79,27.76,seed_demo
+2026-11-22,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.37,22.24,25.22,27.13,seed_demo
+2026-11-23,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.68,22.56,25.58,27.52,seed_demo
+2026-11-24,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.1,23,26.08,28.06,seed_demo
+2026-11-25,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.54,22.42,25.42,27.35,seed_demo
+2026-11-26,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.64,22.52,25.54,27.47,seed_demo
+2026-11-27,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.66,22.54,25.56,27.5,seed_demo
+2026-11-28,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,22.4,23.31,26.43,28.44,seed_demo
+2026-11-29,potato,"আলু (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,21.85,22.75,25.78,27.76,seed_demo
+2026-10-01,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,55.87,58.15,65.93,70.94,seed_demo
+2026-10-02,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,55.86,58.14,65.91,70.93,seed_demo
+2026-10-03,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.9,59.22,67.14,72.25,seed_demo
+2026-10-04,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.13,60.51,68.59,73.82,seed_demo
+2026-10-05,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.6,58.91,66.79,71.87,seed_demo
+2026-10-06,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.28,59.62,67.59,72.74,seed_demo
+2026-10-07,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.03,60.4,68.48,73.69,seed_demo
+2026-10-08,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.89,61.3,69.49,74.79,seed_demo
+2026-10-09,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,59.78,62.22,70.54,75.91,seed_demo
+2026-10-10,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.71,61.1,69.28,74.54,seed_demo
+2026-10-11,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.09,60.46,68.55,73.76,seed_demo
+2026-10-12,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.19,60.57,68.66,73.9,seed_demo
+2026-10-13,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,59.34,61.77,70.02,75.36,seed_demo
+2026-10-14,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.59,60.98,69.14,74.4,seed_demo
+2026-10-15,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.45,59.8,67.79,72.96,seed_demo
+2026-10-16,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.45,59.8,67.79,72.96,seed_demo
+2026-10-17,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.03,60.4,68.48,73.69,seed_demo
+2026-10-18,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.83,61.23,69.42,74.7,seed_demo
+2026-10-19,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.99,61.4,69.61,74.91,seed_demo
+2026-10-20,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.01,60.38,68.45,73.66,seed_demo
+2026-10-21,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.94,59.26,67.19,72.3,seed_demo
+2026-10-22,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.32,58.62,66.46,71.52,seed_demo
+2026-10-23,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.17,60.54,68.64,73.86,seed_demo
+2026-10-24,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.35,59.69,67.67,72.82,seed_demo
+2026-10-25,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.13,58.42,66.23,71.27,seed_demo
+2026-10-26,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.07,58.36,66.16,71.2,seed_demo
+2026-10-27,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.68,60.03,68.06,73.24,seed_demo
+2026-10-28,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.18,58.47,66.29,71.33,seed_demo
+2026-10-29,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.11,59.44,67.39,72.52,seed_demo
+2026-10-30,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,55.4,57.66,65.37,70.35,seed_demo
+2026-10-31,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.73,59.04,66.94,72.03,seed_demo
+2026-11-01,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,55.17,57.43,65.1,70.06,seed_demo
+2026-11-02,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.41,58.72,66.56,71.64,seed_demo
+2026-11-03,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.41,58.71,66.56,71.63,seed_demo
+2026-11-04,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.06,60.43,68.51,73.72,seed_demo
+2026-11-05,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.32,58.62,66.46,71.52,seed_demo
+2026-11-06,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,55.74,58.01,65.77,70.77,seed_demo
+2026-11-07,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.11,60.48,68.57,73.79,seed_demo
+2026-11-08,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.25,59.59,67.55,72.7,seed_demo
+2026-11-09,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,56.69,59.01,66.89,71.99,seed_demo
+2026-11-10,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.16,59.49,67.45,72.58,seed_demo
+2026-11-11,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.54,60.93,69.08,74.33,seed_demo
+2026-11-12,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,59.07,61.48,69.7,75.01,seed_demo
+2026-11-13,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,57.38,59.72,67.71,72.86,seed_demo
+2026-11-14,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,60.1,62.56,70.92,76.32,seed_demo
+2026-11-15,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,60.56,63.03,71.46,76.9,seed_demo
+2026-11-16,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,58.29,60.67,68.78,74.02,seed_demo
+2026-11-17,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,61.03,63.52,72.02,77.49,seed_demo
+2026-11-18,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,59.6,62.04,70.33,75.69,seed_demo
+2026-11-19,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,61.93,64.46,73.08,78.64,seed_demo
+2026-11-20,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,62.17,64.71,73.36,78.95,seed_demo
+2026-11-21,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,61.65,64.16,72.75,78.28,seed_demo
+2026-11-22,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,60.89,63.37,71.85,77.31,seed_demo
+2026-11-23,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,62.05,64.58,73.22,78.79,seed_demo
+2026-11-24,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,62.13,64.66,73.31,78.89,seed_demo
+2026-11-25,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,64.14,66.76,75.69,81.45,seed_demo
+2026-11-26,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,63.49,66.08,74.92,80.62,seed_demo
+2026-11-27,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,62.34,64.89,73.56,79.17,seed_demo
+2026-11-28,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,64.31,66.94,75.89,81.67,seed_demo
+2026-11-29,onion,"পেঁয়াজ (দেশী)",Mymensingh,"Mymensingh sadar (seed)",kg,64.73,67.37,76.38,82.19,seed_demo
+2026-10-01,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,146.67,152.66,173.07,186.25,seed_demo
+2026-10-02,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,143.46,149.32,169.28,182.17,seed_demo
+2026-10-03,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,146.99,152.99,173.45,186.65,seed_demo
+2026-10-04,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,140.01,145.72,165.21,177.78,seed_demo
+2026-10-05,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,135.46,140.99,159.84,172.01,seed_demo
+2026-10-06,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,136.95,142.54,161.6,173.9,seed_demo
+2026-10-07,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,131.04,136.38,154.63,166.38,seed_demo
+2026-10-08,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,125.79,130.92,148.43,159.72,seed_demo
+2026-10-09,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,129.75,135.04,153.11,164.75,seed_demo
+2026-10-10,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,133.73,139.18,157.8,169.8,seed_demo
+2026-10-11,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,135.77,141.31,160.21,172.4,seed_demo
+2026-10-12,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,124.09,129.16,146.43,157.58,seed_demo
+2026-10-13,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,123.28,128.31,145.47,156.54,seed_demo
+2026-10-14,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,125.43,130.55,148.01,159.27,seed_demo
+2026-10-15,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,123.95,129,146.26,157.38,seed_demo
+2026-10-16,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,128.4,133.64,151.51,163.04,seed_demo
+2026-10-17,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,123.91,128.97,146.21,157.34,seed_demo
+2026-10-18,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,126.74,131.91,149.55,160.93,seed_demo
+2026-10-19,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,124.11,129.18,146.45,157.6,seed_demo
+2026-10-20,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,119.99,124.89,141.59,152.37,seed_demo
+2026-10-21,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,127.9,133.12,150.92,162.41,seed_demo
+2026-10-22,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,128.83,134.09,152.02,163.59,seed_demo
+2026-10-23,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,121.02,125.96,142.8,153.67,seed_demo
+2026-10-24,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,117.69,122.49,138.87,149.44,seed_demo
+2026-10-25,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,123.02,128.04,145.16,156.21,seed_demo
+2026-10-26,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,131.28,136.64,154.91,166.7,seed_demo
+2026-10-27,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,126.64,131.81,149.44,160.81,seed_demo
+2026-10-28,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,130.92,136.27,154.49,166.25,seed_demo
+2026-10-29,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,120.22,125.13,141.86,152.66,seed_demo
+2026-10-30,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,131.48,136.85,155.15,166.96,seed_demo
+2026-10-31,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,125.06,130.16,147.57,158.8,seed_demo
+2026-11-01,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,137.21,142.81,161.91,174.23,seed_demo
+2026-11-02,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,129.74,135.04,153.09,164.75,seed_demo
+2026-11-03,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,125.9,131.04,148.56,159.87,seed_demo
+2026-11-04,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,129.86,135.16,153.23,164.9,seed_demo
+2026-11-05,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,141.44,147.21,166.9,179.6,seed_demo
+2026-11-06,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,142.98,148.81,168.72,181.55,seed_demo
+2026-11-07,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,143.44,149.29,169.26,182.13,seed_demo
+2026-11-08,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,138.39,144.04,163.3,175.73,seed_demo
+2026-11-09,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,146.22,152.19,172.54,185.67,seed_demo
+2026-11-10,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,136.27,141.83,160.8,173.03,seed_demo
+2026-11-11,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,139.41,145.1,164.5,177.02,seed_demo
+2026-11-12,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,133.11,138.54,157.07,169.02,seed_demo
+2026-11-13,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,143.75,149.62,169.63,182.54,seed_demo
+2026-11-14,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,135.22,140.74,159.56,171.7,seed_demo
+2026-11-15,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,146.12,152.09,172.42,185.55,seed_demo
+2026-11-16,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,133.97,139.44,158.08,170.12,seed_demo
+2026-11-17,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,132.89,138.31,156.81,168.74,seed_demo
+2026-11-18,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,132.71,138.12,156.6,168.51,seed_demo
+2026-11-19,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,140.64,146.38,165.96,178.58,seed_demo
+2026-11-20,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,139.29,144.98,164.36,176.88,seed_demo
+2026-11-21,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,137.04,142.63,161.71,174.01,seed_demo
+2026-11-22,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,127.41,132.61,150.34,161.78,seed_demo
+2026-11-23,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,132.95,138.37,156.88,168.81,seed_demo
+2026-11-24,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,126.96,132.14,149.81,161.21,seed_demo
+2026-11-25,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,126.13,131.28,148.83,160.16,seed_demo
+2026-11-26,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,120.88,125.81,142.64,153.49,seed_demo
+2026-11-27,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,117.09,121.87,138.17,148.68,seed_demo
+2026-11-28,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,116.98,121.75,138.04,148.54,seed_demo
+2026-11-29,chilli,"কাঁচা মরিচ",Mymensingh,"Mymensingh sadar (seed)",kg,113.73,118.37,134.2,144.41,seed_demo
+2026-10-01,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,2980.23,3101.87,3516.67,3784.28,seed_demo
+2026-10-02,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,2955.41,3076.04,3487.38,3752.77,seed_demo
+2026-10-03,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,2970.84,3092.1,3505.59,3772.36,seed_demo
+2026-10-04,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,2974.42,3095.83,3509.82,3776.91,seed_demo
+2026-10-05,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3007.23,3129.97,3548.53,3818.56,seed_demo
+2026-10-06,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,2970.37,3091.61,3505.04,3771.76,seed_demo
+2026-10-07,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3030.01,3153.69,3575.41,3847.5,seed_demo
+2026-10-08,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,2981.55,3103.25,3518.23,3785.96,seed_demo
+2026-10-09,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3023.43,3146.84,3567.65,3839.14,seed_demo
+2026-10-10,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3027.85,3151.44,3572.86,3844.76,seed_demo
+2026-10-11,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3042.68,3166.87,3590.36,3863.58,seed_demo
+2026-10-12,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3015.75,3138.85,3558.59,3829.4,seed_demo
+2026-10-13,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3018.51,3141.71,3561.84,3832.89,seed_demo
+2026-10-14,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3044.41,3168.67,3592.4,3865.78,seed_demo
+2026-10-15,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3016.95,3140.09,3560,3830.91,seed_demo
+2026-10-16,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3069.15,3194.42,3621.6,3897.19,seed_demo
+2026-10-17,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3032.11,3155.87,3577.89,3850.16,seed_demo
+2026-10-18,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3100.42,3226.97,3658.5,3936.9,seed_demo
+2026-10-19,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3094.92,3221.24,3652.01,3929.91,seed_demo
+2026-10-20,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3120.48,3247.84,3682.17,3962.36,seed_demo
+2026-10-21,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3122.26,3249.7,3684.27,3964.63,seed_demo
+2026-10-22,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3134.79,3262.74,3699.05,3980.54,seed_demo
+2026-10-23,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3084.24,3210.13,3639.4,3916.36,seed_demo
+2026-10-24,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3096.41,3222.79,3653.76,3931.8,seed_demo
+2026-10-25,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3148.78,3277.31,3715.56,3998.32,seed_demo
+2026-10-26,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3103.68,3230.36,3662.34,3941.04,seed_demo
+2026-10-27,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3112.75,3239.8,3673.04,3952.56,seed_demo
+2026-10-28,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3167.59,3296.88,3737.76,4022.19,seed_demo
+2026-10-29,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3161.71,3290.76,3730.82,4014.73,seed_demo
+2026-10-30,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3133.1,3260.98,3697.06,3978.4,seed_demo
+2026-10-31,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3148.66,3277.18,3715.42,3998.16,seed_demo
+2026-11-01,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3152.12,3280.77,3719.5,4002.54,seed_demo
+2026-11-02,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3172.36,3301.84,3743.38,4028.24,seed_demo
+2026-11-03,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3139.44,3267.58,3704.54,3986.45,seed_demo
+2026-11-04,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3179.6,3309.38,3751.93,4037.44,seed_demo
+2026-11-05,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3146.49,3274.91,3712.86,3995.39,seed_demo
+2026-11-06,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3147.74,3276.22,3714.33,3996.99,seed_demo
+2026-11-07,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3180.73,3310.55,3753.26,4038.87,seed_demo
+2026-11-08,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3167.56,3296.85,3737.72,4022.16,seed_demo
+2026-11-09,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3164.57,3293.73,3734.19,4018.35,seed_demo
+2026-11-10,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3135.3,3263.27,3699.65,3981.19,seed_demo
+2026-11-11,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3127.73,3255.4,3690.72,3971.59,seed_demo
+2026-11-12,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3166.66,3295.91,3736.66,4021.01,seed_demo
+2026-11-13,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3122.49,3249.94,3684.54,3964.93,seed_demo
+2026-11-14,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3097.58,3224.01,3655.14,3933.29,seed_demo
+2026-11-15,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3110.64,3237.6,3670.56,3949.87,seed_demo
+2026-11-16,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3155.28,3284.07,3723.23,4006.57,seed_demo
+2026-11-17,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3110.67,3237.64,3670.59,3949.92,seed_demo
+2026-11-18,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3081.45,3207.22,3636.11,3912.81,seed_demo
+2026-11-19,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3119.78,3247.12,3681.34,3961.49,seed_demo
+2026-11-20,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3112.44,3239.47,3672.68,3952.15,seed_demo
+2026-11-21,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3097.11,3223.52,3654.59,3932.69,seed_demo
+2026-11-22,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3110.38,3237.34,3670.25,3949.55,seed_demo
+2026-11-23,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3115.42,3242.58,3676.2,3955.95,seed_demo
+2026-11-24,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3086.03,3211.99,3641.52,3918.63,seed_demo
+2026-11-25,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3067.89,3193.11,3620.11,3895.59,seed_demo
+2026-11-26,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3065.23,3190.34,3616.97,3892.21,seed_demo
+2026-11-27,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3063.24,3188.27,3614.62,3889.69,seed_demo
+2026-11-28,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3069.91,3195.22,3622.49,3898.17,seed_demo
+2026-11-29,jute,"পাট (তোষা)",Mymensingh,"Mymensingh sadar (seed)",maund,3059.04,3183.9,3609.67,3884.36,seed_demo
+2026-10-01,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.28,98.12,111.25,119.71,seed_demo
+2026-10-02,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.94,96.73,109.67,118.01,seed_demo
+2026-10-03,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.52,97.34,110.35,118.75,seed_demo
+2026-10-04,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.46,97.28,110.28,118.68,seed_demo
+2026-10-05,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.58,97.39,110.42,118.82,seed_demo
+2026-10-06,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.84,96.63,109.55,117.89,seed_demo
+2026-10-07,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.1,95.86,108.68,116.95,seed_demo
+2026-10-08,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.18,95.94,108.77,117.05,seed_demo
+2026-10-09,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.06,96.85,109.81,118.16,seed_demo
+2026-10-10,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.77,95.52,108.29,116.53,seed_demo
+2026-10-11,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.12,95.88,108.7,116.97,seed_demo
+2026-10-12,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.68,96.46,109.36,117.68,seed_demo
+2026-10-13,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.23,96,108.83,117.12,seed_demo
+2026-10-14,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.69,95.43,108.19,116.42,seed_demo
+2026-10-15,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.65,95.39,108.15,116.38,seed_demo
+2026-10-16,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.76,95.51,108.28,116.52,seed_demo
+2026-10-17,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.75,96.54,109.45,117.78,seed_demo
+2026-10-18,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.73,96.52,109.42,117.75,seed_demo
+2026-10-19,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.4,96.17,109.03,117.33,seed_demo
+2026-10-20,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.52,95.26,107.99,116.22,seed_demo
+2026-10-21,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.69,96.47,109.37,117.69,seed_demo
+2026-10-22,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.63,95.37,108.12,116.35,seed_demo
+2026-10-23,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.67,96.45,109.35,117.67,seed_demo
+2026-10-24,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,91.95,95.7,108.5,116.75,seed_demo
+2026-10-25,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.12,96.92,109.88,118.24,seed_demo
+2026-10-26,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.15,96.95,109.92,118.28,seed_demo
+2026-10-27,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.02,96.82,109.76,118.12,seed_demo
+2026-10-28,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.39,96.16,109.02,117.32,seed_demo
+2026-10-29,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,92.65,96.43,109.33,117.64,seed_demo
+2026-10-30,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93,96.8,109.74,118.1,seed_demo
+2026-10-31,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.02,96.82,109.76,118.12,seed_demo
+2026-11-01,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.26,98.1,111.23,119.68,seed_demo
+2026-11-02,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.95,97.79,110.86,119.3,seed_demo
+2026-11-03,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.9,97.73,110.8,119.23,seed_demo
+2026-11-04,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.53,97.35,110.37,118.77,seed_demo
+2026-11-05,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.74,98.6,111.79,120.29,seed_demo
+2026-11-06,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,93.95,97.79,110.86,119.3,seed_demo
+2026-11-07,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.68,98.55,111.72,120.23,seed_demo
+2026-11-08,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.55,98.41,111.57,120.06,seed_demo
+2026-11-09,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.96,98.83,112.05,120.57,seed_demo
+2026-11-10,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.8,99.71,113.04,121.65,seed_demo
+2026-11-11,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.37,99.26,112.54,121.1,seed_demo
+2026-11-12,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.67,99.58,112.89,121.49,seed_demo
+2026-11-13,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.99,99.91,113.27,121.89,seed_demo
+2026-11-14,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.07,98.95,112.18,120.72,seed_demo
+2026-11-15,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.97,98.85,112.06,120.6,seed_demo
+2026-11-16,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.99,98.87,112.09,120.62,seed_demo
+2026-11-17,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.18,99.07,112.31,120.87,seed_demo
+2026-11-18,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.85,99.77,113.1,121.72,seed_demo
+2026-11-19,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.64,99.55,112.86,121.45,seed_demo
+2026-11-20,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.15,99.04,112.28,120.83,seed_demo
+2026-11-21,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,96.03,99.94,113.32,121.93,seed_demo
+2026-11-22,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.77,98.64,111.83,120.34,seed_demo
+2026-11-23,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.63,99.54,112.84,121.44,seed_demo
+2026-11-24,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95,98.88,112.1,120.63,seed_demo
+2026-11-25,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95,98.88,112.1,120.63,seed_demo
+2026-11-26,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.28,98.13,111.25,119.72,seed_demo
+2026-11-27,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,95.37,99.26,112.54,121.1,seed_demo
+2026-11-28,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.83,98.7,111.9,120.41,seed_demo
+2026-11-29,lentil,"মসুর ডাল (মোটা)",Mymensingh,"Mymensingh sadar (seed)",kg,94.71,98.58,111.76,120.27,seed_demo
+2026-10-01,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.46,31.7,35.94,38.67,seed_demo
+2026-10-02,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.29,31.52,35.74,38.45,seed_demo
+2026-10-03,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.21,31.45,35.65,38.37,seed_demo
+2026-10-04,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.28,31.51,35.73,38.44,seed_demo
+2026-10-05,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.42,31.66,35.9,38.63,seed_demo
+2026-10-06,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.47,31.71,35.95,38.69,seed_demo
+2026-10-07,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,29.86,31.08,35.23,37.92,seed_demo
+2026-10-08,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.38,31.63,35.85,38.59,seed_demo
+2026-10-09,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.53,31.77,36.03,38.76,seed_demo
+2026-10-10,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.23,31.47,35.67,38.39,seed_demo
+2026-10-11,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.54,31.79,36.04,38.78,seed_demo
+2026-10-12,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.39,31.63,35.86,38.59,seed_demo
+2026-10-13,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.89,32.15,36.45,39.22,seed_demo
+2026-10-14,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.81,32.07,36.36,39.13,seed_demo
+2026-10-15,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.8,32.06,36.34,39.11,seed_demo
+2026-10-16,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,30.63,31.88,36.14,38.89,seed_demo
+2026-10-17,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.43,32.71,37.09,39.91,seed_demo
+2026-10-18,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.52,32.81,37.19,40.03,seed_demo
+2026-10-19,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.66,32.95,37.36,40.2,seed_demo
+2026-10-20,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.35,32.63,36.99,39.81,seed_demo
+2026-10-21,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.6,32.89,37.29,40.13,seed_demo
+2026-10-22,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.91,33.21,37.65,40.52,seed_demo
+2026-10-23,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.58,32.87,37.26,40.1,seed_demo
+2026-10-24,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.23,33.55,38.03,40.93,seed_demo
+2026-10-25,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.21,33.52,38.01,40.89,seed_demo
+2026-10-26,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.93,33.24,37.68,40.55,seed_demo
+2026-10-27,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.63,33.96,38.5,41.43,seed_demo
+2026-10-28,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.26,33.58,38.07,40.97,seed_demo
+2026-10-29,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.73,34.06,38.62,41.55,seed_demo
+2026-10-30,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.58,33.91,38.44,41.37,seed_demo
+2026-10-31,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.69,34.02,38.57,41.5,seed_demo
+2026-11-01,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.24,33.56,38.04,40.94,seed_demo
+2026-11-02,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.87,34.21,38.79,41.74,seed_demo
+2026-11-03,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,33.07,34.42,39.02,41.99,seed_demo
+2026-11-04,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,33.13,34.48,39.09,42.07,seed_demo
+2026-11-05,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,33.11,34.46,39.07,42.04,seed_demo
+2026-11-06,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.59,33.92,38.46,41.38,seed_demo
+2026-11-07,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.51,33.84,38.36,41.28,seed_demo
+2026-11-08,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.54,33.87,38.4,41.32,seed_demo
+2026-11-09,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.46,33.79,38.3,41.22,seed_demo
+2026-11-10,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.79,34.12,38.69,41.63,seed_demo
+2026-11-11,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.69,34.02,38.57,41.5,seed_demo
+2026-11-12,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.49,33.82,38.34,41.26,seed_demo
+2026-11-13,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.58,33.91,38.44,41.37,seed_demo
+2026-11-14,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.79,34.13,38.69,41.64,seed_demo
+2026-11-15,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.52,33.84,38.37,41.28,seed_demo
+2026-11-16,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.55,33.88,38.41,41.33,seed_demo
+2026-11-17,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.96,33.26,37.71,40.58,seed_demo
+2026-11-18,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.16,33.48,37.95,40.85,seed_demo
+2026-11-19,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.33,33.65,38.15,41.05,seed_demo
+2026-11-20,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.42,33.75,38.26,41.18,seed_demo
+2026-11-21,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.11,33.42,37.89,40.77,seed_demo
+2026-11-22,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.25,33.57,38.06,40.96,seed_demo
+2026-11-23,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.04,33.34,37.81,40.67,seed_demo
+2026-11-24,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.19,33.51,37.98,40.88,seed_demo
+2026-11-25,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.33,33.65,38.15,41.05,seed_demo
+2026-11-26,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.53,32.81,37.21,40.03,seed_demo
+2026-11-27,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.89,33.19,37.63,40.49,seed_demo
+2026-11-28,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,31.53,32.82,37.21,40.04,seed_demo
+2026-11-29,rice,"ধান (মোটা, আমন)",Dhaka,"Dhaka sadar (seed)",kg,32.22,33.54,38.02,40.92,seed_demo
+2026-10-01,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.41,27.49,31.16,33.54,seed_demo
+2026-10-02,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.2,27.26,30.92,33.26,seed_demo
+2026-10-03,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.21,27.28,30.93,33.28,seed_demo
+2026-10-04,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.2,27.27,30.92,33.27,seed_demo
+2026-10-05,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.25,27.32,30.97,33.33,seed_demo
+2026-10-06,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.79,27.88,31.61,34.01,seed_demo
+2026-10-07,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.36,27.44,31.1,33.48,seed_demo
+2026-10-08,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.73,27.82,31.54,33.94,seed_demo
+2026-10-09,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.83,27.93,31.66,34.07,seed_demo
+2026-10-10,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.86,27.96,31.69,34.11,seed_demo
+2026-10-11,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,27.19,28.3,32.08,34.53,seed_demo
+2026-10-12,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.15,27.22,30.86,33.21,seed_demo
+2026-10-13,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.39,27.47,31.14,33.51,seed_demo
+2026-10-14,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.84,27.93,31.67,34.07,seed_demo
+2026-10-15,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.67,27.76,31.47,33.87,seed_demo
+2026-10-16,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,27.22,28.34,32.12,34.57,seed_demo
+2026-10-17,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.78,27.87,31.6,34,seed_demo
+2026-10-18,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.85,27.95,31.68,34.1,seed_demo
+2026-10-19,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,27.22,28.34,32.12,34.57,seed_demo
+2026-10-20,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.82,27.91,31.65,34.05,seed_demo
+2026-10-21,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.75,27.84,31.56,33.96,seed_demo
+2026-10-22,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.7,27.79,31.51,33.9,seed_demo
+2026-10-23,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.02,27.08,30.7,33.04,seed_demo
+2026-10-24,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.41,27.48,31.16,33.53,seed_demo
+2026-10-25,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.14,27.2,30.85,33.18,seed_demo
+2026-10-26,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.25,27.32,30.97,33.33,seed_demo
+2026-10-27,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.12,27.19,30.82,33.17,seed_demo
+2026-10-28,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.84,26.89,30.49,32.81,seed_demo
+2026-10-29,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,26.33,27.4,31.07,33.43,seed_demo
+2026-10-30,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.44,26.48,30.02,32.31,seed_demo
+2026-10-31,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.16,26.19,29.69,31.95,seed_demo
+2026-11-01,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.9,25.92,29.38,31.62,seed_demo
+2026-11-02,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.5,26.55,30.09,32.39,seed_demo
+2026-11-03,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.08,26.1,29.59,31.84,seed_demo
+2026-11-04,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.28,26.31,29.83,32.1,seed_demo
+2026-11-05,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.22,25.21,28.58,30.76,seed_demo
+2026-11-06,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.73,25.74,29.18,31.4,seed_demo
+2026-11-07,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,25.1,26.13,29.62,31.88,seed_demo
+2026-11-08,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.95,24.92,28.26,30.4,seed_demo
+2026-11-09,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.03,25.01,28.36,30.51,seed_demo
+2026-11-10,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.46,24.42,27.68,29.79,seed_demo
+2026-11-11,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.44,25.44,28.84,31.04,seed_demo
+2026-11-12,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.32,24.28,27.52,29.62,seed_demo
+2026-11-13,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.29,25.28,28.66,30.84,seed_demo
+2026-11-14,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,24.09,25.07,28.43,30.59,seed_demo
+2026-11-15,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.06,24,27.21,29.28,seed_demo
+2026-11-16,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,22.86,23.79,26.97,29.02,seed_demo
+2026-11-17,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,22.94,23.87,27.07,29.12,seed_demo
+2026-11-18,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.74,24.71,28.01,30.15,seed_demo
+2026-11-19,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,22.81,23.75,26.92,28.97,seed_demo
+2026-11-20,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.14,24.09,27.31,29.39,seed_demo
+2026-11-21,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,22.6,23.53,26.67,28.71,seed_demo
+2026-11-22,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.21,24.16,27.39,29.48,seed_demo
+2026-11-23,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.59,24.55,27.84,29.95,seed_demo
+2026-11-24,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,22.86,23.79,26.97,29.02,seed_demo
+2026-11-25,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.36,24.31,27.56,29.66,seed_demo
+2026-11-26,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.02,23.96,27.16,29.23,seed_demo
+2026-11-27,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.16,24.11,27.33,29.41,seed_demo
+2026-11-28,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.7,24.66,27.97,30.09,seed_demo
+2026-11-29,potato,"আলু (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,23.05,23.99,27.2,29.27,seed_demo
+2026-10-01,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.48,61.9,70.19,75.52,seed_demo
+2026-10-02,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,61.15,63.64,72.16,77.64,seed_demo
+2026-10-03,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.16,61.57,69.81,75.12,seed_demo
+2026-10-04,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.96,61.36,69.57,74.86,seed_demo
+2026-10-05,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.69,62.13,70.43,75.8,seed_demo
+2026-10-06,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,60.22,62.68,71.06,76.47,seed_demo
+2026-10-07,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,60.09,62.55,70.91,76.31,seed_demo
+2026-10-08,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,60.42,62.89,71.3,76.73,seed_demo
+2026-10-09,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.09,61.5,69.73,75.03,seed_demo
+2026-10-10,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.01,60.38,68.45,73.66,seed_demo
+2026-10-11,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.03,61.44,69.66,74.96,seed_demo
+2026-10-12,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.75,62.19,70.51,75.87,seed_demo
+2026-10-13,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.24,61.66,69.9,75.23,seed_demo
+2026-10-14,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.19,60.56,68.66,73.88,seed_demo
+2026-10-15,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.91,61.31,69.51,74.8,seed_demo
+2026-10-16,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.03,60.4,68.48,73.69,seed_demo
+2026-10-17,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.76,62.2,70.52,75.88,seed_demo
+2026-10-18,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.81,61.21,69.4,74.68,seed_demo
+2026-10-19,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,60.72,63.2,71.65,77.1,seed_demo
+2026-10-20,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.12,61.54,69.76,75.08,seed_demo
+2026-10-21,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,61.06,63.55,72.05,77.53,seed_demo
+2026-10-22,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.68,61.08,69.24,74.52,seed_demo
+2026-10-23,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,58.61,61,69.16,74.42,seed_demo
+2026-10-24,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,61.56,64.07,72.64,78.17,seed_demo
+2026-10-25,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,59.51,61.94,70.22,75.57,seed_demo
+2026-10-26,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,61.65,64.16,72.75,78.28,seed_demo
+2026-10-27,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,60.22,62.67,71.06,76.46,seed_demo
+2026-10-28,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,62,64.53,73.16,78.73,seed_demo
+2026-10-29,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,62.72,65.28,74.01,79.64,seed_demo
+2026-10-30,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,62.39,64.94,73.62,79.23,seed_demo
+2026-10-31,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,62.01,64.54,73.17,78.74,seed_demo
+2026-11-01,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,62.75,65.32,74.05,79.69,seed_demo
+2026-11-02,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,61.96,64.49,73.11,78.68,seed_demo
+2026-11-03,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,64.94,67.59,76.63,82.46,seed_demo
+2026-11-04,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,63.21,65.79,74.59,80.26,seed_demo
+2026-11-05,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,64.67,67.31,76.31,82.12,seed_demo
+2026-11-06,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,65.81,68.49,77.66,83.56,seed_demo
+2026-11-07,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,65.33,67.99,77.09,82.95,seed_demo
+2026-11-08,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,64.38,67.01,75.97,81.75,seed_demo
+2026-11-09,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.29,70.04,79.4,85.45,seed_demo
+2026-11-10,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,66.23,68.93,78.15,84.09,seed_demo
+2026-11-11,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.09,69.83,79.17,85.19,seed_demo
+2026-11-12,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,65.65,68.33,77.47,83.36,seed_demo
+2026-11-13,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,66.37,69.08,78.32,84.28,seed_demo
+2026-11-14,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,68.87,71.68,81.27,87.45,seed_demo
+2026-11-15,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,66.3,69.01,78.23,84.19,seed_demo
+2026-11-16,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.48,70.23,79.63,85.68,seed_demo
+2026-11-17,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.35,70.09,79.47,85.51,seed_demo
+2026-11-18,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,68.32,71.11,80.62,86.75,seed_demo
+2026-11-19,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.65,70.41,79.83,85.9,seed_demo
+2026-11-20,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.36,70.11,79.48,85.53,seed_demo
+2026-11-21,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.86,70.63,80.07,86.17,seed_demo
+2026-11-22,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,68.54,71.34,80.88,87.03,seed_demo
+2026-11-23,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.74,70.5,79.93,86.01,seed_demo
+2026-11-24,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,68.36,71.15,80.66,86.8,seed_demo
+2026-11-25,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,66.55,69.27,78.53,84.51,seed_demo
+2026-11-26,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,68.46,71.25,80.78,86.93,seed_demo
+2026-11-27,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.93,70.7,80.16,86.25,seed_demo
+2026-11-28,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,66.75,69.47,78.77,84.75,seed_demo
+2026-11-29,onion,"পেঁয়াজ (দেশী)",Dhaka,"Dhaka sadar (seed)",kg,67.48,70.23,79.63,85.68,seed_demo
+2026-10-01,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,152.57,158.8,180.03,193.74,seed_demo
+2026-10-02,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,163.49,170.17,192.92,207.61,seed_demo
+2026-10-03,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,154.76,161.08,182.62,196.52,seed_demo
+2026-10-04,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,161.13,167.71,190.13,204.61,seed_demo
+2026-10-05,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,147.15,153.16,173.64,186.86,seed_demo
+2026-10-06,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,158.04,164.49,186.49,200.68,seed_demo
+2026-10-07,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,148.78,154.85,175.56,188.92,seed_demo
+2026-10-08,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,149.61,155.71,176.54,189.97,seed_demo
+2026-10-09,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,145.89,151.84,172.15,185.24,seed_demo
+2026-10-10,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,140.11,145.83,165.33,177.91,seed_demo
+2026-10-11,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,146.96,152.95,173.41,186.6,seed_demo
+2026-10-12,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,146.34,152.32,172.68,185.83,seed_demo
+2026-10-13,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,130.64,135.97,154.16,165.88,seed_demo
+2026-10-14,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,138.05,143.68,162.9,175.29,seed_demo
+2026-10-15,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,132.36,137.77,156.18,168.08,seed_demo
+2026-10-16,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,136.73,142.31,161.34,173.62,seed_demo
+2026-10-17,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,127.28,132.48,150.19,161.63,seed_demo
+2026-10-18,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,124.36,129.44,146.74,157.92,seed_demo
+2026-10-19,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,129.12,134.39,152.36,163.96,seed_demo
+2026-10-20,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,125.09,130.2,147.61,158.84,seed_demo
+2026-10-21,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,127.43,132.63,150.37,161.81,seed_demo
+2026-10-22,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,136.05,141.6,160.54,172.75,seed_demo
+2026-10-23,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,131.51,136.88,155.18,166.99,seed_demo
+2026-10-24,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,137.27,142.87,161.98,174.3,seed_demo
+2026-10-25,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,126.47,131.64,149.23,160.6,seed_demo
+2026-10-26,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,127.36,132.56,150.28,161.72,seed_demo
+2026-10-27,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,130.19,135.5,153.62,165.31,seed_demo
+2026-10-28,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,137.01,142.6,161.67,173.97,seed_demo
+2026-10-29,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,131.25,136.61,154.88,166.66,seed_demo
+2026-10-30,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,143.53,149.39,169.37,182.26,seed_demo
+2026-10-31,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,138.25,143.9,163.14,175.56,seed_demo
+2026-11-01,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,141.17,146.94,166.58,179.27,seed_demo
+2026-11-02,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,141.15,146.92,166.56,179.24,seed_demo
+2026-11-03,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,141.71,147.5,167.22,179.95,seed_demo
+2026-11-04,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,140.28,146.01,165.53,178.13,seed_demo
+2026-11-05,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,145.31,151.24,171.47,184.51,seed_demo
+2026-11-06,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,138.18,143.82,163.05,175.46,seed_demo
+2026-11-07,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,139.62,145.32,164.75,177.29,seed_demo
+2026-11-08,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,155.28,161.62,183.23,197.18,seed_demo
+2026-11-09,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,153.71,159.98,181.38,195.18,seed_demo
+2026-11-10,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,154.72,161.03,182.57,196.46,seed_demo
+2026-11-11,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,149.08,155.16,175.91,189.3,seed_demo
+2026-11-12,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,146,151.96,172.28,185.39,seed_demo
+2026-11-13,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,158.22,164.68,186.7,200.91,seed_demo
+2026-11-14,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,148.62,154.69,175.37,188.72,seed_demo
+2026-11-15,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,146.33,152.3,172.67,185.81,seed_demo
+2026-11-16,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,145.82,151.77,172.07,185.16,seed_demo
+2026-11-17,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,153.6,159.87,181.25,195.04,seed_demo
+2026-11-18,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,149.18,155.26,176.03,189.42,seed_demo
+2026-11-19,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,150.32,156.46,177.38,190.88,seed_demo
+2026-11-20,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,147.92,153.95,174.55,187.82,seed_demo
+2026-11-21,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,149.37,155.46,176.26,189.66,seed_demo
+2026-11-22,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,149.75,155.86,176.7,190.15,seed_demo
+2026-11-23,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,147.18,153.18,173.67,186.88,seed_demo
+2026-11-24,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,134.34,139.82,158.52,170.58,seed_demo
+2026-11-25,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,144.26,150.15,170.23,183.18,seed_demo
+2026-11-26,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,144.28,150.17,170.25,183.21,seed_demo
+2026-11-27,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,139.02,144.7,164.04,176.53,seed_demo
+2026-11-28,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,135.09,140.61,159.41,171.54,seed_demo
+2026-11-29,chilli,"কাঁচা মরিচ",Dhaka,"Dhaka sadar (seed)",kg,124.45,129.52,146.85,158.01,seed_demo
+2026-10-01,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3241.31,3373.61,3824.75,4115.8,seed_demo
+2026-10-02,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3209.11,3340.1,3786.75,4074.92,seed_demo
+2026-10-03,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3264.03,3397.26,3851.56,4144.66,seed_demo
+2026-10-04,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3226.23,3357.91,3806.95,4096.65,seed_demo
+2026-10-05,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3276.43,3410.16,3866.19,4160.4,seed_demo
+2026-10-06,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3253.3,3386.08,3838.89,4131.02,seed_demo
+2026-10-07,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3284.84,3418.92,3876.11,4171.08,seed_demo
+2026-10-08,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3231.95,3363.86,3813.7,4103.91,seed_demo
+2026-10-09,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3217.25,3348.57,3796.36,4085.26,seed_demo
+2026-10-10,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3236.21,3368.3,3818.73,4109.33,seed_demo
+2026-10-11,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3282.61,3416.6,3873.48,4168.25,seed_demo
+2026-10-12,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3269.16,3402.6,3857.61,4151.17,seed_demo
+2026-10-13,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3302.01,3436.78,3896.37,4192.87,seed_demo
+2026-10-14,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3240.74,3373.01,3824.07,4115.07,seed_demo
+2026-10-15,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3279.98,3413.85,3870.38,4164.9,seed_demo
+2026-10-16,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3316.34,3451.7,3913.28,4211.07,seed_demo
+2026-10-17,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3305.31,3440.22,3900.27,4197.07,seed_demo
+2026-10-18,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3299.49,3434.17,3893.4,4189.69,seed_demo
+2026-10-19,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3281.93,3415.89,3872.68,4167.39,seed_demo
+2026-10-20,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3352.97,3489.83,3956.5,4257.59,seed_demo
+2026-10-21,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3320.31,3455.84,3917.97,4216.12,seed_demo
+2026-10-22,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3365.39,3502.75,3971.16,4273.36,seed_demo
+2026-10-23,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3326.76,3462.55,3925.58,4224.31,seed_demo
+2026-10-24,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3327.83,3463.66,3926.84,4225.67,seed_demo
+2026-10-25,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3346.71,3483.31,3949.12,4249.64,seed_demo
+2026-10-26,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3370.15,3507.71,3976.78,4279.41,seed_demo
+2026-10-27,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3400.55,3539.34,4012.65,4317.99,seed_demo
+2026-10-28,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3377.33,3515.18,3985.25,4288.52,seed_demo
+2026-10-29,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3415.27,3554.67,4030.02,4336.7,seed_demo
+2026-10-30,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3387.56,3525.83,3997.32,4301.51,seed_demo
+2026-10-31,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3406.1,3545.12,4019.2,4325.05,seed_demo
+2026-11-01,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3387.3,3525.55,3997.01,4301.17,seed_demo
+2026-11-02,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3451.73,3592.61,4073.04,4382.98,seed_demo
+2026-11-03,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3458.61,3599.77,4081.16,4391.72,seed_demo
+2026-11-04,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3461.84,3603.14,4084.97,4395.83,seed_demo
+2026-11-05,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3447.85,3588.58,4068.46,4378.07,seed_demo
+2026-11-06,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3405.13,3544.11,4018.05,4323.81,seed_demo
+2026-11-07,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3438.23,3578.56,4057.11,4365.84,seed_demo
+2026-11-08,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3420,3559.59,4035.6,4342.7,seed_demo
+2026-11-09,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3387.11,3525.36,3996.79,4300.94,seed_demo
+2026-11-10,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3407.94,3547.04,4021.37,4327.39,seed_demo
+2026-11-11,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3440.13,3580.54,4059.35,4368.26,seed_demo
+2026-11-12,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3382.09,3520.13,3990.87,4294.56,seed_demo
+2026-11-13,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3421.97,3561.65,4037.92,4345.21,seed_demo
+2026-11-14,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3445.85,3586.5,4066.1,4375.53,seed_demo
+2026-11-15,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3427.45,3567.35,4044.39,4352.17,seed_demo
+2026-11-16,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3373.85,3511.56,3981.14,4284.1,seed_demo
+2026-11-17,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3368.69,3506.19,3975.05,4277.55,seed_demo
+2026-11-18,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3426.45,3566.31,4043.21,4350.9,seed_demo
+2026-11-19,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3417.58,3557.07,4032.74,4339.63,seed_demo
+2026-11-20,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3352.02,3488.84,3955.38,4256.38,seed_demo
+2026-11-21,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3343.47,3479.94,3945.29,4245.53,seed_demo
+2026-11-22,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3339.73,3476.04,3940.88,4240.77,seed_demo
+2026-11-23,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3354.87,3491.8,3958.75,4260,seed_demo
+2026-11-24,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3327.22,3463.03,3926.12,4224.9,seed_demo
+2026-11-25,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3343.3,3479.76,3945.09,4245.31,seed_demo
+2026-11-26,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3352.11,3488.93,3955.49,4256.49,seed_demo
+2026-11-27,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3397.34,3536.01,4008.86,4313.93,seed_demo
+2026-11-28,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3337.05,3473.25,3937.72,4237.37,seed_demo
+2026-11-29,jute,"পাট (তোষা)",Dhaka,"Dhaka sadar (seed)",maund,3333.43,3469.48,3933.45,4232.77,seed_demo
+2026-10-01,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,98.81,102.85,116.6,125.48,seed_demo
+2026-10-02,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,98.99,103.03,116.81,125.7,seed_demo
+2026-10-03,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,98.81,102.84,116.6,125.46,seed_demo
+2026-10-04,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,98.87,102.9,116.67,125.54,seed_demo
+2026-10-05,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,98.74,102.77,116.51,125.38,seed_demo
+2026-10-06,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,99.49,103.55,117.4,126.33,seed_demo
+2026-10-07,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.3,104.4,118.35,127.37,seed_demo
+2026-10-08,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,99.75,103.82,117.71,126.66,seed_demo
+2026-10-09,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.67,104.78,118.79,127.83,seed_demo
+2026-10-10,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,99.72,103.79,117.67,126.62,seed_demo
+2026-10-11,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.47,104.57,118.55,127.58,seed_demo
+2026-10-12,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.62,104.72,118.73,127.76,seed_demo
+2026-10-13,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,99.96,104.04,117.95,126.93,seed_demo
+2026-10-14,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.18,105.31,119.39,128.48,seed_demo
+2026-10-15,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.79,104.9,118.93,127.98,seed_demo
+2026-10-16,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.57,105.72,119.85,128.98,seed_demo
+2026-10-17,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.91,106.07,120.25,129.41,seed_demo
+2026-10-18,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.75,105.9,120.07,129.2,seed_demo
+2026-10-19,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.99,106.15,120.35,129.5,seed_demo
+2026-10-20,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.21,105.34,119.43,128.51,seed_demo
+2026-10-21,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.1,106.27,120.48,129.65,seed_demo
+2026-10-22,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.54,106.72,121,130.2,seed_demo
+2026-10-23,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.31,106.48,120.73,129.91,seed_demo
+2026-10-24,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.82,107.02,121.33,130.56,seed_demo
+2026-10-25,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.29,107.51,121.88,131.16,seed_demo
+2026-10-26,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.17,106.34,120.56,129.73,seed_demo
+2026-10-27,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.22,107.44,121.8,131.08,seed_demo
+2026-10-28,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.4,107.62,122.01,131.3,seed_demo
+2026-10-29,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.33,107.55,121.93,131.21,seed_demo
+2026-10-30,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.34,107.56,121.94,131.22,seed_demo
+2026-10-31,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.68,106.87,121.16,130.38,seed_demo
+2026-11-01,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.71,107.94,122.38,131.69,seed_demo
+2026-11-02,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.99,107.2,121.53,130.78,seed_demo
+2026-11-03,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.46,106.65,120.9,130.11,seed_demo
+2026-11-04,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.16,107.37,121.73,130.99,seed_demo
+2026-11-05,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.53,106.71,120.99,130.19,seed_demo
+2026-11-06,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.67,106.86,121.15,130.37,seed_demo
+2026-11-07,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,103.37,107.59,121.98,131.26,seed_demo
+2026-11-08,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.12,106.29,120.5,129.67,seed_demo
+2026-11-09,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.01,106.17,120.37,129.53,seed_demo
+2026-11-10,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.85,106.01,120.18,129.33,seed_demo
+2026-11-11,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.65,106.84,121.13,130.34,seed_demo
+2026-11-12,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.41,106.59,120.84,130.04,seed_demo
+2026-11-13,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.73,105.88,120.04,129.17,seed_demo
+2026-11-14,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.48,105.62,119.75,128.86,seed_demo
+2026-11-15,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,102.37,106.55,120.8,129.99,seed_demo
+2026-11-16,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.76,104.87,118.9,127.94,seed_demo
+2026-11-17,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.54,104.64,118.64,127.66,seed_demo
+2026-11-18,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.95,106.11,120.3,129.45,seed_demo
+2026-11-19,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.54,105.68,119.82,128.93,seed_demo
+2026-11-20,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.27,105.41,119.5,128.6,seed_demo
+2026-11-21,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.41,104.51,118.48,127.5,seed_demo
+2026-11-22,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.09,105.21,119.29,128.36,seed_demo
+2026-11-23,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.94,105.06,119.11,128.17,seed_demo
+2026-11-24,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.07,104.15,118.08,127.06,seed_demo
+2026-11-25,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.25,104.34,118.29,127.29,seed_demo
+2026-11-26,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,100.91,105.03,119.07,128.14,seed_demo
+2026-11-27,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,101.08,105.21,119.27,128.36,seed_demo
+2026-11-28,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,99.71,103.78,117.66,126.61,seed_demo
+2026-11-29,lentil,"মসুর ডাল (মোটা)",Dhaka,"Dhaka sadar (seed)",kg,99.72,103.79,117.67,126.62,seed_demo
+2026-10-01,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.09,29.24,33.15,35.67,seed_demo
+2026-10-02,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.02,29.16,33.06,35.58,seed_demo
+2026-10-03,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.03,29.18,33.08,35.6,seed_demo
+2026-10-04,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.45,29.62,33.57,36.14,seed_demo
+2026-10-05,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.86,30.04,34.05,36.65,seed_demo
+2026-10-06,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.82,30,34.01,36.6,seed_demo
+2026-10-07,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.69,29.86,33.85,36.43,seed_demo
+2026-10-08,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.63,29.8,33.78,36.36,seed_demo
+2026-10-09,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.73,29.9,33.9,36.48,seed_demo
+2026-10-10,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.57,29.73,33.71,36.27,seed_demo
+2026-10-11,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.32,30.51,34.6,37.22,seed_demo
+2026-10-12,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.3,30.5,34.57,37.21,seed_demo
+2026-10-13,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.84,30.02,34.03,36.62,seed_demo
+2026-10-14,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.82,30,34.01,36.6,seed_demo
+2026-10-15,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.74,29.91,33.91,36.49,seed_demo
+2026-10-16,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.65,29.82,33.81,36.38,seed_demo
+2026-10-17,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.24,30.43,34.5,37.12,seed_demo
+2026-10-18,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.99,30.17,34.21,36.81,seed_demo
+2026-10-19,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.87,30.04,34.07,36.65,seed_demo
+2026-10-20,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.07,30.25,34.3,36.91,seed_demo
+2026-10-21,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.1,30.28,34.34,36.94,seed_demo
+2026-10-22,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.58,29.75,33.72,36.3,seed_demo
+2026-10-23,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.17,30.36,34.42,37.04,seed_demo
+2026-10-24,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.77,29.95,33.95,36.54,seed_demo
+2026-10-25,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.87,30.05,34.07,36.66,seed_demo
+2026-10-26,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.7,29.87,33.87,36.44,seed_demo
+2026-10-27,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.73,29.9,33.9,36.48,seed_demo
+2026-10-28,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.36,29.52,33.46,36.01,seed_demo
+2026-10-29,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.83,30.01,34.02,36.61,seed_demo
+2026-10-30,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.51,29.67,33.64,36.2,seed_demo
+2026-10-31,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.4,29.56,33.51,36.06,seed_demo
+2026-11-01,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.09,29.24,33.15,35.67,seed_demo
+2026-11-02,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.36,29.52,33.46,36.01,seed_demo
+2026-11-03,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.55,29.72,33.69,36.26,seed_demo
+2026-11-04,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.62,29.79,33.77,36.34,seed_demo
+2026-11-05,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.52,29.68,33.65,36.21,seed_demo
+2026-11-06,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.06,29.2,33.11,35.62,seed_demo
+2026-11-07,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,27.99,29.14,33.03,35.55,seed_demo
+2026-11-08,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.42,29.58,33.54,36.09,seed_demo
+2026-11-09,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.01,29.15,33.05,35.56,seed_demo
+2026-11-10,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.17,29.32,33.24,35.77,seed_demo
+2026-11-11,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.25,29.4,33.34,35.87,seed_demo
+2026-11-12,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.74,29.92,33.91,36.5,seed_demo
+2026-11-13,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.17,29.32,33.24,35.77,seed_demo
+2026-11-14,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.56,29.73,33.7,36.27,seed_demo
+2026-11-15,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.35,29.5,33.45,35.99,seed_demo
+2026-11-16,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.38,29.54,33.49,36.04,seed_demo
+2026-11-17,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.68,29.85,33.84,36.42,seed_demo
+2026-11-18,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.91,30.09,34.11,36.71,seed_demo
+2026-11-19,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.65,29.82,33.81,36.38,seed_demo
+2026-11-20,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,28.85,30.03,34.04,36.64,seed_demo
+2026-11-21,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.42,30.62,34.72,37.36,seed_demo
+2026-11-22,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.13,30.31,34.37,36.98,seed_demo
+2026-11-23,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.06,30.24,34.29,36.89,seed_demo
+2026-11-24,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.84,31.06,35.21,37.89,seed_demo
+2026-11-25,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.45,30.66,34.75,37.41,seed_demo
+2026-11-26,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.49,30.7,34.8,37.45,seed_demo
+2026-11-27,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,29.56,30.76,34.88,37.53,seed_demo
+2026-11-28,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,30.15,31.39,35.58,38.3,seed_demo
+2026-11-29,rice,"ধান (মোটা, আমন)",Bogura,"Bogura sadar (seed)",kg,30.26,31.49,35.71,38.42,seed_demo
+2026-10-01,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,25.66,26.71,30.28,32.59,seed_demo
+2026-10-02,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.75,25.76,29.21,31.43,seed_demo
+2026-10-03,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,25.34,26.37,29.9,32.17,seed_demo
+2026-10-04,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,25.25,26.28,29.79,32.06,seed_demo
+2026-10-05,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.9,25.92,29.38,31.62,seed_demo
+2026-10-06,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,25.15,26.17,29.68,31.93,seed_demo
+2026-10-07,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.48,25.47,28.89,31.07,seed_demo
+2026-10-08,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.18,25.17,28.53,30.71,seed_demo
+2026-10-09,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.14,25.12,28.49,30.65,seed_demo
+2026-10-10,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.75,25.76,29.21,31.43,seed_demo
+2026-10-11,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.08,25.06,28.41,30.57,seed_demo
+2026-10-12,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.2,25.18,28.56,30.72,seed_demo
+2026-10-13,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,24.29,25.28,28.66,30.84,seed_demo
+2026-10-14,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,23.18,24.12,27.35,29.43,seed_demo
+2026-10-15,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.99,23.93,27.13,29.19,seed_demo
+2026-10-16,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.83,23.76,26.94,28.99,seed_demo
+2026-10-17,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.92,23.85,27.05,29.1,seed_demo
+2026-10-18,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,23.52,24.48,27.75,29.87,seed_demo
+2026-10-19,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.47,23.39,26.51,28.54,seed_demo
+2026-10-20,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.88,23.81,27,29.05,seed_demo
+2026-10-21,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.35,23.26,26.37,28.38,seed_demo
+2026-10-22,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.53,23.45,26.59,28.61,seed_demo
+2026-10-23,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.62,23.55,26.69,28.73,seed_demo
+2026-10-24,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.1,23,26.08,28.06,seed_demo
+2026-10-25,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.59,23.51,26.66,28.68,seed_demo
+2026-10-26,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.73,22.62,25.64,27.6,seed_demo
+2026-10-27,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.32,23.23,26.34,28.34,seed_demo
+2026-10-28,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.23,23.13,26.23,28.22,seed_demo
+2026-10-29,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.9,22.79,25.84,27.8,seed_demo
+2026-10-30,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.79,22.68,25.71,27.67,seed_demo
+2026-10-31,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.99,22.89,25.95,27.93,seed_demo
+2026-11-01,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.15,23.05,26.14,28.12,seed_demo
+2026-11-02,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.4,22.28,25.25,27.18,seed_demo
+2026-11-03,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.76,22.65,25.68,27.63,seed_demo
+2026-11-04,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.07,22.97,26.04,28.02,seed_demo
+2026-11-05,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.24,23.15,26.24,28.24,seed_demo
+2026-11-06,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.62,22.5,25.51,27.45,seed_demo
+2026-11-07,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.64,22.52,25.54,27.47,seed_demo
+2026-11-08,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.07,22.97,26.04,28.02,seed_demo
+2026-11-09,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.58,23.5,26.64,28.67,seed_demo
+2026-11-10,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.21,23.11,26.21,28.19,seed_demo
+2026-11-11,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22,22.9,25.96,27.94,seed_demo
+2026-11-12,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.88,22.78,25.82,27.79,seed_demo
+2026-11-13,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.08,22.98,26.05,28.04,seed_demo
+2026-11-14,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.1,23,26.08,28.06,seed_demo
+2026-11-15,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.36,23.27,26.38,28.39,seed_demo
+2026-11-16,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.99,22.89,25.95,27.93,seed_demo
+2026-11-17,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.68,23.6,26.76,28.79,seed_demo
+2026-11-18,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.11,23.02,26.09,28.08,seed_demo
+2026-11-19,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.61,23.53,26.68,28.71,seed_demo
+2026-11-20,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.62,23.54,26.69,28.72,seed_demo
+2026-11-21,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.49,23.41,26.54,28.56,seed_demo
+2026-11-22,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.12,23.03,26.1,28.1,seed_demo
+2026-11-23,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.49,23.41,26.54,28.56,seed_demo
+2026-11-24,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.72,23.65,26.81,28.85,seed_demo
+2026-11-25,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.08,22.98,26.05,28.04,seed_demo
+2026-11-26,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.17,23.07,26.16,28.15,seed_demo
+2026-11-27,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,23.01,23.95,27.15,29.22,seed_demo
+2026-11-28,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,22.48,23.39,26.53,28.54,seed_demo
+2026-11-29,potato,"আলু (দেশী)",Bogura,"Bogura sadar (seed)",kg,21.81,22.7,25.74,27.69,seed_demo
+2026-10-01,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,52.93,55.09,62.46,67.21,seed_demo
+2026-10-02,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,53,55.16,62.54,67.3,seed_demo
+2026-10-03,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,52.74,54.89,62.23,66.97,seed_demo
+2026-10-04,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,52.58,54.72,62.04,66.76,seed_demo
+2026-10-05,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,53.6,55.79,63.25,68.06,seed_demo
+2026-10-06,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,55.2,57.45,65.14,70.09,seed_demo
+2026-10-07,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,53.99,56.19,63.71,68.55,seed_demo
+2026-10-08,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,55.39,57.65,65.36,70.33,seed_demo
+2026-10-09,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,54.47,56.7,64.27,69.17,seed_demo
+2026-10-10,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.24,58.53,66.36,71.41,seed_demo
+2026-10-11,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,54.56,56.79,64.38,69.28,seed_demo
+2026-10-12,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.25,58.54,66.38,71.42,seed_demo
+2026-10-13,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,55.72,57.99,65.75,70.75,seed_demo
+2026-10-14,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,55.46,57.73,65.44,70.43,seed_demo
+2026-10-15,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.2,58.49,66.32,71.36,seed_demo
+2026-10-16,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.16,60.54,68.63,73.86,seed_demo
+2026-10-17,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.38,60.77,68.89,74.14,seed_demo
+2026-10-18,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.33,60.71,68.83,74.07,seed_demo
+2026-10-19,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.72,61.11,69.29,74.55,seed_demo
+2026-10-20,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.79,60.15,68.19,73.38,seed_demo
+2026-10-21,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.27,61.69,69.94,75.26,seed_demo
+2026-10-22,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.46,59.81,67.8,72.97,seed_demo
+2026-10-23,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.89,62.33,70.67,76.04,seed_demo
+2026-10-24,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.74,60.1,68.13,73.32,seed_demo
+2026-10-25,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.58,60.97,69.12,74.38,seed_demo
+2026-10-26,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.51,60.9,69.04,74.3,seed_demo
+2026-10-27,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.84,60.2,68.25,73.44,seed_demo
+2026-10-28,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.5,61.93,70.21,75.55,seed_demo
+2026-10-29,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.51,60.89,69.04,74.29,seed_demo
+2026-10-30,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.53,60.92,69.07,74.32,seed_demo
+2026-10-31,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.04,61.45,69.67,74.97,seed_demo
+2026-11-01,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.88,62.32,70.66,76.03,seed_demo
+2026-11-02,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.71,62.14,70.46,75.81,seed_demo
+2026-11-03,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.8,62.24,70.56,75.93,seed_demo
+2026-11-04,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.13,60.5,68.59,73.81,seed_demo
+2026-11-05,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.66,61.05,69.22,74.48,seed_demo
+2026-11-06,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.58,60.97,69.12,74.38,seed_demo
+2026-11-07,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.05,61.46,69.68,74.98,seed_demo
+2026-11-08,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.3,59.64,67.61,72.76,seed_demo
+2026-11-09,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.65,58.96,66.85,71.93,seed_demo
+2026-11-10,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.76,59.07,66.98,72.07,seed_demo
+2026-11-11,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.16,60.54,68.63,73.86,seed_demo
+2026-11-12,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.56,59.91,67.92,73.09,seed_demo
+2026-11-13,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.27,58.56,66.4,71.44,seed_demo
+2026-11-14,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.12,60.49,68.58,73.8,seed_demo
+2026-11-15,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.18,60.55,68.65,73.87,seed_demo
+2026-11-16,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.39,58.69,66.54,71.6,seed_demo
+2026-11-17,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.88,59.2,67.12,72.22,seed_demo
+2026-11-18,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,56.15,58.44,66.26,71.3,seed_demo
+2026-11-19,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.1,60.47,68.56,73.77,seed_demo
+2026-11-20,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.53,60.92,69.07,74.32,seed_demo
+2026-11-21,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.76,61.16,69.34,74.62,seed_demo
+2026-11-22,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.24,60.62,68.72,73.96,seed_demo
+2026-11-23,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.19,60.56,68.66,73.88,seed_demo
+2026-11-24,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,58.76,61.16,69.34,74.62,seed_demo
+2026-11-25,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.57,59.92,67.93,73.1,seed_demo
+2026-11-26,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.21,59.54,67.51,72.64,seed_demo
+2026-11-27,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,57.99,60.36,68.43,73.64,seed_demo
+2026-11-28,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.47,61.89,70.17,75.51,seed_demo
+2026-11-29,onion,"পেঁয়াজ (দেশী)",Bogura,"Bogura sadar (seed)",kg,59.8,62.24,70.56,75.93,seed_demo
+2026-10-01,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,133.76,139.22,157.84,169.85,seed_demo
+2026-10-02,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,140.45,146.18,165.73,178.34,seed_demo
+2026-10-03,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,133.94,139.41,158.05,170.08,seed_demo
+2026-10-04,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,147.37,153.38,173.9,187.12,seed_demo
+2026-10-05,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,147.26,153.28,173.77,187,seed_demo
+2026-10-06,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,144.86,150.77,170.93,183.94,seed_demo
+2026-10-07,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,148.25,154.3,174.94,188.25,seed_demo
+2026-10-08,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,142.08,147.88,167.65,180.41,seed_demo
+2026-10-09,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,150.18,156.31,177.21,190.7,seed_demo
+2026-10-10,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,144.06,149.94,169.99,182.93,seed_demo
+2026-10-11,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,150.69,156.85,177.81,191.36,seed_demo
+2026-10-12,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,148.91,154.99,175.71,189.09,seed_demo
+2026-10-13,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,155.38,161.72,183.35,197.3,seed_demo
+2026-10-14,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,143.88,149.75,169.78,182.7,seed_demo
+2026-10-15,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,143.69,149.55,169.55,182.45,seed_demo
+2026-10-16,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,142.8,148.62,168.5,181.32,seed_demo
+2026-10-17,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,154.25,160.54,182.02,195.86,seed_demo
+2026-10-18,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,149.96,156.08,176.95,190.42,seed_demo
+2026-10-19,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,145.88,151.84,172.14,185.24,seed_demo
+2026-10-20,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,140.9,146.65,166.26,178.91,seed_demo
+2026-10-21,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,143.81,149.68,169.7,182.61,seed_demo
+2026-10-22,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,138.01,143.65,162.85,175.25,seed_demo
+2026-10-23,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,133.58,139.03,157.62,169.62,seed_demo
+2026-10-24,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,138.19,143.83,163.06,175.47,seed_demo
+2026-10-25,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,131,136.35,154.58,166.35,seed_demo
+2026-10-26,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,135.79,141.34,160.23,172.43,seed_demo
+2026-10-27,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,135.45,140.98,159.83,172,seed_demo
+2026-10-28,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,133.43,138.87,157.45,169.42,seed_demo
+2026-10-29,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,125.71,130.84,148.34,159.62,seed_demo
+2026-10-30,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,124.23,129.3,146.59,157.75,seed_demo
+2026-10-31,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,132.67,138.08,156.55,168.46,seed_demo
+2026-11-01,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,124.07,129.14,146.4,157.55,seed_demo
+2026-11-02,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,124.76,129.85,147.22,158.42,seed_demo
+2026-11-03,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,113.89,118.54,134.39,144.62,seed_demo
+2026-11-04,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,126.04,131.18,148.73,160.04,seed_demo
+2026-11-05,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,115.64,120.36,136.46,146.84,seed_demo
+2026-11-06,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,121.37,126.32,143.22,154.11,seed_demo
+2026-11-07,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,119.92,124.82,141.51,152.28,seed_demo
+2026-11-08,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,118.54,123.38,139.88,150.52,seed_demo
+2026-11-09,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,110.53,115.04,130.43,140.35,seed_demo
+2026-11-10,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,105.5,109.81,124.49,133.97,seed_demo
+2026-11-11,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,104.14,108.39,122.89,132.24,seed_demo
+2026-11-12,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,105.93,110.25,125,134.51,seed_demo
+2026-11-13,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,109.6,114.07,129.33,139.17,seed_demo
+2026-11-14,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,112.85,117.46,133.16,143.3,seed_demo
+2026-11-15,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,115.82,120.55,136.67,147.07,seed_demo
+2026-11-16,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,105.85,110.17,124.9,134.41,seed_demo
+2026-11-17,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,102.3,106.48,120.71,129.91,seed_demo
+2026-11-18,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,114.92,119.61,135.61,145.92,seed_demo
+2026-11-19,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,113.97,118.63,134.48,144.73,seed_demo
+2026-11-20,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,112.49,117.08,132.74,142.84,seed_demo
+2026-11-21,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,107.63,112.02,127,136.66,seed_demo
+2026-11-22,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,118.29,123.12,139.58,150.21,seed_demo
+2026-11-23,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,113.77,118.42,134.25,144.47,seed_demo
+2026-11-24,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,117.15,121.93,138.24,148.75,seed_demo
+2026-11-25,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,116.04,120.77,136.93,147.34,seed_demo
+2026-11-26,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,111.61,116.16,131.7,141.72,seed_demo
+2026-11-27,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,123.44,128.47,145.66,156.73,seed_demo
+2026-11-28,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,119.99,124.89,141.59,152.37,seed_demo
+2026-11-29,chilli,"কাঁচা মরিচ",Bogura,"Bogura sadar (seed)",kg,125.02,130.12,147.52,158.75,seed_demo
+2026-10-01,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3039.15,3163.2,3586.2,3859.1,seed_demo
+2026-10-02,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3017.15,3140.3,3560.24,3831.17,seed_demo
+2026-10-03,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3024.63,3148.09,3569.06,3840.67,seed_demo
+2026-10-04,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3027.72,3151.3,3572.71,3844.59,seed_demo
+2026-10-05,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3036.86,3160.81,3583.49,3856.19,seed_demo
+2026-10-06,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3027.88,3151.46,3572.9,3844.78,seed_demo
+2026-10-07,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3034.7,3158.56,3580.95,3853.44,seed_demo
+2026-10-08,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2995.55,3117.81,3534.75,3803.73,seed_demo
+2026-10-09,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3065.77,3190.9,3617.61,3892.9,seed_demo
+2026-10-10,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3017.88,3141.06,3561.1,3832.09,seed_demo
+2026-10-11,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3024.75,3148.21,3569.21,3840.82,seed_demo
+2026-10-12,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3024.98,3148.45,3569.48,3841.11,seed_demo
+2026-10-13,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3022.75,3146.13,3566.85,3838.28,seed_demo
+2026-10-14,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3042.33,3166.51,3589.95,3863.14,seed_demo
+2026-10-15,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3007.84,3130.61,3549.25,3819.34,seed_demo
+2026-10-16,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3034.41,3158.27,3580.6,3853.09,seed_demo
+2026-10-17,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3010.42,3133.29,3552.3,3822.61,seed_demo
+2026-10-18,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3001.83,3124.36,3542.16,3811.72,seed_demo
+2026-10-19,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2999.06,3121.47,3538.89,3808.19,seed_demo
+2026-10-20,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2983.17,3104.93,3520.14,3788.01,seed_demo
+2026-10-21,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2981.05,3102.72,3517.64,3785.32,seed_demo
+2026-10-22,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2989.4,3111.42,3527.49,3795.93,seed_demo
+2026-10-23,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2945.36,3065.57,3475.52,3740,seed_demo
+2026-10-24,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2990.1,3112.15,3528.32,3796.82,seed_demo
+2026-10-25,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3003.77,3126.37,3544.45,3814.17,seed_demo
+2026-10-26,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2970.76,3092.01,3505.5,3772.25,seed_demo
+2026-10-27,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2973.03,3094.38,3508.18,3775.14,seed_demo
+2026-10-28,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2964.05,3085.03,3497.58,3763.74,seed_demo
+2026-10-29,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3010.12,3132.98,3551.94,3822.24,seed_demo
+2026-10-30,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3009.59,3132.43,3551.32,3821.56,seed_demo
+2026-10-31,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3002.67,3125.23,3543.15,3812.78,seed_demo
+2026-11-01,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2952.48,3072.99,3483.93,3749.05,seed_demo
+2026-11-02,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3012.06,3135,3554.23,3824.7,seed_demo
+2026-11-03,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2970.6,3091.85,3505.31,3772.06,seed_demo
+2026-11-04,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3008.68,3131.49,3550.24,3820.42,seed_demo
+2026-11-05,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,2992.57,3114.72,3531.23,3799.96,seed_demo
+2026-11-06,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3046.98,3171.34,3595.44,3869.03,seed_demo
+2026-11-07,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3001.65,3124.17,3541.95,3811.49,seed_demo
+2026-11-08,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3050.55,3175.07,3599.65,3873.59,seed_demo
+2026-11-09,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3024.55,3148,3568.97,3840.56,seed_demo
+2026-11-10,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3029.33,3152.98,3574.61,3846.64,seed_demo
+2026-11-11,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3073.02,3198.45,3626.16,3902.11,seed_demo
+2026-11-12,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3033.39,3157.2,3579.4,3851.78,seed_demo
+2026-11-13,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3063.06,3188.08,3614.41,3889.46,seed_demo
+2026-11-14,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3094.16,3220.45,3651.11,3928.95,seed_demo
+2026-11-15,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3067.41,3192.61,3619.54,3894.98,seed_demo
+2026-11-16,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3094.46,3220.76,3651.46,3929.33,seed_demo
+2026-11-17,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3061.28,3186.23,3612.31,3887.2,seed_demo
+2026-11-18,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3085.48,3211.42,3640.87,3917.93,seed_demo
+2026-11-19,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3131.99,3259.83,3695.75,3976.99,seed_demo
+2026-11-20,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3090.52,3216.66,3646.81,3924.33,seed_demo
+2026-11-21,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3153.55,3282.27,3721.19,4004.37,seed_demo
+2026-11-22,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3133.71,3261.62,3697.78,3979.18,seed_demo
+2026-11-23,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3136.73,3264.76,3701.34,3983.01,seed_demo
+2026-11-24,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3121.98,3249.41,3683.94,3964.28,seed_demo
+2026-11-25,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3139.71,3267.86,3704.86,3986.79,seed_demo
+2026-11-26,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3128.83,3256.54,3692.02,3972.98,seed_demo
+2026-11-27,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3142.59,3270.85,3708.26,3990.44,seed_demo
+2026-11-28,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3128.84,3256.55,3692.03,3972.99,seed_demo
+2026-11-29,jute,"পাট (তোষা)",Bogura,"Bogura sadar (seed)",maund,3176.61,3306.26,3748.4,4033.64,seed_demo
+2026-10-01,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90,93.67,106.2,114.28,seed_demo
+2026-10-02,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.57,94.26,106.87,115,seed_demo
+2026-10-03,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,89.77,93.43,105.93,113.98,seed_demo
+2026-10-04,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,89.97,93.65,106.16,114.25,seed_demo
+2026-10-05,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.85,94.56,107.2,115.36,seed_demo
+2026-10-06,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.76,94.46,107.1,115.24,seed_demo
+2026-10-07,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.9,94.61,107.26,115.42,seed_demo
+2026-10-08,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,89.73,93.39,105.88,113.94,seed_demo
+2026-10-09,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.85,94.56,107.2,115.36,seed_demo
+2026-10-10,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.25,94.98,107.68,115.88,seed_demo
+2026-10-11,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.68,94.39,107,115.16,seed_demo
+2026-10-12,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.43,94.12,106.71,114.83,seed_demo
+2026-10-13,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.47,95.2,107.93,116.14,seed_demo
+2026-10-14,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.01,95.77,108.57,116.84,seed_demo
+2026-10-15,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.11,95.86,108.69,116.95,seed_demo
+2026-10-16,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.88,95.63,108.42,116.67,seed_demo
+2026-10-17,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.88,95.63,108.42,116.67,seed_demo
+2026-10-18,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.13,95.89,108.71,116.99,seed_demo
+2026-10-19,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.84,96.63,109.55,117.89,seed_demo
+2026-10-20,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.33,96.1,108.95,117.24,seed_demo
+2026-10-21,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.29,96.05,108.9,117.18,seed_demo
+2026-10-22,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.26,97.07,110.05,118.43,seed_demo
+2026-10-23,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.63,96.41,109.3,117.62,seed_demo
+2026-10-24,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.44,97.25,110.26,118.65,seed_demo
+2026-10-25,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.81,96.6,109.52,117.85,seed_demo
+2026-10-26,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.65,97.47,110.51,118.91,seed_demo
+2026-10-27,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.45,96.22,109.09,117.39,seed_demo
+2026-10-28,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.35,97.16,110.15,118.54,seed_demo
+2026-10-29,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.28,97.09,110.07,118.45,seed_demo
+2026-10-30,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.61,97.44,110.46,118.88,seed_demo
+2026-10-31,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.58,96.36,109.24,117.56,seed_demo
+2026-11-01,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.44,96.21,109.08,117.38,seed_demo
+2026-11-02,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.72,96.51,109.41,117.74,seed_demo
+2026-11-03,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.7,96.48,109.39,117.71,seed_demo
+2026-11-04,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.59,97.41,110.44,118.84,seed_demo
+2026-11-05,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.68,96.46,109.36,117.68,seed_demo
+2026-11-06,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.64,96.42,109.32,117.63,seed_demo
+2026-11-07,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,93.31,97.12,110.11,118.49,seed_demo
+2026-11-08,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.78,95.53,108.3,116.55,seed_demo
+2026-11-09,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.75,95.49,108.27,116.5,seed_demo
+2026-11-10,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.44,96.21,109.08,117.38,seed_demo
+2026-11-11,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.61,96.39,109.28,117.6,seed_demo
+2026-11-12,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.59,96.37,109.26,117.57,seed_demo
+2026-11-13,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,92.21,95.97,108.81,117.08,seed_demo
+2026-11-14,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.85,95.6,108.38,116.63,seed_demo
+2026-11-15,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.07,94.79,107.46,115.64,seed_demo
+2026-11-16,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.47,95.21,107.93,116.16,seed_demo
+2026-11-17,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.52,95.26,107.99,116.22,seed_demo
+2026-11-18,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.53,95.26,108.01,116.22,seed_demo
+2026-11-19,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.23,94.96,107.65,115.85,seed_demo
+2026-11-20,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.35,94.04,106.61,114.73,seed_demo
+2026-11-21,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.06,94.78,107.45,115.63,seed_demo
+2026-11-22,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.38,94.07,106.65,114.77,seed_demo
+2026-11-23,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.14,93.82,106.37,114.46,seed_demo
+2026-11-24,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.27,93.95,106.52,114.62,seed_demo
+2026-11-25,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91.09,94.8,107.49,115.66,seed_demo
+2026-11-26,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,91,94.72,107.38,115.56,seed_demo
+2026-11-27,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.58,94.27,106.88,115.01,seed_demo
+2026-11-28,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.5,94.19,106.79,114.91,seed_demo
+2026-11-29,lentil,"মসুর ডাল (মোটা)",Bogura,"Bogura sadar (seed)",kg,90.62,94.32,106.93,115.07,seed_demo
+2026-10-01,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.05,29.19,33.1,35.61,seed_demo
+2026-10-02,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.95,29.09,32.98,35.49,seed_demo
+2026-10-03,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.44,29.6,33.56,36.11,seed_demo
+2026-10-04,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.79,28.92,32.79,35.28,seed_demo
+2026-10-05,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.1,29.24,33.16,35.67,seed_demo
+2026-10-06,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.24,29.4,33.32,35.87,seed_demo
+2026-10-07,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.48,29.65,33.61,36.17,seed_demo
+2026-10-08,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.89,29.03,32.91,35.42,seed_demo
+2026-10-09,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.26,29.41,33.35,35.88,seed_demo
+2026-10-10,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.35,29.51,33.45,36,seed_demo
+2026-10-11,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.29,29.45,33.38,35.93,seed_demo
+2026-10-12,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.2,29.36,33.28,35.82,seed_demo
+2026-10-13,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.65,28.78,32.63,35.11,seed_demo
+2026-10-14,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.27,29.42,33.36,35.89,seed_demo
+2026-10-15,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.75,28.88,32.75,35.23,seed_demo
+2026-10-16,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.72,28.85,32.71,35.2,seed_demo
+2026-10-17,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.09,29.23,33.15,35.66,seed_demo
+2026-10-18,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.72,28.85,32.71,35.2,seed_demo
+2026-10-19,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.95,29.09,32.98,35.49,seed_demo
+2026-10-20,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.96,29.1,32.99,35.5,seed_demo
+2026-10-21,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.85,28.99,32.86,35.37,seed_demo
+2026-10-22,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.48,28.6,32.43,34.89,seed_demo
+2026-10-23,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.46,28.59,32.4,34.88,seed_demo
+2026-10-24,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.16,28.27,32.05,34.49,seed_demo
+2026-10-25,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.49,28.61,32.44,34.9,seed_demo
+2026-10-26,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.1,28.21,31.98,34.42,seed_demo
+2026-10-27,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.67,28.8,32.65,35.14,seed_demo
+2026-10-28,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.74,28.88,32.73,35.23,seed_demo
+2026-10-29,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.42,28.54,32.36,34.82,seed_demo
+2026-10-30,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.13,28.23,32.01,34.44,seed_demo
+2026-10-31,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.28,28.39,32.19,34.64,seed_demo
+2026-11-01,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.64,28.76,32.62,35.09,seed_demo
+2026-11-02,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.45,28.57,32.39,34.86,seed_demo
+2026-11-03,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.6,28.72,32.57,35.04,seed_demo
+2026-11-04,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.86,29,32.87,35.38,seed_demo
+2026-11-05,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.93,29.08,32.96,35.48,seed_demo
+2026-11-06,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.05,29.2,33.1,35.62,seed_demo
+2026-11-07,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.94,29.09,32.97,35.49,seed_demo
+2026-11-08,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.69,28.82,32.67,35.16,seed_demo
+2026-11-09,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.94,29.09,32.97,35.49,seed_demo
+2026-11-10,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.89,29.03,32.91,35.42,seed_demo
+2026-11-11,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.1,29.25,33.16,35.69,seed_demo
+2026-11-12,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,27.96,29.1,32.99,35.5,seed_demo
+2026-11-13,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.62,29.79,33.77,36.34,seed_demo
+2026-11-14,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.42,29.58,33.54,36.09,seed_demo
+2026-11-15,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.62,29.79,33.77,36.34,seed_demo
+2026-11-16,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.57,29.73,33.71,36.27,seed_demo
+2026-11-17,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.61,29.77,33.76,36.32,seed_demo
+2026-11-18,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.09,30.28,34.33,36.94,seed_demo
+2026-11-19,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,28.71,29.88,33.88,36.45,seed_demo
+2026-11-20,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.37,30.57,34.66,37.3,seed_demo
+2026-11-21,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.41,30.61,34.7,37.34,seed_demo
+2026-11-22,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.33,30.53,34.61,37.25,seed_demo
+2026-11-23,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.63,30.84,34.96,37.62,seed_demo
+2026-11-24,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.41,30.61,34.7,37.34,seed_demo
+2026-11-25,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.26,30.45,34.53,37.15,seed_demo
+2026-11-26,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.51,30.71,34.82,37.47,seed_demo
+2026-11-27,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.42,30.62,34.72,37.36,seed_demo
+2026-11-28,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.63,30.84,34.96,37.62,seed_demo
+2026-11-29,rice,"ধান (মোটা, আমন)",Rangpur,"Rangpur sadar (seed)",kg,29.9,31.12,35.28,37.97,seed_demo
+2026-10-01,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.43,23.34,26.47,28.47,seed_demo
+2026-10-02,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.57,23.49,26.63,28.66,seed_demo
+2026-10-03,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.09,24.04,27.25,29.33,seed_demo
+2026-10-04,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.98,23.92,27.12,29.18,seed_demo
+2026-10-05,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.04,23.98,27.19,29.26,seed_demo
+2026-10-06,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.98,23.91,27.12,29.17,seed_demo
+2026-10-07,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.35,24.3,27.55,29.65,seed_demo
+2026-10-08,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.07,24.01,27.22,29.29,seed_demo
+2026-10-09,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.87,23.8,26.99,29.04,seed_demo
+2026-10-10,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.71,23.63,26.8,28.83,seed_demo
+2026-10-11,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.91,23.84,27.03,29.08,seed_demo
+2026-10-12,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.94,23.88,27.07,29.13,seed_demo
+2026-10-13,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.79,23.72,26.89,28.94,seed_demo
+2026-10-14,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.22,24.17,27.4,29.49,seed_demo
+2026-10-15,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.4,24.36,27.61,29.72,seed_demo
+2026-10-16,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.61,24.58,27.86,29.99,seed_demo
+2026-10-17,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.74,24.71,28.01,30.15,seed_demo
+2026-10-18,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.92,24.89,28.23,30.37,seed_demo
+2026-10-19,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.7,24.66,27.97,30.09,seed_demo
+2026-10-20,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.84,24.82,28.13,30.28,seed_demo
+2026-10-21,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.47,24.42,27.69,29.79,seed_demo
+2026-10-22,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.18,24.13,27.35,29.44,seed_demo
+2026-10-23,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.82,24.79,28.11,30.24,seed_demo
+2026-10-24,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.06,24,27.21,29.28,seed_demo
+2026-10-25,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.35,24.3,27.55,29.65,seed_demo
+2026-10-26,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.82,24.79,28.11,30.24,seed_demo
+2026-10-27,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.83,24.81,28.12,30.27,seed_demo
+2026-10-28,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.13,24.07,27.29,29.37,seed_demo
+2026-10-29,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.96,23.9,27.09,29.16,seed_demo
+2026-10-30,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.39,24.35,27.6,29.71,seed_demo
+2026-10-31,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,23.41,24.36,27.62,29.72,seed_demo
+2026-11-01,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.8,23.73,26.9,28.95,seed_demo
+2026-11-02,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.49,23.41,26.54,28.56,seed_demo
+2026-11-03,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.17,23.08,26.16,28.16,seed_demo
+2026-11-04,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.25,23.16,26.26,28.26,seed_demo
+2026-11-05,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.16,23.06,26.15,28.13,seed_demo
+2026-11-06,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.57,23.49,26.63,28.66,seed_demo
+2026-11-07,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.68,23.6,26.76,28.79,seed_demo
+2026-11-08,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.29,23.2,26.3,28.3,seed_demo
+2026-11-09,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,22.14,23.04,26.13,28.11,seed_demo
+2026-11-10,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,21.51,22.38,25.38,27.3,seed_demo
+2026-11-11,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,21.91,22.81,25.85,27.83,seed_demo
+2026-11-12,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,21.31,22.18,25.15,27.06,seed_demo
+2026-11-13,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.82,21.67,24.57,26.44,seed_demo
+2026-11-14,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.84,21.69,24.59,26.46,seed_demo
+2026-11-15,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.75,21.59,24.49,26.34,seed_demo
+2026-11-16,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.46,21.29,24.14,25.97,seed_demo
+2026-11-17,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,21.08,21.94,24.87,26.77,seed_demo
+2026-11-18,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.6,21.44,24.31,26.16,seed_demo
+2026-11-19,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.92,21.77,24.69,26.56,seed_demo
+2026-11-20,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.28,21.1,23.93,25.74,seed_demo
+2026-11-21,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.54,21.38,24.24,26.08,seed_demo
+2026-11-22,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.34,21.17,24,25.83,seed_demo
+2026-11-23,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.1,20.92,23.72,25.52,seed_demo
+2026-11-24,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.78,21.63,24.52,26.39,seed_demo
+2026-11-25,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,19.89,20.71,23.47,25.27,seed_demo
+2026-11-26,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.04,20.86,23.65,25.45,seed_demo
+2026-11-27,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,19.79,20.59,23.35,25.12,seed_demo
+2026-11-28,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,19.93,20.74,23.52,25.3,seed_demo
+2026-11-29,potato,"আলু (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,20.42,21.25,24.1,25.93,seed_demo
+2026-10-01,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.05,56.25,63.78,68.63,seed_demo
+2026-10-02,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,53.63,55.82,63.28,68.1,seed_demo
+2026-10-03,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.26,56.48,64.03,68.91,seed_demo
+2026-10-04,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.06,56.27,63.79,68.65,seed_demo
+2026-10-05,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.59,56.82,64.42,69.32,seed_demo
+2026-10-06,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.51,56.74,64.32,69.22,seed_demo
+2026-10-07,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.62,56.85,64.45,69.36,seed_demo
+2026-10-08,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.6,58.91,66.79,71.87,seed_demo
+2026-10-09,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.8,59.12,67.02,72.13,seed_demo
+2026-10-10,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.36,57.62,65.32,70.3,seed_demo
+2026-10-11,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.82,59.14,67.05,72.15,seed_demo
+2026-10-12,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,57.07,59.4,67.34,72.47,seed_demo
+2026-10-13,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.97,58.26,66.04,71.08,seed_demo
+2026-10-14,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.43,58.73,66.59,71.65,seed_demo
+2026-10-15,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.12,57.37,65.04,69.99,seed_demo
+2026-10-16,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.39,57.65,65.36,70.33,seed_demo
+2026-10-17,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.76,58.03,65.8,70.8,seed_demo
+2026-10-18,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.55,58.85,66.73,71.8,seed_demo
+2026-10-19,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.72,59.03,66.93,72.02,seed_demo
+2026-10-20,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.08,58.37,66.17,71.21,seed_demo
+2026-10-21,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.17,58.46,66.28,71.32,seed_demo
+2026-10-22,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.34,57.6,65.3,70.27,seed_demo
+2026-10-23,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.43,56.65,64.23,69.11,seed_demo
+2026-10-24,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55,57.24,64.9,69.83,seed_demo
+2026-10-25,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.68,56.91,64.52,69.43,seed_demo
+2026-10-26,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,53.75,55.94,63.43,68.25,seed_demo
+2026-10-27,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.06,58.35,66.15,71.19,seed_demo
+2026-10-28,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.39,57.66,65.36,70.35,seed_demo
+2026-10-29,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.02,58.31,66.1,71.14,seed_demo
+2026-10-30,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,53.21,55.38,62.79,67.56,seed_demo
+2026-10-31,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.25,57.51,65.2,70.16,seed_demo
+2026-11-01,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.93,57.17,64.82,69.75,seed_demo
+2026-11-02,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.49,56.71,64.3,69.19,seed_demo
+2026-11-03,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.55,56.77,64.37,69.26,seed_demo
+2026-11-04,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,53.98,56.18,63.7,68.54,seed_demo
+2026-11-05,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.17,57.42,65.1,70.05,seed_demo
+2026-11-06,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.64,56.87,64.48,69.38,seed_demo
+2026-11-07,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.4,56.62,64.19,69.08,seed_demo
+2026-11-08,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.03,56.24,63.76,68.61,seed_demo
+2026-11-09,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.16,56.37,63.91,68.77,seed_demo
+2026-11-10,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.88,58.16,65.94,70.96,seed_demo
+2026-11-11,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,54.19,56.4,63.94,68.81,seed_demo
+2026-11-12,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.31,57.57,65.27,70.24,seed_demo
+2026-11-13,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.63,58.95,66.82,71.92,seed_demo
+2026-11-14,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,55.33,57.59,65.29,70.26,seed_demo
+2026-11-15,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.02,58.31,66.1,71.14,seed_demo
+2026-11-16,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,57.56,59.91,67.92,73.09,seed_demo
+2026-11-17,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.04,58.33,66.13,71.16,seed_demo
+2026-11-18,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,56.44,58.75,66.6,71.68,seed_demo
+2026-11-19,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,58.38,60.76,68.89,74.13,seed_demo
+2026-11-20,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,58.34,60.73,68.84,74.09,seed_demo
+2026-11-21,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,58.83,61.23,69.42,74.7,seed_demo
+2026-11-22,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,57.91,60.27,68.33,73.53,seed_demo
+2026-11-23,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,59.67,62.11,70.41,75.77,seed_demo
+2026-11-24,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,59.12,61.54,69.76,75.08,seed_demo
+2026-11-25,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,59.52,61.95,70.23,75.58,seed_demo
+2026-11-26,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,59.21,61.63,69.87,75.19,seed_demo
+2026-11-27,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,61.07,63.56,72.06,77.54,seed_demo
+2026-11-28,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,61.44,63.95,72.5,78.02,seed_demo
+2026-11-29,onion,"পেঁয়াজ (দেশী)",Rangpur,"Rangpur sadar (seed)",kg,59.78,62.22,70.54,75.91,seed_demo
+2026-10-01,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,145.41,151.35,171.58,184.65,seed_demo
+2026-10-02,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,148.2,154.25,174.88,188.19,seed_demo
+2026-10-03,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,143.88,149.75,169.78,182.7,seed_demo
+2026-10-04,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,150.5,156.64,177.59,191.1,seed_demo
+2026-10-05,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,151.07,157.23,178.26,191.82,seed_demo
+2026-10-06,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,146.38,152.36,172.73,185.88,seed_demo
+2026-10-07,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,154.15,160.44,181.9,195.74,seed_demo
+2026-10-08,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,148.49,154.55,175.22,188.55,seed_demo
+2026-10-09,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,150.96,157.13,178.13,191.7,seed_demo
+2026-10-10,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,140.51,146.25,165.8,178.42,seed_demo
+2026-10-11,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,151.99,158.19,179.35,192.99,seed_demo
+2026-10-12,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,152.29,158.51,179.7,193.38,seed_demo
+2026-10-13,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,144.85,150.76,170.92,183.93,seed_demo
+2026-10-14,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,143.38,149.23,169.19,182.06,seed_demo
+2026-10-15,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,147.31,153.32,173.83,187.05,seed_demo
+2026-10-16,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,142.51,148.32,168.16,180.95,seed_demo
+2026-10-17,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,145.31,151.24,171.47,184.51,seed_demo
+2026-10-18,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,134.74,140.24,158.99,171.09,seed_demo
+2026-10-19,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,136.33,141.9,160.87,173.12,seed_demo
+2026-10-20,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,127.2,132.4,150.1,161.53,seed_demo
+2026-10-21,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,130.27,135.58,153.72,165.41,seed_demo
+2026-10-22,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,126.73,131.9,149.54,160.92,seed_demo
+2026-10-23,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,125.14,130.25,147.67,158.91,seed_demo
+2026-10-24,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,126.76,131.93,149.58,160.95,seed_demo
+2026-10-25,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,117.97,122.79,139.2,149.8,seed_demo
+2026-10-26,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,118.18,123.01,139.45,150.07,seed_demo
+2026-10-27,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,126.55,131.71,149.33,160.69,seed_demo
+2026-10-28,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,123.97,129.03,146.28,157.42,seed_demo
+2026-10-29,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,112.22,116.8,132.42,142.5,seed_demo
+2026-10-30,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,119.6,124.49,141.13,151.88,seed_demo
+2026-10-31,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,120.91,125.84,142.67,153.52,seed_demo
+2026-11-01,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,107.54,111.93,126.9,136.55,seed_demo
+2026-11-02,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,116.77,121.54,137.79,148.28,seed_demo
+2026-11-03,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,114.2,118.86,134.76,145.01,seed_demo
+2026-11-04,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,110.76,115.28,130.7,140.64,seed_demo
+2026-11-05,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,113.46,118.09,133.88,144.07,seed_demo
+2026-11-06,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,103.65,107.88,122.31,131.61,seed_demo
+2026-11-07,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,108.22,112.64,127.7,137.42,seed_demo
+2026-11-08,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,107.71,112.1,127.1,136.76,seed_demo
+2026-11-09,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,104.01,108.25,122.73,132.07,seed_demo
+2026-11-10,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,115.85,120.58,136.7,147.11,seed_demo
+2026-11-11,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,103.57,107.8,122.21,131.52,seed_demo
+2026-11-12,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,116.08,120.82,136.97,147.4,seed_demo
+2026-11-13,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,118.23,123.05,139.51,150.12,seed_demo
+2026-11-14,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,112.11,116.68,132.29,142.35,seed_demo
+2026-11-15,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,106.32,110.66,125.46,135.01,seed_demo
+2026-11-16,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,112.73,117.33,133.02,143.14,seed_demo
+2026-11-17,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,121.55,126.51,143.43,154.34,seed_demo
+2026-11-18,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,121.24,126.19,143.06,153.95,seed_demo
+2026-11-19,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,119.37,124.24,140.86,151.57,seed_demo
+2026-11-20,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,120.3,125.21,141.95,152.76,seed_demo
+2026-11-21,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,120.87,125.8,142.63,153.48,seed_demo
+2026-11-22,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,114.14,118.8,134.69,144.94,seed_demo
+2026-11-23,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,117.07,121.85,138.14,148.66,seed_demo
+2026-11-24,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,128.05,133.27,151.1,162.59,seed_demo
+2026-11-25,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,123.14,128.16,145.31,156.36,seed_demo
+2026-11-26,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,128.28,133.51,151.37,162.88,seed_demo
+2026-11-27,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,129.31,134.58,152.59,164.19,seed_demo
+2026-11-28,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,124.97,130.07,147.46,158.69,seed_demo
+2026-11-29,chilli,"কাঁচা মরিচ",Rangpur,"Rangpur sadar (seed)",kg,120.15,125.05,141.78,152.56,seed_demo
+2026-10-01,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2873.17,2990.45,3390.34,3648.35,seed_demo
+2026-10-02,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2844.54,2960.64,3356.56,3611.98,seed_demo
+2026-10-03,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2867.23,2984.26,3383.33,3640.8,seed_demo
+2026-10-04,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2881.48,2999.09,3400.15,3658.89,seed_demo
+2026-10-05,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2840.99,2956.95,3352.37,3607.48,seed_demo
+2026-10-06,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2838.73,2954.59,3349.7,3604.6,seed_demo
+2026-10-07,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2839.67,2955.57,3350.81,3605.8,seed_demo
+2026-10-08,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2909.06,3027.79,3432.69,3693.9,seed_demo
+2026-10-09,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2919.26,3038.42,3444.73,3706.87,seed_demo
+2026-10-10,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2883.02,3000.69,3401.96,3660.84,seed_demo
+2026-10-11,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2927.86,3047.37,3454.87,3717.79,seed_demo
+2026-10-12,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2923.25,3042.57,3449.44,3711.94,seed_demo
+2026-10-13,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2927.44,3046.93,3454.38,3717.25,seed_demo
+2026-10-14,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2914.5,3033.46,3439.11,3700.82,seed_demo
+2026-10-15,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2926.29,3045.73,3453.02,3715.79,seed_demo
+2026-10-16,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2897.83,3016.11,3419.44,3679.65,seed_demo
+2026-10-17,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2960.31,3081.14,3493.17,3758.99,seed_demo
+2026-10-18,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2959.45,3080.24,3492.15,3757.89,seed_demo
+2026-10-19,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2971.71,3093,3506.62,3773.46,seed_demo
+2026-10-20,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2930.32,3049.93,3457.78,3720.91,seed_demo
+2026-10-21,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3006.54,3129.26,3547.72,3817.7,seed_demo
+2026-10-22,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2962.98,3083.92,3496.32,3762.38,seed_demo
+2026-10-23,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3019.39,3142.63,3562.88,3834.01,seed_demo
+2026-10-24,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2991.24,3113.33,3529.66,3798.26,seed_demo
+2026-10-25,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2998.4,3120.79,3538.11,3807.36,seed_demo
+2026-10-26,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3005.83,3128.52,3546.88,3816.79,seed_demo
+2026-10-27,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2985.4,3107.25,3522.77,3790.85,seed_demo
+2026-10-28,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2992.11,3114.24,3530.69,3799.37,seed_demo
+2026-10-29,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3022.29,3145.65,3566.3,3837.69,seed_demo
+2026-10-30,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3000.06,3122.51,3540.07,3809.46,seed_demo
+2026-10-31,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2991.77,3113.88,3530.29,3798.93,seed_demo
+2026-11-01,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3064.1,3189.17,3615.64,3890.79,seed_demo
+2026-11-02,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3020.2,3143.47,3563.84,3835.03,seed_demo
+2026-11-03,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3021.55,3144.88,3565.43,3836.75,seed_demo
+2026-11-04,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3063.45,3188.48,3614.87,3889.95,seed_demo
+2026-11-05,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3002.25,3124.79,3542.65,3812.24,seed_demo
+2026-11-06,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3050.17,3174.67,3599.2,3873.1,seed_demo
+2026-11-07,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2994.7,3116.94,3533.75,3802.67,seed_demo
+2026-11-08,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3054.99,3179.68,3604.89,3879.21,seed_demo
+2026-11-09,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3033.12,3156.92,3579.08,3851.44,seed_demo
+2026-11-10,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2986.38,3108.27,3523.93,3792.09,seed_demo
+2026-11-11,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3024.57,3148.02,3568.99,3840.58,seed_demo
+2026-11-12,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3011.77,3134.7,3553.89,3824.33,seed_demo
+2026-11-13,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3009.65,3132.5,3551.39,3821.65,seed_demo
+2026-11-14,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3020.12,3143.39,3563.74,3834.94,seed_demo
+2026-11-15,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2999.5,3121.92,3539.41,3808.74,seed_demo
+2026-11-16,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3030.97,3154.69,3576.54,3848.72,seed_demo
+2026-11-17,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3010.36,3133.23,3552.22,3822.54,seed_demo
+2026-11-18,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2995.7,3117.98,3534.93,3803.94,seed_demo
+2026-11-19,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2958.27,3079.02,3490.76,3756.4,seed_demo
+2026-11-20,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2996.2,3118.49,3535.52,3804.56,seed_demo
+2026-11-21,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,3001.65,3124.16,3541.95,3811.48,seed_demo
+2026-11-22,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2959.73,3080.53,3492.48,3758.25,seed_demo
+2026-11-23,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2990.81,3112.89,3529.16,3797.73,seed_demo
+2026-11-24,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2960.79,3081.63,3493.73,3759.59,seed_demo
+2026-11-25,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2979.43,3101.04,3515.73,3783.27,seed_demo
+2026-11-26,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2957.84,3078.57,3490.25,3755.86,seed_demo
+2026-11-27,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2997.75,3120.11,3537.35,3806.53,seed_demo
+2026-11-28,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2979.98,3101.62,3516.38,3783.98,seed_demo
+2026-11-29,jute,"পাট (তোষা)",Rangpur,"Rangpur sadar (seed)",maund,2935.17,3054.97,3463.5,3727.06,seed_demo
+2026-10-01,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.49,92.11,104.42,112.37,seed_demo
+2026-10-02,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.75,92.37,104.73,112.69,seed_demo
+2026-10-03,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.83,92.45,104.82,112.79,seed_demo
+2026-10-04,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,87.95,91.54,103.78,111.68,seed_demo
+2026-10-05,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.11,91.71,103.97,111.89,seed_demo
+2026-10-06,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,87.65,91.23,103.43,111.3,seed_demo
+2026-10-07,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.65,92.27,104.61,112.57,seed_demo
+2026-10-08,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,87.8,91.38,103.6,111.48,seed_demo
+2026-10-09,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.03,91.62,103.88,111.78,seed_demo
+2026-10-10,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.84,92.46,104.83,112.8,seed_demo
+2026-10-11,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,87.84,91.43,103.65,111.54,seed_demo
+2026-10-12,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.82,92.44,104.81,112.78,seed_demo
+2026-10-13,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,87.53,91.1,103.29,111.14,seed_demo
+2026-10-14,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.31,91.92,104.21,112.14,seed_demo
+2026-10-15,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.38,91.99,104.29,112.23,seed_demo
+2026-10-16,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.51,92.12,104.44,112.39,seed_demo
+2026-10-17,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.19,92.83,105.24,113.25,seed_demo
+2026-10-18,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.86,92.49,104.85,112.84,seed_demo
+2026-10-19,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.37,93.02,105.46,113.48,seed_demo
+2026-10-20,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.83,92.45,104.82,112.79,seed_demo
+2026-10-21,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.89,93.56,106.07,114.14,seed_demo
+2026-10-22,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.76,92.39,104.74,112.72,seed_demo
+2026-10-23,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.05,92.69,105.08,113.08,seed_demo
+2026-10-24,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.12,92.76,105.16,113.17,seed_demo
+2026-10-25,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.38,94.07,106.65,114.77,seed_demo
+2026-10-26,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.93,93.6,106.12,114.19,seed_demo
+2026-10-27,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.51,94.21,106.8,114.94,seed_demo
+2026-10-28,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.97,93.64,106.16,114.24,seed_demo
+2026-10-29,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.81,93.47,105.98,114.03,seed_demo
+2026-10-30,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.02,94.74,107.4,115.58,seed_demo
+2026-10-31,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.25,93.94,106.49,114.61,seed_demo
+2026-11-01,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.99,94.7,107.37,115.53,seed_demo
+2026-11-02,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.23,94.96,107.65,115.85,seed_demo
+2026-11-03,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.56,94.26,106.86,115,seed_demo
+2026-11-04,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.44,95.17,107.9,116.11,seed_demo
+2026-11-05,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.89,94.6,107.25,115.41,seed_demo
+2026-11-06,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.25,94.97,107.68,115.86,seed_demo
+2026-11-07,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.68,95.42,108.18,116.41,seed_demo
+2026-11-08,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.37,95.1,107.82,116.02,seed_demo
+2026-11-09,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.77,94.48,107.11,115.27,seed_demo
+2026-11-10,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.93,94.64,107.3,115.46,seed_demo
+2026-11-11,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.57,95.3,108.05,116.27,seed_demo
+2026-11-12,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.54,95.28,108.02,116.24,seed_demo
+2026-11-13,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.71,95.46,108.22,116.46,seed_demo
+2026-11-14,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.55,95.28,108.03,116.24,seed_demo
+2026-11-15,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.9,94.61,107.26,115.42,seed_demo
+2026-11-16,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.52,95.25,107.99,116.21,seed_demo
+2026-11-17,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.83,94.53,107.18,115.33,seed_demo
+2026-11-18,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.17,94.9,107.58,115.78,seed_demo
+2026-11-19,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.07,93.74,106.28,114.36,seed_demo
+2026-11-20,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,91.14,94.86,107.55,115.73,seed_demo
+2026-11-21,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.66,93.32,105.8,113.85,seed_demo
+2026-11-22,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.89,93.56,106.07,114.14,seed_demo
+2026-11-23,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.43,93.08,105.53,113.56,seed_demo
+2026-11-24,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,90.15,93.83,106.38,114.47,seed_demo
+2026-11-25,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.65,93.31,105.79,113.84,seed_demo
+2026-11-26,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.46,93.11,105.56,113.59,seed_demo
+2026-11-27,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.99,93.66,106.19,114.27,seed_demo
+2026-11-28,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,88.96,92.59,104.97,112.96,seed_demo
+2026-11-29,lentil,"মসুর ডাল (মোটা)",Rangpur,"Rangpur sadar (seed)",kg,89.17,92.81,105.22,113.23,seed_demo
+2026-10-01,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.17,29.32,33.24,35.77,seed_demo
+2026-10-02,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,27.87,29,32.89,35.38,seed_demo
+2026-10-03,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.27,29.42,33.36,35.89,seed_demo
+2026-10-04,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.62,29.79,33.77,36.34,seed_demo
+2026-10-05,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.67,29.84,33.83,36.4,seed_demo
+2026-10-06,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.79,29.97,33.97,36.56,seed_demo
+2026-10-07,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.7,29.87,33.87,36.44,seed_demo
+2026-10-08,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.06,30.25,34.29,36.91,seed_demo
+2026-10-09,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.58,29.74,33.72,36.28,seed_demo
+2026-10-10,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.13,30.32,34.37,36.99,seed_demo
+2026-10-11,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.31,30.51,34.59,37.22,seed_demo
+2026-10-12,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.42,30.62,34.72,37.36,seed_demo
+2026-10-13,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.48,30.68,34.79,37.43,seed_demo
+2026-10-14,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.62,30.83,34.95,37.61,seed_demo
+2026-10-15,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.31,30.5,34.59,37.21,seed_demo
+2026-10-16,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.29,30.49,34.56,37.2,seed_demo
+2026-10-17,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.68,30.89,35.02,37.69,seed_demo
+2026-10-18,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.24,30.43,34.5,37.12,seed_demo
+2026-10-19,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.12,30.31,34.36,36.98,seed_demo
+2026-10-20,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.65,30.86,34.99,37.65,seed_demo
+2026-10-21,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.21,30.4,34.47,37.09,seed_demo
+2026-10-22,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.49,30.7,34.8,37.45,seed_demo
+2026-10-23,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.64,30.85,34.98,37.64,seed_demo
+2026-10-24,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.26,30.45,34.53,37.15,seed_demo
+2026-10-25,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.39,30.59,34.68,37.32,seed_demo
+2026-10-26,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.47,30.68,34.77,37.43,seed_demo
+2026-10-27,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.49,30.69,34.8,37.44,seed_demo
+2026-10-28,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.68,30.9,35.02,37.7,seed_demo
+2026-10-29,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.05,30.24,34.28,36.89,seed_demo
+2026-10-30,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.47,30.68,34.77,37.43,seed_demo
+2026-10-31,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.16,30.35,34.41,37.03,seed_demo
+2026-11-01,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.87,30.05,34.07,36.66,seed_demo
+2026-11-02,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.78,29.96,33.96,36.55,seed_demo
+2026-11-03,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.1,30.29,34.34,36.95,seed_demo
+2026-11-04,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.29,30.48,34.56,37.19,seed_demo
+2026-11-05,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.85,30.02,34.04,36.62,seed_demo
+2026-11-06,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.54,29.71,33.68,36.25,seed_demo
+2026-11-07,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.59,29.76,33.74,36.31,seed_demo
+2026-11-08,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.96,30.14,34.17,36.77,seed_demo
+2026-11-09,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.95,30.13,34.16,36.76,seed_demo
+2026-11-10,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.4,29.56,33.51,36.06,seed_demo
+2026-11-11,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.81,29.98,34,36.58,seed_demo
+2026-11-12,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.96,30.14,34.17,36.77,seed_demo
+2026-11-13,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.94,30.12,34.15,36.75,seed_demo
+2026-11-14,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.48,29.64,33.61,36.16,seed_demo
+2026-11-15,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.08,30.27,34.31,36.93,seed_demo
+2026-11-16,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.69,29.86,33.85,36.43,seed_demo
+2026-11-17,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.53,29.7,33.67,36.23,seed_demo
+2026-11-18,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.64,29.81,33.8,36.37,seed_demo
+2026-11-19,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.15,30.34,34.4,37.01,seed_demo
+2026-11-20,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,28.8,29.97,33.98,36.56,seed_demo
+2026-11-21,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.2,30.39,34.46,37.08,seed_demo
+2026-11-22,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.3,30.5,34.57,37.21,seed_demo
+2026-11-23,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29,30.18,34.22,36.82,seed_demo
+2026-11-24,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.34,30.53,34.62,37.25,seed_demo
+2026-11-25,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.05,30.24,34.28,36.89,seed_demo
+2026-11-26,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.2,30.39,34.46,37.08,seed_demo
+2026-11-27,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.85,31.07,35.22,37.91,seed_demo
+2026-11-28,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.58,30.79,34.9,37.56,seed_demo
+2026-11-29,rice,"ধান (মোটা, আমন)",Rajshahi,"Rajshahi sadar (seed)",kg,29.88,31.1,35.26,37.94,seed_demo
+2026-10-01,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.28,25.27,28.65,30.83,seed_demo
+2026-10-02,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.42,26.45,30,32.27,seed_demo
+2026-10-03,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.46,26.5,30.04,32.33,seed_demo
+2026-10-04,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.01,26.04,29.51,31.77,seed_demo
+2026-10-05,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.53,26.57,30.13,32.42,seed_demo
+2026-10-06,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.3,26.33,29.85,32.12,seed_demo
+2026-10-07,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.84,25.85,29.31,31.54,seed_demo
+2026-10-08,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.95,25.97,29.44,31.68,seed_demo
+2026-10-09,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.63,25.63,29.06,31.27,seed_demo
+2026-10-10,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.22,26.24,29.76,32.01,seed_demo
+2026-10-11,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,25.12,26.15,29.64,31.9,seed_demo
+2026-10-12,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.97,25.99,29.46,31.71,seed_demo
+2026-10-13,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.72,25.73,29.17,31.39,seed_demo
+2026-10-14,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.88,25.89,29.36,31.59,seed_demo
+2026-10-15,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.34,25.34,28.72,30.91,seed_demo
+2026-10-16,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.83,25.85,29.3,31.54,seed_demo
+2026-10-17,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.28,25.27,28.65,30.83,seed_demo
+2026-10-18,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.59,25.59,29.02,31.22,seed_demo
+2026-10-19,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.81,25.82,29.28,31.5,seed_demo
+2026-10-20,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,24.14,25.12,28.49,30.65,seed_demo
+2026-10-21,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.86,24.84,28.15,30.3,seed_demo
+2026-10-22,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.58,24.54,27.82,29.94,seed_demo
+2026-10-23,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.54,24.51,27.78,29.9,seed_demo
+2026-10-24,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.44,24.4,27.66,29.77,seed_demo
+2026-10-25,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.65,24.62,27.91,30.04,seed_demo
+2026-10-26,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.71,23.64,26.8,28.84,seed_demo
+2026-10-27,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.81,23.74,26.92,28.96,seed_demo
+2026-10-28,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.37,24.32,27.58,29.67,seed_demo
+2026-10-29,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,23.28,24.23,27.47,29.56,seed_demo
+2026-10-30,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.59,23.52,26.66,28.69,seed_demo
+2026-10-31,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.86,23.8,26.97,29.04,seed_demo
+2026-11-01,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.26,23.17,26.27,28.27,seed_demo
+2026-11-02,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.95,22.85,25.9,27.88,seed_demo
+2026-11-03,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.67,22.56,25.57,27.52,seed_demo
+2026-11-04,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.16,23.06,26.15,28.13,seed_demo
+2026-11-05,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.21,23.11,26.21,28.19,seed_demo
+2026-11-06,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.89,22.79,25.83,27.8,seed_demo
+2026-11-07,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.09,22.99,26.07,28.05,seed_demo
+2026-11-08,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.74,22.63,25.65,27.61,seed_demo
+2026-11-09,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.11,23.02,26.09,28.08,seed_demo
+2026-11-10,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.66,22.55,25.56,27.51,seed_demo
+2026-11-11,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.16,23.06,26.15,28.13,seed_demo
+2026-11-12,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.92,22.81,25.87,27.83,seed_demo
+2026-11-13,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.21,22.07,25.03,26.93,seed_demo
+2026-11-14,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.13,23.04,26.11,28.11,seed_demo
+2026-11-15,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.93,22.82,25.88,27.84,seed_demo
+2026-11-16,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.17,23.08,26.16,28.16,seed_demo
+2026-11-17,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.64,22.52,25.54,27.47,seed_demo
+2026-11-18,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.02,22.92,25.98,27.96,seed_demo
+2026-11-19,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.13,23.04,26.11,28.11,seed_demo
+2026-11-20,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.41,22.28,25.26,27.18,seed_demo
+2026-11-21,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.81,22.7,25.74,27.69,seed_demo
+2026-11-22,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.91,22.81,25.85,27.83,seed_demo
+2026-11-23,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.55,22.43,25.43,27.36,seed_demo
+2026-11-24,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.99,22.89,25.95,27.93,seed_demo
+2026-11-25,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.92,22.82,25.87,27.84,seed_demo
+2026-11-26,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.65,22.54,25.55,27.5,seed_demo
+2026-11-27,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,21.8,22.69,25.72,27.68,seed_demo
+2026-11-28,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.44,23.35,26.48,28.49,seed_demo
+2026-11-29,potato,"আলু (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,22.5,23.42,26.55,28.57,seed_demo
+2026-10-01,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,52.22,54.35,61.62,66.31,seed_demo
+2026-10-02,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.88,56.08,63.58,68.42,seed_demo
+2026-10-03,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.68,55.87,63.34,68.16,seed_demo
+2026-10-04,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,52.8,54.95,62.3,67.04,seed_demo
+2026-10-05,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.7,55.89,63.37,68.19,seed_demo
+2026-10-06,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,52.3,54.43,61.71,66.4,seed_demo
+2026-10-07,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,51.57,53.68,60.85,65.49,seed_demo
+2026-10-08,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.94,56.14,63.65,68.49,seed_demo
+2026-10-09,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.65,55.84,63.31,68.12,seed_demo
+2026-10-10,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,52.29,54.43,61.7,66.4,seed_demo
+2026-10-11,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,54.51,56.74,64.32,69.22,seed_demo
+2026-10-12,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.76,55.96,63.44,68.27,seed_demo
+2026-10-13,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,54.56,56.79,64.38,69.28,seed_demo
+2026-10-14,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.67,55.86,63.33,68.15,seed_demo
+2026-10-15,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,53.73,55.92,63.4,68.22,seed_demo
+2026-10-16,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,56.01,58.3,66.09,71.13,seed_demo
+2026-10-17,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,56.71,59.02,66.92,72,seed_demo
+2026-10-18,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,57.22,59.56,67.52,72.66,seed_demo
+2026-10-19,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,57,59.33,67.26,72.38,seed_demo
+2026-10-20,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,56.64,58.95,66.84,71.92,seed_demo
+2026-10-21,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,57.24,59.57,67.54,72.68,seed_demo
+2026-10-22,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,57.66,60.01,68.04,73.21,seed_demo
+2026-10-23,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,57.68,60.03,68.06,73.24,seed_demo
+2026-10-24,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.35,61.78,70.03,75.37,seed_demo
+2026-10-25,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.2,60.58,68.68,73.91,seed_demo
+2026-10-26,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.35,60.73,68.85,74.09,seed_demo
+2026-10-27,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.03,62.48,70.84,76.23,seed_demo
+2026-10-28,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.44,60.82,68.96,74.2,seed_demo
+2026-10-29,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.32,61.74,70,75.32,seed_demo
+2026-10-30,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.73,63.21,71.66,77.12,seed_demo
+2026-10-31,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.86,61.27,69.45,74.75,seed_demo
+2026-11-01,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.56,61.99,70.28,75.63,seed_demo
+2026-11-02,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.29,61.71,69.96,75.29,seed_demo
+2026-11-03,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,61.2,63.7,72.22,77.71,seed_demo
+2026-11-04,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,61.96,64.49,73.11,78.68,seed_demo
+2026-11-05,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.74,62.18,70.49,75.86,seed_demo
+2026-11-06,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,62.06,64.59,73.23,78.8,seed_demo
+2026-11-07,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.64,63.12,71.56,77.01,seed_demo
+2026-11-08,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,61.7,64.22,72.81,78.35,seed_demo
+2026-11-09,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.16,62.61,70.99,76.38,seed_demo
+2026-11-10,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.03,62.48,70.84,76.23,seed_demo
+2026-11-11,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,61.35,63.85,72.39,77.9,seed_demo
+2026-11-12,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,61.84,64.36,72.97,78.52,seed_demo
+2026-11-13,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.96,61.37,69.57,74.87,seed_demo
+2026-11-14,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.42,62.89,71.3,76.73,seed_demo
+2026-11-15,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,61.3,63.8,72.33,77.84,seed_demo
+2026-11-16,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.39,62.85,71.26,76.68,seed_demo
+2026-11-17,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.73,62.17,70.48,75.85,seed_demo
+2026-11-18,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.84,63.33,71.79,77.26,seed_demo
+2026-11-19,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.61,62.05,70.34,75.7,seed_demo
+2026-11-20,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.45,62.92,71.33,76.76,seed_demo
+2026-11-21,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.1,62.56,70.92,76.32,seed_demo
+2026-11-22,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.23,62.69,71.07,76.48,seed_demo
+2026-11-23,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.73,61.12,69.3,74.57,seed_demo
+2026-11-24,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.88,61.28,69.48,74.76,seed_demo
+2026-11-25,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,60.07,62.52,70.88,76.27,seed_demo
+2026-11-26,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.46,60.84,68.98,74.22,seed_demo
+2026-11-27,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.89,62.34,70.67,76.05,seed_demo
+2026-11-28,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,58.06,60.43,68.51,73.72,seed_demo
+2026-11-29,onion,"পেঁয়াজ (দেশী)",Rajshahi,"Rajshahi sadar (seed)",kg,59.02,61.43,69.64,74.94,seed_demo
+2026-10-01,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,152.94,159.18,180.47,194.2,seed_demo
+2026-10-02,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,144.81,150.72,170.88,183.88,seed_demo
+2026-10-03,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,134.91,140.41,159.19,171.3,seed_demo
+2026-10-04,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,135.3,140.82,159.65,171.8,seed_demo
+2026-10-05,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,138.93,144.6,163.94,176.41,seed_demo
+2026-10-06,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,128.73,133.98,151.9,163.46,seed_demo
+2026-10-07,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,134.6,140.09,158.83,170.91,seed_demo
+2026-10-08,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,130.14,135.45,153.57,165.25,seed_demo
+2026-10-09,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,136.06,141.62,160.55,172.78,seed_demo
+2026-10-10,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,133.13,138.56,157.09,169.04,seed_demo
+2026-10-11,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,132.93,138.36,156.86,168.8,seed_demo
+2026-10-12,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,127.29,132.48,150.2,161.63,seed_demo
+2026-10-13,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,119.67,124.56,141.21,151.96,seed_demo
+2026-10-14,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,119.05,123.91,140.48,151.17,seed_demo
+2026-10-15,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,128.75,134.01,151.92,163.49,seed_demo
+2026-10-16,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,118.14,122.96,139.41,150.01,seed_demo
+2026-10-17,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,115.08,119.77,135.79,146.12,seed_demo
+2026-10-18,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,121.52,126.47,143.39,154.29,seed_demo
+2026-10-19,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,118.04,122.86,139.29,149.89,seed_demo
+2026-10-20,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,116.4,121.15,137.35,147.8,seed_demo
+2026-10-21,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,116.36,121.11,137.3,147.75,seed_demo
+2026-10-22,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,118.66,123.51,140.02,150.68,seed_demo
+2026-10-23,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,114.73,119.41,135.38,145.68,seed_demo
+2026-10-24,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,113.96,118.61,134.47,144.7,seed_demo
+2026-10-25,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,128.07,133.3,151.12,162.63,seed_demo
+2026-10-26,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,127.79,133,150.79,162.26,seed_demo
+2026-10-27,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,122.65,127.65,144.73,155.73,seed_demo
+2026-10-28,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,119.86,124.75,141.43,152.2,seed_demo
+2026-10-29,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,120.84,125.78,142.59,153.45,seed_demo
+2026-10-30,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,130.31,135.63,153.77,165.47,seed_demo
+2026-10-31,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,122.75,127.76,144.85,155.87,seed_demo
+2026-11-01,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,129.58,134.86,152.9,164.53,seed_demo
+2026-11-02,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,135.88,141.43,160.34,172.54,seed_demo
+2026-11-03,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,131.94,137.33,155.69,167.54,seed_demo
+2026-11-04,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,130.9,136.24,154.46,166.21,seed_demo
+2026-11-05,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,137.41,143.02,162.14,174.48,seed_demo
+2026-11-06,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,130,135.31,153.4,165.08,seed_demo
+2026-11-07,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,134.62,140.12,158.85,170.95,seed_demo
+2026-11-08,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,141.25,147.01,166.67,179.35,seed_demo
+2026-11-09,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,136.31,141.88,160.85,173.09,seed_demo
+2026-11-10,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,137.04,142.63,161.71,174.01,seed_demo
+2026-11-11,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,136.42,141.99,160.98,173.23,seed_demo
+2026-11-12,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,135.2,140.72,159.54,171.68,seed_demo
+2026-11-13,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,144.42,150.32,170.42,183.39,seed_demo
+2026-11-14,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,137.53,143.14,162.29,174.63,seed_demo
+2026-11-15,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,138.81,144.48,163.8,176.27,seed_demo
+2026-11-16,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,133.07,138.5,157.02,168.97,seed_demo
+2026-11-17,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,136.12,141.67,160.62,172.84,seed_demo
+2026-11-18,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,133.12,138.55,157.08,169.03,seed_demo
+2026-11-19,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,128.3,133.54,151.39,162.92,seed_demo
+2026-11-20,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,137.02,142.61,161.68,173.98,seed_demo
+2026-11-21,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,138.81,144.48,163.8,176.27,seed_demo
+2026-11-22,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,139.11,144.78,164.15,176.63,seed_demo
+2026-11-23,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,127.16,132.35,150.05,161.47,seed_demo
+2026-11-24,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,128.49,133.73,151.62,163.15,seed_demo
+2026-11-25,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,122.72,127.73,144.81,155.83,seed_demo
+2026-11-26,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,127.1,132.29,149.98,161.39,seed_demo
+2026-11-27,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,126.68,131.85,149.48,160.86,seed_demo
+2026-11-28,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,116.94,121.72,137.99,148.5,seed_demo
+2026-11-29,chilli,"কাঁচা মরিচ",Rajshahi,"Rajshahi sadar (seed)",kg,127.05,132.24,149.92,161.33,seed_demo
+2026-10-01,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2995.34,3117.6,3534.5,3803.47,seed_demo
+2026-10-02,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3047.09,3171.46,3595.57,3869.18,seed_demo
+2026-10-03,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3031.03,3154.75,3576.62,3848.8,seed_demo
+2026-10-04,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3001.83,3124.36,3542.16,3811.72,seed_demo
+2026-10-05,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3009.99,3132.84,3551.79,3822.06,seed_demo
+2026-10-06,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3001.38,3123.88,3541.63,3811.13,seed_demo
+2026-10-07,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3006.94,3129.68,3548.19,3818.21,seed_demo
+2026-10-08,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2962.4,3083.31,3495.63,3761.64,seed_demo
+2026-10-09,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3024.36,3147.81,3568.74,3840.33,seed_demo
+2026-10-10,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3017.15,3140.3,3560.24,3831.17,seed_demo
+2026-10-11,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2990.13,3112.17,3528.35,3796.85,seed_demo
+2026-10-12,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3005.43,3128.1,3546.41,3816.28,seed_demo
+2026-10-13,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3014.17,3137.2,3556.72,3827.38,seed_demo
+2026-10-14,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2946.03,3066.27,3476.32,3740.85,seed_demo
+2026-10-15,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3002.36,3124.9,3542.78,3812.38,seed_demo
+2026-10-16,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2945.34,3065.56,3475.5,3739.98,seed_demo
+2026-10-17,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2951.48,3071.95,3482.75,3747.78,seed_demo
+2026-10-18,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2966.98,3088.08,3501.04,3767.46,seed_demo
+2026-10-19,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2996.34,3118.64,3535.68,3804.74,seed_demo
+2026-10-20,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3015.09,3138.15,3557.81,3828.54,seed_demo
+2026-10-21,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,2990.08,3112.13,3528.29,3796.8,seed_demo
+2026-10-22,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3033.06,3156.86,3579.01,3851.37,seed_demo
+2026-10-23,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3002.87,3125.43,3543.39,3813.02,seed_demo
+2026-10-24,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3031.92,3155.67,3577.67,3849.92,seed_demo
+2026-10-25,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3008.02,3130.8,3549.46,3819.58,seed_demo
+2026-10-26,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3064.34,3189.41,3615.92,3891.08,seed_demo
+2026-10-27,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3002.86,3125.42,3543.37,3813.01,seed_demo
+2026-10-28,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3044.41,3168.67,3592.4,3865.78,seed_demo
+2026-10-29,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3019.58,3142.83,3563.1,3834.25,seed_demo
+2026-10-30,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3021.24,3144.56,3565.06,3836.36,seed_demo
+2026-10-31,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3053.09,3177.71,3602.65,3876.81,seed_demo
+2026-11-01,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3069.14,3194.41,3621.59,3897.18,seed_demo
+2026-11-02,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3113.7,3240.79,3674.17,3953.76,seed_demo
+2026-11-03,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3121.61,3249.02,3683.5,3963.8,seed_demo
+2026-11-04,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3090.53,3216.68,3646.83,3924.35,seed_demo
+2026-11-05,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3072.33,3197.73,3625.35,3901.23,seed_demo
+2026-11-06,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3089.88,3216,3646.06,3923.52,seed_demo
+2026-11-07,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3142.37,3270.63,3708,3990.17,seed_demo
+2026-11-08,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3131.16,3258.96,3694.77,3975.93,seed_demo
+2026-11-09,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3123.17,3250.64,3685.34,3965.78,seed_demo
+2026-11-10,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3157.49,3286.37,3725.84,4009.37,seed_demo
+2026-11-11,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3107.27,3234.1,3666.58,3945.6,seed_demo
+2026-11-12,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3177.57,3307.27,3749.53,4034.87,seed_demo
+2026-11-13,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3129.4,3257.14,3692.69,3973.71,seed_demo
+2026-11-14,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3138.5,3266.6,3703.43,3985.25,seed_demo
+2026-11-15,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3166.85,3296.11,3736.88,4021.25,seed_demo
+2026-11-16,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3159.51,3288.46,3728.22,4011.92,seed_demo
+2026-11-17,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3117.23,3244.47,3678.33,3958.25,seed_demo
+2026-11-18,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3131.5,3259.32,3695.17,3976.37,seed_demo
+2026-11-19,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3140.62,3268.81,3705.93,3987.95,seed_demo
+2026-11-20,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3132.21,3260.06,3696.01,3977.27,seed_demo
+2026-11-21,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3109.7,3236.63,3669.45,3948.69,seed_demo
+2026-11-22,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3155.93,3284.74,3724,4007.38,seed_demo
+2026-11-23,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3122.68,3250.14,3684.76,3965.17,seed_demo
+2026-11-24,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3122.17,3249.6,3684.16,3964.51,seed_demo
+2026-11-25,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3108.16,3235.02,3667.63,3946.72,seed_demo
+2026-11-26,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3109.34,3236.25,3669.02,3948.23,seed_demo
+2026-11-27,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3117.49,3244.73,3678.64,3958.57,seed_demo
+2026-11-28,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3090.17,3216.3,3646.4,3923.89,seed_demo
+2026-11-29,jute,"পাট (তোষা)",Rajshahi,"Rajshahi sadar (seed)",maund,3108.74,3235.63,3668.31,3947.47,seed_demo
+2026-10-01,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.12,96.92,109.88,118.24,seed_demo
+2026-10-02,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.19,97,109.96,118.34,seed_demo
+2026-10-03,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.59,97.41,110.44,118.84,seed_demo
+2026-10-04,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.43,97.24,110.25,118.63,seed_demo
+2026-10-05,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.16,96.96,109.93,118.29,seed_demo
+2026-10-06,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.23,97.04,110.01,118.39,seed_demo
+2026-10-07,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.18,96.98,109.95,118.32,seed_demo
+2026-10-08,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.1,96.9,109.86,118.22,seed_demo
+2026-10-09,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.73,97.56,110.6,119.02,seed_demo
+2026-10-10,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.23,97.04,110.01,118.39,seed_demo
+2026-10-11,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.02,97.86,110.94,119.39,seed_demo
+2026-10-12,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.6,97.42,110.45,118.85,seed_demo
+2026-10-13,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.67,97.49,110.53,118.94,seed_demo
+2026-10-14,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.8,96.59,109.5,117.84,seed_demo
+2026-10-15,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.37,97.18,110.18,118.56,seed_demo
+2026-10-16,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.18,96.99,109.95,118.33,seed_demo
+2026-10-17,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.33,97.14,110.13,118.51,seed_demo
+2026-10-18,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.01,96.81,109.75,118.11,seed_demo
+2026-10-19,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.38,97.19,110.19,118.57,seed_demo
+2026-10-20,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.17,96.97,109.94,118.3,seed_demo
+2026-10-21,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.21,97.01,109.99,118.35,seed_demo
+2026-10-22,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.41,96.19,109.04,117.35,seed_demo
+2026-10-23,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.51,96.29,109.16,117.47,seed_demo
+2026-10-24,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.76,96.54,109.46,117.78,seed_demo
+2026-10-25,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.28,95.01,107.71,115.91,seed_demo
+2026-10-26,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.09,95.85,108.67,116.94,seed_demo
+2026-10-27,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.25,94.97,107.68,115.86,seed_demo
+2026-10-28,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.11,94.83,107.51,115.69,seed_demo
+2026-10-29,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.84,95.59,108.37,116.62,seed_demo
+2026-10-30,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.13,94.85,107.53,115.72,seed_demo
+2026-10-31,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.2,95.96,108.8,117.07,seed_demo
+2026-11-01,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.14,95.9,108.73,117,seed_demo
+2026-11-02,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.73,95.47,108.24,116.47,seed_demo
+2026-11-03,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,90.75,94.45,107.09,115.23,seed_demo
+2026-11-04,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.01,94.73,107.39,115.57,seed_demo
+2026-11-05,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.15,95.91,108.74,117.01,seed_demo
+2026-11-06,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.62,95.36,108.11,116.34,seed_demo
+2026-11-07,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.2,94.92,107.62,115.8,seed_demo
+2026-11-08,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.36,96.13,108.98,117.28,seed_demo
+2026-11-09,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.29,96.05,108.9,117.18,seed_demo
+2026-11-10,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.59,95.33,108.08,116.3,seed_demo
+2026-11-11,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.37,96.14,109,117.29,seed_demo
+2026-11-12,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.77,96.56,109.47,117.8,seed_demo
+2026-11-13,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.5,96.27,109.15,117.45,seed_demo
+2026-11-14,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,91.82,95.57,108.35,116.6,seed_demo
+2026-11-15,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.49,96.26,109.14,117.44,seed_demo
+2026-11-16,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.29,97.1,110.08,118.46,seed_demo
+2026-11-17,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.18,96.99,109.95,118.33,seed_demo
+2026-11-18,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,92.93,96.72,109.66,118,seed_demo
+2026-11-19,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.29,97.1,110.08,118.46,seed_demo
+2026-11-20,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.48,97.3,110.31,118.71,seed_demo
+2026-11-21,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.18,96.98,109.95,118.32,seed_demo
+2026-11-22,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.1,97.94,111.04,119.49,seed_demo
+2026-11-23,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,93.7,97.52,110.57,118.97,seed_demo
+2026-11-24,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.5,98.36,111.51,120,seed_demo
+2026-11-25,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.81,98.68,111.88,120.39,seed_demo
+2026-11-26,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.13,97.97,111.07,119.52,seed_demo
+2026-11-27,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.53,98.38,111.55,120.02,seed_demo
+2026-11-28,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.19,98.03,111.14,119.6,seed_demo
+2026-11-29,lentil,"মসুর ডাল (মোটা)",Rajshahi,"Rajshahi sadar (seed)",kg,94.59,98.46,111.62,120.12,seed_demo
