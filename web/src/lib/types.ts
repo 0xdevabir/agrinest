@@ -121,3 +121,77 @@ export const HEALTH: Record<Health, { color: string; text: string; bn: string; e
   urgent: { color: '#d9443f', text: '#ad2a25', bn: 'জরুরি', en: 'Urgent' },
   unknown: { color: '#3a9db0', text: '#1d6573', bn: 'স্ক্যান হয়নি', en: 'Not scanned' },
 }
+
+/** Outbreak Radar. Areas are blurred circles at upazila/district level; `cases` is only sent to the district's own officer. */
+export type RiskLevel = 'none' | 'low' | 'medium' | 'high'
+
+export type Outbreak = {
+  id: number
+  disease: string
+  disease_bn: string
+  disease_en: string
+  crop: string
+  crop_bn: string
+  crop_en: string
+  district: string
+  district_bn: string
+  upazila: string | null
+  case_count: number
+  verified_count: number
+  center: { lat: number; lng: number }
+  radius_km: number
+  first_seen_at: string | null
+  last_seen_at: string | null
+  trend: 'new' | 'growing' | 'stable' | 'declining' | null
+  status: 'active' | 'resolved'
+  risk: { score: number; level: RiskLevel; level_bn: string; level_en: string; favourability: number; why_bn: string | null; why_en: string | null; weather_cached: boolean }
+  advice_bn: string
+  advice_en: string
+  cases?: { field_id: number; field_name: string; lat: number; lng: number; upazila: string | null; verified: boolean; scan_ids: number[]; last_scan_at: string | null }[]
+  my_field?: { id: number; name: string } | null
+  distance_km?: number
+  alerted_at?: string
+}
+
+export type OutbreakList = {
+  outbreaks: Outbreak[]
+  districts: { district: string; district_bn: string; outbreaks: number; cases: number; verified: number; level: RiskLevel }[]
+  config: { radius_km: number; window_days: number; min_cases: number }
+}
+
+export type DistrictRisk = {
+  district: string
+  district_bn: string
+  risk: number
+  level: RiskLevel
+  disease: string
+  disease_bn: string
+  disease_en: string
+  crop: string
+  favourability: number
+  proximity: number
+  outbreaks: number
+  cases: number
+  verified: number
+  has_forecast: boolean
+  weather_cached: boolean
+  days: { day: string; risk: number; level: RiskLevel }[]
+  why_bn: string
+  why_en: string
+}
+
+export type RiskForecast = { days: number; districts: DistrictRisk[]; weather_cached: boolean }
+
+export const RISK: Record<RiskLevel, { color: string; text: string; bn: string; en: string }> = {
+  high: { color: '#d9443f', text: '#ad2a25', bn: 'উচ্চ ঝুঁকি', en: 'High risk' },
+  medium: { color: '#e07b2c', text: '#9a4a0f', bn: 'মাঝারি ঝুঁকি', en: 'Medium risk' },
+  low: { color: '#d9a21b', text: '#7a5600', bn: 'কম ঝুঁকি', en: 'Low risk' },
+  none: { color: '#4fa35b', text: '#2e6b38', bn: 'ঝুঁকি নেই', en: 'No risk' },
+}
+
+export const TREND: Record<string, { bn: string; en: string }> = {
+  new: { bn: 'নতুন', en: 'New' },
+  growing: { bn: 'বাড়ছে', en: 'Growing' },
+  stable: { bn: 'স্থির', en: 'Stable' },
+  declining: { bn: 'কমছে', en: 'Declining' },
+}
