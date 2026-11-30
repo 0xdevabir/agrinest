@@ -11,6 +11,8 @@ export default function OfflinePage() {
       <p>এই পাতাটি আগে খোলা হয়নি, তাই অফলাইনে দেখা যাচ্ছে না। আপনার খামারের পাতা অফলাইনেও খোলে।</p>
       <p className="sub small" lang="en">You are offline and this page was not saved yet. Your farm page still opens offline.</p>
       <div className="stack">
+        {/* A full navigation on purpose, so the service worker serves the cached farm page. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="btn block" href="/">আমার খামার / My farm</a>
       </div>
     </main>
