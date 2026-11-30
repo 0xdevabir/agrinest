@@ -50,7 +50,12 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Hard ceiling from the moment a token is issued: after 90 days everyone signs in again.
+    'expiration' => (int) env('SANCTUM_MAX_LIFETIME_MINUTES', 60 * 24 * 90),
+
+    // Sliding expiry: each token's expires_at is pushed this many days past its last use
+    // (App\Http\Middleware\RefreshTokenExpiry), so an idle token dies after 30 days.
+    'token_ttl_days' => (int) env('SANCTUM_TOKEN_TTL_DAYS', 30),
 
     /*
     |--------------------------------------------------------------------------

@@ -8,13 +8,18 @@ import { Segmented, StepBar } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useApp, type User } from '@/lib/app'
 
-const DEMO: { phone: string; mark: MarkName; bn: string; en: string }[] = [
-  { phone: '01700000001', mark: 'farmer', bn: 'কৃষক', en: 'Farmer' },
-  { phone: '01700000002', mark: 'agent', bn: 'এজেন্ট', en: 'Agent' },
-  { phone: '01700000003', mark: 'officer', bn: 'কর্মকর্তা', en: 'Officer' },
-  { phone: '01700000004', mark: 'buyer', bn: 'ক্রেতা', en: 'Buyer' },
-  { phone: '01700000007', mark: 'admin', bn: 'প্রশাসক', en: 'Admin' },
+// Demo accounts have random passwords; the server signs them in only when DEMO_LOGIN=true.
+const DEMO: { role: string; mark: MarkName; bn: string; en: string }[] = [
+  { role: 'farmer', mark: 'farmer', bn: 'কৃষক', en: 'Farmer' },
+  { role: 'agent', mark: 'agent', bn: 'এজেন্ট', en: 'Agent' },
+  { role: 'officer', mark: 'officer', bn: 'কর্মকর্তা', en: 'Officer' },
+  { role: 'buyer', mark: 'buyer', bn: 'ক্রেতা', en: 'Buyer' },
+  { role: 'admin', mark: 'admin', bn: 'প্রশাসক', en: 'Admin' },
 ]
+
+type Division = { id: string; en: string; bn: string; districts: { en: string; bn: string }[] }
+
+const PHONE_PATTERN = '^(?:\\+?88)?01[3-9][0-9]{8}$'
 
 export default function LoginPage() {
   const { t, lang, setLang, signIn, user, ready } = useApp()
@@ -27,7 +32,22 @@ export default function LoginPage() {
   const [step, setStep] = useState(1)
   const steps = [t('ধরন', 'Type'), t('তথ্য', 'Details'), t('এলাকা', 'Area')]
 
+  const [demoRoles, setDemoRoles] = useState<string[]>([])
+  const [divisions, setDivisions] = useState<Division[]>([])
+
   useEffect(() => { if (ready && user) router.replace('/') }, [ready, user, router])
+
+  // Both are public and optional: without them the page still signs people in.
+  useEffect(() => {
+    api<{ demo: boolean; demo_roles: string[] }>('/auth/config')
+      .then((c) => setDemoRoles(c.demo ? c.demo_roles : []))
+      .catch(() => setDemoRoles([]))
+    api<{ divisions: Division[] }>('/districts')
+      .then((d) => setDivisions(d.divisions))
+      .catch(() => setDivisions([]))
+  }, [])
+
+  const demos = DEMO.filter((d) => demoRoles.includes(d.role))
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value })
 
@@ -68,8 +88,8 @@ export default function LoginPage() {
         <Segmented value={mode} onChange={(m) => { setMode(m); setStep(1); setError('') }} options={[{ id: 'login', label: t('প্রবেশ', 'Sign in') }, { id: 'register', label: t('নতুন অ্যাকাউন্ট', 'New account') }]} />
         {mode === 'login' && (
           <>
-            <input className="input" required inputMode="tel" placeholder={t('মোবাইল নম্বর', 'Mobile number')} autoComplete="tel" value={form.phone} onChange={set('phone')} />
-            <input className="input" required type="password" placeholder={t('পাসওয়ার্ড', 'Password')} autoComplete="current-password" value={form.password} onChange={set('password')} />
+            <input className="input" required inputMode="tel" aria-label={t('মোবাইল নম্বর', 'Mobile number')} placeholder={t('মোবাইল নম্বর', 'Mobile number')} autoComplete="tel" value={form.phone} onChange={set('phone')} />
+            <input className="input" required type="password" aria-label={t('পাসওয়ার্ড', 'Password')} placeholder={t('পাসওয়ার্ড', 'Password')} autoComplete="current-password" value={form.password} onChange={set('password')} />
           </>
         )}
         {mode === 'register' && step === 1 && (
@@ -81,15 +101,26 @@ export default function LoginPage() {
         {mode === 'register' && step === 2 && (
           <>
             <StepBar steps={steps} step={2} title={t('আপনার তথ্য দিন', 'Enter your details')} hint={t('মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে পরে প্রবেশ করবেন', 'You will sign in with this mobile number and password')} />
-            <input className="input" required placeholder={t('আপনার নাম', 'Your name')} autoComplete="name" value={form.name} onChange={set('name')} />
-            <input className="input" required inputMode="tel" placeholder={t('মোবাইল নম্বর', 'Mobile number')} autoComplete="tel" value={form.phone} onChange={set('phone')} />
-            <input className="input" required type="password" minLength={6} placeholder={t('পাসওয়ার্ড', 'Password')} autoComplete="new-password" value={form.password} onChange={set('password')} />
+            <input className="input" required aria-label={t('আপনার নাম', 'Your name')} placeholder={t('আপনার নাম', 'Your name')} autoComplete="name" value={form.name} onChange={set('name')} />
+            <input className="input" required inputMode="tel" pattern={PHONE_PATTERN} title={t('১১ সংখ্যার মোবাইল নম্বর, যেমন 017XXXXXXXX', '11-digit mobile number, like 017XXXXXXXX')} aria-label={t('মোবাইল নম্বর', 'Mobile number')} placeholder={t('মোবাইল নম্বর (017XXXXXXXX)', 'Mobile number (017XXXXXXXX)')} autoComplete="tel" value={form.phone} onChange={set('phone')} />
+            <input className="input" required type="password" minLength={8} aria-label={t('পাসওয়ার্ড', 'Password')} placeholder={t('পাসওয়ার্ড (অন্তত ৮ অক্ষর)', 'Password (at least 8 characters)')} autoComplete="new-password" value={form.password} onChange={set('password')} />
           </>
         )}
         {mode === 'register' && step === 3 && (
           <>
             <StepBar steps={steps} step={3} title={role === 'farmer' ? t('আপনার এলাকা', 'Your area') : t('আপনার ব্যবসা', 'Your business')} hint={role === 'farmer' ? t('এরপর মানচিত্রে আপনার প্রথম জমি আঁকবেন', 'Next you will draw your first land on the map') : t('এরপর বাজারে ফসলের দর দেখবেন', 'Next you will see crop prices in the market')} />
-            <input className="input" required placeholder={t('জেলা', 'District')} value={form.district} onChange={set('district')} />
+            {divisions.length > 0 ? (
+              <select className="input" required aria-label={t('জেলা', 'District')} value={form.district} onChange={set('district')}>
+                <option value="" disabled>{t('জেলা বেছে নিন', 'Choose your district')}</option>
+                {divisions.map((div) => (
+                  <optgroup key={div.id} label={t(div.bn, div.en)}>
+                    {div.districts.map((d) => <option key={d.en} value={d.en}>{t(d.bn, d.en)}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            ) : (
+              <input className="input" required aria-label={t('জেলা', 'District')} placeholder={t('জেলা', 'District')} value={form.district} onChange={set('district')} />
+            )}
             {role === 'farmer' && <input className="input" placeholder={t('গ্রাম', 'Village')} value={form.village} onChange={set('village')} />}
             {role === 'buyer' && (
               <>
@@ -109,12 +140,12 @@ export default function LoginPage() {
           <button className="btn grow" disabled={busy}>{busy ? '…' : mode === 'login' ? t('প্রবেশ করুন', 'Sign in') : step < 3 ? `${t('পরের ধাপ', 'Next')} →` : t('শুরু করুন', 'Get started')}</button>
         </div>
 
-        {mode === 'login' && (
+        {mode === 'login' && demos.length > 0 && (
           <div>
             <div className="sub small" style={{ textAlign: 'center', marginBottom: 8 }}>{t('ডেমো হিসেবে দেখুন', 'Try a demo account')}</div>
-            <div className="grid-2" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
-              {DEMO.map((d) => (
-                <button type="button" key={d.phone} className="btn soft small" style={{ flexDirection: 'column', gap: 0, padding: '8px 2px', minHeight: 62, fontSize: 12 }} disabled={busy} onClick={() => enter('/auth/login', { phone: d.phone, password: 'password' })}>
+            <div className="grid-2" style={{ gridTemplateColumns: `repeat(${demos.length}, 1fr)` }}>
+              {demos.map((d) => (
+                <button type="button" key={d.role} aria-label={t(`ডেমো ${d.bn} হিসেবে প্রবেশ`, `Sign in as demo ${d.en}`)} className="btn soft small" style={{ flexDirection: 'column', gap: 0, padding: '8px 2px', minHeight: 62, fontSize: 12 }} disabled={busy} onClick={() => enter(`/auth/demo/${d.role}`, {})}>
                   <Mark name={d.mark} frame="demo" />{t(d.bn, d.en)}
                 </button>
               ))}
