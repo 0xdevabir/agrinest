@@ -20,7 +20,9 @@ HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-240}"
 
 log() { printf '[%s] deploy: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 die() { log "ERROR: $*" >&2; exit 1; }
-compose() { docker compose -p "$PROJECT" "$@"; }
+# stdin is /dev/null: the deploy workflow pipes this script into `bash -s`, and
+# `compose exec` would otherwise swallow the rest of the script from stdin.
+compose() { docker compose -p "$PROJECT" "$@" </dev/null; }
 env_value() {
   local value
   value="$(grep -E "^$1=" .env 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'" || true)"
