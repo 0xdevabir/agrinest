@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
-import { api } from '@/lib/api'
+import { api, apiRequest } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
 import { HEALTH, type Crop, type Field, type Health, type Scan } from '@/lib/types'
 import { CropPicture, Mark } from './picture'
@@ -35,12 +35,26 @@ const Err = ({ text }: { text: string }) => (text ? <div className="notice high"
 export function FarmerForm({ label, onBack, onDone }: { label: ReactNode; onBack?: () => void; onDone: (farmer: { id: number; name: string }, linked: boolean) => void | Promise<void> }) {
   const { t } = useApp()
   const [form, setForm] = useState({ name: '', phone: '', village: '' })
+  const [requested, setRequested] = useState<string | null>(null)
   const { busy, error, run } = useSubmit()
 
   const submit = () => run(async () => {
-    const res = await api<{ farmer: { id: number; name: string }; linked: boolean }>('/agent/farmers', { body: form })
+    const { data: res, status } = await apiRequest<{ farmer: { id: number; name: string }; linked: boolean; pending?: boolean; message?: string; message_en?: string }>('/agent/farmers', { body: form })
+    // 202: the farmer already has an account, so they must approve this agent first.
+    if (status === 202 || res.pending) {
+      setRequested((t(res.message ?? '', res.message_en ?? res.message ?? '') || t('কৃষকের কাছে অনুরোধ পাঠানো হয়েছে। তিনি অনুমোদন করলে তালিকায় আসবেন।', 'Request sent to the farmer. They will appear in your list once they approve.')))
+      return
+    }
     await onDone(res.farmer, res.linked)
   })
+
+  if (requested) {
+    return (
+      <FlowDone icon={<Mark name="handshake" />} title={t('অনুরোধ পাঠানো হয়েছে', 'Request sent')} body={requested}>
+        <button type="button" className="btn soft block" onClick={() => { setRequested(null); setForm({ name: '', phone: '', village: '' }); onBack?.() }}>{onBack ? t('ঠিক আছে', 'OK') : t('আরেকজন যোগ করুন', 'Add another farmer')}</button>
+      </FlowDone>
+    )
+  }
 
   return (
     <>

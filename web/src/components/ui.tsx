@@ -3,8 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { UnreadCount, useUnreadAlerts } from '@/components/alerts'
 import { TabGlyph, type TabIcon } from '@/components/tab-icons'
 import { useApp, type Role } from '@/lib/app'
+import { moreLinksFor } from '@/lib/nav'
 import { HEALTH, type Health } from '@/lib/types'
 
 export function Sheet({ title, subtitle, onClose, children, overMap }: { title: ReactNode; subtitle?: ReactNode; onClose: () => void; children: ReactNode; overMap?: boolean }) {
@@ -120,31 +122,71 @@ const TABS: Record<Role, { href: string; icon: TabIcon; bn: string; en: string }
   ],
 }
 
+const MORE = '#more'
+const under = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`))
+
+/**
+ * The main tabs for the role, then "আরও / More", which opens a sheet of the pages in
+ * lib/nav.ts. Add new pages there rather than here, so the bar never gets crowded.
+ */
 export function TabBar() {
   const { user, t } = useApp()
   const path = usePathname()
   // The tab answers the tap straight away; the page follows when it has loaded.
   const [tapped, setTapped] = useState<string | null>(null)
-  useEffect(() => setTapped(null), [path])
+  const [open, setOpen] = useState(false)
+  const unread = useUnreadAlerts()
+  useEffect(() => { setTapped(null); setOpen(false) }, [path])
   if (!user) return null
+  const extra = moreLinksFor(user.role)
   const tabs = TABS[user.role]
-  const current = tabs.find((tab) => (tab.href === '/' ? path === '/' : path === tab.href || path.startsWith(`${tab.href}/`)))?.href
-  const active = tapped ?? current
-  const index = tabs.findIndex((tab) => tab.href === active)
+  const all = extra.length ? [...tabs, { href: MORE, icon: 'more' as TabIcon, bn: 'আরও', en: 'More' }] : tabs
+  const current = tabs.find((tab) => under(path, tab.href))?.href ?? (extra.some((l) => under(path, l.href)) ? MORE : undefined)
+  const active = open ? MORE : tapped ?? current
+  const index = all.findIndex((tab) => tab.href === active)
+  const showUnread = extra.some((l) => l.badge === 'alerts')
   return (
-    <nav className={`tabbar glass${index < 0 ? ' none' : ''}`} aria-label="Main" style={{ '--n': tabs.length, '--i': Math.max(index, 0) } as CSSProperties}>
-      {tabs.map((tab) => (
-        <Link
-          key={tab.href}
-          href={tab.href}
-          className={tab.href === active ? 'on' : ''}
-          aria-current={tab.href === current ? 'page' : undefined}
-          onClick={(e) => { if (tab.href !== current && !e.metaKey && !e.ctrlKey && !e.shiftKey) setTapped(tab.href) }}
-        >
-          <span className="tab-ico"><TabGlyph name={tab.icon} /></span>{t(tab.bn, tab.en)}
-        </Link>
-      ))}
-    </nav>
+    <>
+      <nav className={`tabbar glass${index < 0 ? ' none' : ''}`} aria-label="Main" style={{ '--n': all.length, '--i': Math.max(index, 0) } as CSSProperties}>
+        {all.map((tab) => tab.href === MORE ? (
+          <button
+            key={MORE}
+            type="button"
+            className={active === MORE ? 'on' : ''}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            aria-current={current === MORE ? 'page' : undefined}
+            onClick={() => setOpen(true)}
+          >
+            <span className="tab-ico"><TabGlyph name="more" />{showUnread && <UnreadCount n={unread} className="on-tab" />}</span>{t(tab.bn, tab.en)}
+          </button>
+        ) : (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={tab.href === active ? 'on' : ''}
+            aria-current={tab.href === current ? 'page' : undefined}
+            onClick={(e) => { if (tab.href !== current && !e.metaKey && !e.ctrlKey && !e.shiftKey) setTapped(tab.href) }}
+          >
+            <span className="tab-ico"><TabGlyph name={tab.icon} /></span>{t(tab.bn, tab.en)}
+          </Link>
+        ))}
+      </nav>
+      {open && (
+        <Sheet title={t('আরও', 'More')} onClose={() => setOpen(false)}>
+          <div className="group">
+            {extra.map((l) => (
+              <Link key={l.href} href={l.href} className="cell" aria-current={under(path, l.href) ? 'page' : undefined} onClick={() => setOpen(false)}>
+                <span className="icon-tile tab-ico-tile" aria-hidden><span className="tab-ico"><TabGlyph name={l.icon} /></span></span>
+                <b className="grow">{t(l.bn, l.en)}</b>
+                {l.badge === 'alerts' && <UnreadCount n={unread} />}
+                <span aria-hidden>›</span>
+              </Link>
+            ))}
+          </div>
+        </Sheet>
+      )}
+    </>
   )
 }
 

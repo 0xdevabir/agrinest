@@ -1,12 +1,14 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ApiError, api, apiRequest, clearApiCache, getToken, setToken } from './api'
+import { ApiError, api, apiRequest, clearApiCache, getToken, setApiLocale, setToken } from './api'
 import { saveAuth } from './scanQueue'
 
 export type Lang = 'bn' | 'en'
 export type Role = 'farmer' | 'agent' | 'officer' | 'buyer' | 'admin'
-export type User = { id: number; name: string; phone: string; role: Role; buyer_type?: string; organization?: string; district?: string; upazila?: string; village?: string; xp: number }
+export type User = { id: number; name: string; phone: string; role: Role; buyer_type?: string; organization?: string; district?: string; upazila?: string; village?: string; xp: number; is_demo?: boolean }
+/** What /auth/login, /auth/register and /auth/demo return. The token stops working at `expires_at`. */
+export type Session = { token: string; expires_at?: string; user: User }
 
 type Ctx = {
   lang: Lang
@@ -17,7 +19,8 @@ type Ctx = {
   user: User | null
   ready: boolean
   signIn: (token: string, user: User) => void
-  signOut: () => Promise<void>
+  /** `local` skips the logout call, for when the server has already revoked the token. */
+  signOut: (opts?: { local?: boolean }) => Promise<void>
   refreshUser: () => Promise<void>
   toast: (message: string) => void
 }
@@ -64,13 +67,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem('agrinest.lang')
-      if (saved === 'en' || saved === 'bn') setLangState(saved)
+      // Set before the first request below, so its errors come back in the chosen language.
+      if (saved === 'en' || saved === 'bn') { setLangState(saved); setApiLocale(saved) }
     } catch { /* default language */ }
     if (!getToken()) { setReady(true); return }
     refreshUser().catch(() => undefined).finally(() => setReady(true))
   }, [refreshUser])
 
-  useEffect(() => { document.documentElement.lang = lang }, [lang])
+  useEffect(() => { document.documentElement.lang = lang; setApiLocale(lang) }, [lang])
 
   // The service worker needs the current token to send queued scans in the background.
   useEffect(() => {
@@ -83,6 +87,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     lang,
     setLang: (l) => {
       setLangState(l)
+      setApiLocale(l)
       try { localStorage.setItem('agrinest.lang', l) } catch { /* not persisted */ }
     },
     t: (bn, en) => (lang === 'bn' ? bn : en),
@@ -100,8 +105,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       rememberUser(u)
       setUser(u)
     },
-    signOut: async () => {
-      await api('/auth/logout', { method: 'POST' }).catch(() => undefined)
+    signOut: async (opts) => {
+      if (!opts?.local) await api('/auth/logout', { method: 'POST' }).catch(() => undefined)
       setToken(null)
       rememberUser(null)
       cache.clear()

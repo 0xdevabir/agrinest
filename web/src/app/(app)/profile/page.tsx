@@ -69,6 +69,10 @@ export default function ProfilePage() {
             <h2>{t('ভাষা', 'Language')}</h2>
             <Segmented<Lang> value={lang} onChange={setLang} options={[{ id: 'bn', label: 'বাংলা' }, { id: 'en', label: 'English' }]} />
           </section>
+          <Link href="/privacy" className="card row between" style={{ fontWeight: 600 }}>
+            <span className="row"><span aria-hidden>🔒</span>{t('গোপনীয়তা ও সম্মতি', 'Privacy & consent')}</span>
+            <span aria-hidden>›</span>
+          </Link>
           <button className="btn danger block" onClick={async () => { await signOut(); router.replace('/login') }}>{t('বের হন', 'Sign out')}</button>
         </aside>
       </div>

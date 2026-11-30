@@ -162,7 +162,12 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
                       </div>
                     ))}
                   </div>
-                  {f.weather_synced_at && <div className="sub small">{t('হালনাগাদ', 'Updated')} {new Date(f.weather_synced_at).toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-GB', { hour: '2-digit', minute: '2-digit' })} · Atlas</div>}
+                  <div className="row sub small" style={{ flexWrap: 'wrap', gap: 6 }}>
+                    {f.weather_synced_at && <span>{t('হালনাগাদ', 'Updated')} {new Date(f.weather_synced_at).toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-GB', { hour: '2-digit', minute: '2-digit' })} ·</span>}
+                    <span>{f.weather.source === 'open_meteo' ? 'Open-Meteo' : 'Atlas'}</span>
+                    {/* Both forecast services failed: this is the last forecast kept (hard rule 5). */}
+                    {f.weather.cached && <span className="pill cached-badge" role="status">🕘 {t('সংরক্ষিত পূর্বাভাস', 'Cached forecast')}</span>}
+                  </div>
                 </>
               ) : (
                 <div className="sub">{t('এখন পূর্বাভাস পাওয়া যাচ্ছে না। একটু পরে আবার দেখুন।', 'Forecast is unavailable right now. Check back soon.')}</div>

@@ -6,7 +6,7 @@ import { FieldBackdrop } from '@/components/FieldBackdrop'
 import { CropPicture, Mark, type MarkName } from '@/components/picture'
 import { Segmented, StepBar } from '@/components/ui'
 import { api } from '@/lib/api'
-import { useApp, type User } from '@/lib/app'
+import { useApp, type Session } from '@/lib/app'
 
 // Demo accounts have random passwords; the server signs them in only when DEMO_LOGIN=true.
 const DEMO: { role: string; mark: MarkName; bn: string; en: string }[] = [
@@ -55,7 +55,7 @@ export default function LoginPage() {
     setBusy(true)
     setError('')
     try {
-      const data = await api<{ token: string; user: User }>(path, { body })
+      const data = await api<Session>(path, { body })
       signIn(data.token, data.user)
       router.replace('/')
     } catch (e) {

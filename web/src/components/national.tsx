@@ -17,10 +17,13 @@ export type National = {
   crops: CropRow[]
   weeks: Week[]
   districts: DistrictRow[]
+  /** One page of officers (100 by default); `officers_meta.total` is the real count. */
   officers: OfficerRow[]
+  officers_meta?: { page: number; per_page: number; total: number; pages: number; behind: number }
 }
 
-export const useNational = () => useData<National>('/dashboard/national')
+/** Page 1 is the plain URL, so the home dashboard and the officers page share one cached answer. */
+export const useNational = (page = 1) => useData<National>(page > 1 ? `/dashboard/national?page=${page}` : '/dashboard/national')
 
 /** Taka in lakh and crore, the way the ministry reads large amounts. */
 function useMoney() {
