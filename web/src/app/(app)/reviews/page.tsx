@@ -57,9 +57,9 @@ function Queue({ overdueDays, onReviewed }: { overdueDays: number; onReviewed: (
     const term = q.trim().toLowerCase()
     const late = overdueDays * 24
     return (data?.scans ?? [])
-      .filter((s) => show === 'all' || (show === 'urgent' ? s.ai.severity === 'high' : ageHours(s) > late))
-      .filter((s) => !term || [s.field?.farmer?.name, s.field?.name, s.field?.village, s.ai.name_bn, s.ai.name_en].some((v) => v?.toLowerCase().includes(term)))
-      .sort((a, b) => (sort === 'serious' ? (SEVERITY[a.ai.severity] ?? 4) - (SEVERITY[b.ai.severity] ?? 4) : 0) || (sort === 'newest' ? ageHours(a) - ageHours(b) : ageHours(b) - ageHours(a)))
+      .filter((s) => show === 'all' || (show === 'urgent' ? s.ai?.severity === 'high' : ageHours(s) > late))
+      .filter((s) => !term || [s.field?.farmer?.name, s.field?.name, s.field?.village, s.ai?.name_bn, s.ai?.name_en].some((v) => v?.toLowerCase().includes(term)))
+      .sort((a, b) => (sort === 'serious' ? (SEVERITY[a.ai?.severity ?? ''] ?? 4) - (SEVERITY[b.ai?.severity ?? ''] ?? 4) : 0) || (sort === 'newest' ? ageHours(a) - ageHours(b) : ageHours(b) - ageHours(a)))
   }, [data, q, show, sort, overdueDays])
 
   return (
@@ -88,12 +88,12 @@ function Queue({ overdueDays, onReviewed }: { overdueDays: number; onReviewed: (
           const age = ageHours(s)
           return (
             <article key={s.id} className="queue-row">
-              <img className="thumb" src={s.photos[0] || cropSrc(s.field?.cycle?.crop)} alt="" loading="lazy" />
+              <img className="thumb" src={s.photos[0] || cropSrc(s.field?.cycle?.crop, 160)} alt="" loading="lazy" />
               <div className="grow" style={{ minWidth: 0 }}>
                 <b className="truncate" style={{ display: 'block' }}>{s.field?.farmer?.name}, {s.field?.name}</b>
-                <div className="sub small truncate">{lang === 'bn' ? s.ai.name_bn : s.ai.name_en} ({num(Math.round(s.ai.confidence * 100))}%){s.field?.village ? `, ${s.field.village}` : ''}</div>
+                <div className="sub small truncate">{lang === 'bn' ? s.ai?.name_bn : s.ai?.name_en} ({num(Math.round((s.ai?.confidence ?? 0) * 100))}%){s.field?.village ? `, ${s.field.village}` : ''}</div>
                 <div className="queue-meta">
-                  {s.ai.severity === 'high' && <span className="flag high">⚠️ {t('জরুরি', 'Urgent')}</span>}
+                  {s.ai?.severity === 'high' && <span className="flag high">⚠️ {t('জরুরি', 'Urgent')}</span>}
                   <span className={age > overdueDays * 24 ? 'flag high' : 'sub small'}>{t(`${duration(age)} ধরে অপেক্ষায়`, `Waiting ${duration(age)}`)}</span>
                   <span className="sub small">{dateLabel(s.created_at, lang)}</span>
                 </div>
@@ -156,11 +156,11 @@ function History() {
                   <tr key={s.id} className="row-open" onClick={() => setOpen(s.id)}>
                     <th scope="row">
                       <button className="who" style={{ border: 0, background: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit', color: 'inherit' }} onClick={(e) => { e.stopPropagation(); setOpen(s.id) }} aria-label={t(`${s.field?.farmer?.name}-এর স্ক্যানের রেকর্ড দেখুন`, `Open the record for ${s.field?.farmer?.name}`)}>
-                        <img className="thumb small" src={s.photos[0] || cropSrc(s.field?.cycle?.crop)} alt="" loading="lazy" />
+                        <img className="thumb small" src={s.photos[0] || cropSrc(s.field?.cycle?.crop, 160)} alt="" loading="lazy" />
                         <span><b>{s.field?.farmer?.name}</b><span className="sub small">{s.field?.name}</span></span>
                       </button>
                     </th>
-                    <td>{lang === 'bn' ? s.ai.name_bn : s.ai.name_en}</td>
+                    <td>{lang === 'bn' ? s.ai?.name_bn : s.ai?.name_en}</td>
                     <td>{s.verdict && <HealthPill status={s.verdict} />}</td>
                     <td>{s.verdict === s.ai_verdict ? <span className="flag ok">✓ {t('মিল', 'Agreed')}</span> : <span className="flag warn">✎ {t('বদলেছেন', 'Changed')}</span>}</td>
                     <td>{s.reviewer ?? '–'}</td>

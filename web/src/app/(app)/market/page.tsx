@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { CachedBadge } from '@/components/network'
 import { CropPicture, Mark, cropSrc } from '@/components/picture'
 import { Empty, FlowDone, HealthPill, Segmented, Sheet, StepBar, StepNav, dateLabel, kg } from '@/components/ui'
 import { api } from '@/lib/api'
@@ -36,7 +37,7 @@ function useWide() {
 
 export default function MarketPage() {
   const { t, pick, num, user, toast } = useApp()
-  const { data, error, reload } = useData<Board>('/market')
+  const { data, error, cachedAt, reload } = useData<Board>('/market')
   const isFarmer = user?.role === 'farmer'
   const wide = useWide()
   const mainTab: Tab = isFarmer ? 'buy_posts' : 'listings'
@@ -122,7 +123,7 @@ export default function MarketPage() {
             </button>
           )}
 
-          {error && <div className="notice high" role="alert">{error}</div>}
+          {error && !data && <div className="notice high" role="alert">{error}</div>}{cachedAt && <div style={{ marginBottom: 12 }}><CachedBadge cachedAt={cachedAt} /></div>}
           {!data && !error && <div className="lots">{[0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ height: 420 }} />)}</div>}
 
           {data && view !== 'offers' && (

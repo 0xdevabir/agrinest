@@ -1,12 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
 import { HEALTH, type Crop, type Field, type Health, type Scan } from '@/lib/types'
 import { CropPicture, Mark } from './picture'
-import { FlowDone, HealthPill, Sheet, StepBar, StepNav, dateLabel } from './ui'
+import { ScanCard } from './scan'
+import { FlowDone, Sheet, StepBar, StepNav } from './ui'
+
+export { ScanCard, ScanSheet } from './scan'
 
 type ActionProps = { field: Field; onClose: () => void; onDone: () => void | Promise<void> }
 
@@ -174,72 +177,6 @@ export function EditLandSheet({ field, onClose, onDone, onRedraw, onRemove }: Ac
   )
 }
 
-/** Photos, then an optional note, then the first result and what happens after it. */
-export function ScanSheet({ field, onClose, onDone }: ActionProps) {
-  const { t, num, pick, toast } = useApp()
-  const input = useRef<HTMLInputElement>(null)
-  const [files, setFiles] = useState<File[]>([])
-  const [previews, setPreviews] = useState<string[]>([])
-  const [note, setNote] = useState('')
-  const [noting, setNoting] = useState(false)
-  const [result, setResult] = useState<Scan | null>(null)
-  const { busy, error, run } = useSubmit()
-  const steps = [t('ছবি', 'Photos'), t('সমস্যা', 'Problem'), t('ফলাফল', 'Result')]
-
-  useEffect(() => {
-    const urls = files.map((f) => URL.createObjectURL(f))
-    setPreviews(urls)
-    return () => urls.forEach((u) => URL.revokeObjectURL(u))
-  }, [files])
-
-  const submit = () => run(async () => {
-    const form = new FormData()
-    files.forEach((f) => form.append('photos[]', f))
-    if (note.trim()) form.append('note', note.trim())
-    const data = await api<{ scan: Scan }>(`/fields/${field.id}/scans`, { form })
-    toast(`📸 ${t('ছবি পাঠানো হয়েছে', 'Photos sent')} +${num(20)} XP`)
-    setResult(data.scan)
-  })
-
-  if (result) {
-    return (
-      <Sheet title={t('প্রাথমিক ফলাফল', 'First look')} subtitle={field.name} onClose={onDone}>
-        <StepBar steps={steps} step={3} title={t('প্রাথমিক ফলাফল দেখুন', 'Check the first result')} hint={t('এরপর কর্মকর্তা যাচাই করে এই জমিতে পরামর্শ পাঠাবেন।', 'Next, an officer checks this and sends guidance to this land.')} />
-        <ScanCard scan={result} />
-        <button className="btn block" onClick={onDone}>{t('ঠিক আছে', 'OK')}</button>
-      </Sheet>
-    )
-  }
-
-  return (
-    <Sheet title={t('ফসলের ছবি পাঠান', 'Send crop photos')} subtitle={`${field.name}${field.cycle ? ` · ${pick(field.cycle)}` : ''}`} onClose={onClose}>
-      {noting ? (
-        <>
-          <StepBar steps={steps} step={2} title={t('কোনো সমস্যা দেখছেন?', 'Noticed a problem?')} hint={t('লিখতে পারেন, না চাইলে খালি রেখে পাঠান।', 'Write it here, or leave it empty and send.')} />
-          <textarea className="input" rows={3} maxLength={1000} aria-label={t('সমস্যার বিবরণ', 'Describe the problem')} value={note} onChange={(e) => setNote(e.target.value)} />
-          <Err text={error} />
-          <StepNav onBack={() => setNoting(false)} onNext={submit} busy={busy} label={`${t('পাঠান', 'Send')} →`} />
-        </>
-      ) : (
-        <>
-          <StepBar steps={steps} step={1} title={t('ফসলের ছবি তুলুন', 'Take crop photos')} hint={t('পাতার কাছ থেকে, আলোতে তুলুন। ছবিতে ট্যাপ করলে সরে যাবে।', 'Shoot leaves up close in good light. Tap a photo to remove it.')} />
-          <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" multiple hidden onChange={(e) => { setFiles([...files, ...Array.from(e.target.files ?? [])].slice(0, 6)); e.target.value = '' }} />
-          {previews.length > 0 && (
-            <div className="photos">
-              {previews.map((p, i) => <img key={p} src={p} alt={`${t('ছবি', 'Photo')} ${i + 1}`} onClick={() => setFiles(files.filter((_, j) => j !== i))} />)}
-            </div>
-          )}
-          <button className="btn soft block" style={{ minHeight: previews.length ? 50 : 130, flexDirection: 'column' }} disabled={files.length >= 6} onClick={() => input.current?.click()}>
-            {!previews.length && <Mark name="camera" frame="card" />}
-            {previews.length ? t('আরও ছবি তুলুন', 'Add more photos') : t('ছবি তুলুন (৬টি পর্যন্ত)', 'Take photos (up to 6)')}
-          </button>
-          <StepNav onNext={() => setNoting(true)} disabled={!files.length} />
-        </>
-      )}
-    </Sheet>
-  )
-}
-
 /** Records the weight, then points to selling the crop or planting the next one. */
 export function HarvestSheet({ field, onClose, onDone, onPlant }: ActionProps & { onPlant: () => void }) {
   const { t, num, toast, user } = useApp()
@@ -295,8 +232,10 @@ export function GuidanceSheet({ field, onClose, onDone }: ActionProps) {
       {stage === 1 && (
         <>
           <StepBar steps={steps} step={1} title={t('কৃষককে কী করতে হবে?', 'What should the farmer do?')} hint={t('ছোট শিরোনাম ও বিস্তারিত লিখুন', 'Write a short title and the details')} />
-          <input className="input" maxLength={120} placeholder={t('কী করতে হবে (ছোট করে)', 'What to do (short)')} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-          <textarea className="input" rows={4} maxLength={2000} placeholder={t('বিস্তারিত', 'Details')} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} />
+          <label className="lbl" htmlFor="g-title">{t('কী করতে হবে (ছোট করে)', 'What to do (short)')}</label>
+          <input id="g-title" className="input" maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          <label className="lbl" htmlFor="g-body">{t('বিস্তারিত', 'Details')}</label>
+          <textarea id="g-body" className="input" rows={4} maxLength={2000} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} />
           <StepNav onNext={() => setStage(2)} disabled={!form.title.trim() || !form.body.trim()} />
         </>
       )}
@@ -328,10 +267,10 @@ const VERDICTS: Exclude<Health, 'unknown'>[] = ['healthy', 'watch', 'treat', 'ur
 /** Look at the scan, decide, correct the message, send. */
 export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: () => void; onDone: () => void | Promise<void> }) {
   const { t, lang } = useApp()
-  const suggested: Exclude<Health, 'unknown'> = ({ none: 'healthy', low: 'watch', medium: 'treat', high: 'urgent' } as const)[scan.ai.severity as 'none'] ?? 'watch'
+  const suggested: Exclude<Health, 'unknown'> = ({ none: 'healthy', low: 'watch', medium: 'treat', high: 'urgent' } as const)[(scan.ai?.severity ?? 'low') as 'none'] ?? 'watch'
   const [verdict, setVerdict] = useState<Exclude<Health, 'unknown'>>(suggested)
-  const [title, setTitle] = useState(lang === 'bn' ? scan.ai.name_bn : scan.ai.name_en)
-  const [body, setBody] = useState((lang === 'bn' ? scan.ai.steps_bn : scan.ai.steps_en).join('\n'))
+  const [title, setTitle] = useState((lang === 'bn' ? scan.ai?.name_bn : scan.ai?.name_en) ?? '')
+  const [body, setBody] = useState(((lang === 'bn' ? scan.ai?.steps_bn : scan.ai?.steps_en) ?? []).join('\n'))
   const [stage, setStage] = useState(1)
   const { busy, error, run } = useSubmit()
   const steps = [t('দেখুন', 'Check'), t('সিদ্ধান্ত', 'Verdict'), t('বার্তা', 'Message'), t('শেষ', 'Finish')]
@@ -356,7 +295,7 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
           <StepBar steps={steps} step={2} title={t('ফসলের অবস্থা কেমন?', 'What is the crop\'s condition?')} hint={t('AI-এর ধারণা অনুযায়ী আগে থেকে বাছাই করা। প্রয়োজনে বদলান।', 'Pre-selected from the AI finding. Change it if needed.')} />
           <div className="grid-2">
             {VERDICTS.map((v) => (
-              <button key={v} aria-pressed={verdict === v} className="btn small" style={{ background: verdict === v ? HEALTH[v].color : `${HEALTH[v].color}22`, color: verdict === v ? '#fff' : HEALTH[v].color }} onClick={() => setVerdict(v)}>{t(HEALTH[v].bn, HEALTH[v].en)}</button>
+              <button key={v} aria-pressed={verdict === v} className="btn small" style={{ background: verdict === v ? HEALTH[v].text : `${HEALTH[v].color}22`, color: verdict === v ? '#fff' : HEALTH[v].text }} onClick={() => setVerdict(v)}>{t(HEALTH[v].bn, HEALTH[v].en)}</button>
             ))}
           </div>
           <StepNav onBack={() => setStage(1)} onNext={() => setStage(3)} />
@@ -380,34 +319,5 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
         </>
       )}
     </Sheet>
-  )
-}
-
-export function ScanCard({ scan, action }: { scan: Scan; action?: ReactNode }) {
-  const { t, lang, num } = useApp()
-  const ai = scan.ai
-  const name = lang === 'bn' ? ai.name_bn : ai.name_en
-  const summary = lang === 'bn' ? ai.summary_bn : ai.summary_en
-  const steps = lang === 'bn' ? ai.steps_bn : ai.steps_en
-  const quick = ai.source !== 'nova'
-
-  return (
-    <div className="card stack">
-      <div className="row between">
-        <div className="sub small">{dateLabel(scan.created_at, lang)}{scan.submitted_by ? ` · ${scan.submitted_by}` : ''}</div>
-        {scan.status === 'reviewed' && scan.verdict
-          ? <HealthPill status={scan.verdict} />
-          : <span className="pill" style={{ background: 'var(--cream)' }}>⏳ {t('কর্মকর্তার অপেক্ষায়', 'Awaiting officer')}</span>}
-      </div>
-      {scan.photos.length > 0 && <div className="photos">{scan.photos.map((p) => <img key={p} src={p} alt="" loading="lazy" />)}</div>}
-      <div>
-        <div className="row between"><b>{name}</b><span className="sub small">{quick ? t('রঙ যাচাই', 'Colour check') : 'Nova AI'} · {num(Math.round(ai.confidence * 100))}%</span></div>
-        {summary && <div className="sub" style={{ marginTop: 2 }}>{summary}</div>}
-      </div>
-      {steps.length > 0 && <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14 }}>{steps.map((s) => <li key={s}>{s}</li>)}</ol>}
-      {scan.note && <div className="small" style={{ fontStyle: 'italic' }}>“{scan.note}”</div>}
-      <div className="sub small">{lang === 'bn' ? ai.chemical_note_bn : ai.chemical_note_en}</div>
-      {action}
-    </div>
   )
 }

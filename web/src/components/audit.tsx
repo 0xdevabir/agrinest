@@ -146,7 +146,7 @@ export function TrailSheet({ scanId, onClose }: { scanId: number; onClose: () =>
           <div className="card">
             <dl className="facts">
               <dt>{t('AI-এর ধারণা', 'AI finding')}</dt>
-              <dd>{lang === 'bn' ? scan.ai.name_bn : scan.ai.name_en}</dd>
+              <dd>{lang === 'bn' ? scan.ai?.name_bn : scan.ai?.name_en}</dd>
               <dt>{t('AI-এর পরামর্শিত মান', 'AI suggested')}</dt>
               <dd><HealthPill status={scan.ai_verdict} /></dd>
               <dt>{t('কর্মকর্তার সিদ্ধান্ত', 'Officer verdict')}</dt>

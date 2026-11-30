@@ -8,7 +8,11 @@ import { FarmerForm } from './actions'
 import { MapStage, addLandSteps, type StageHandle } from './MapStage'
 import { TabGlyph } from './tab-icons'
 import { CropPicture, Mark, type MarkName } from './picture'
+import { CachedBadge } from './network'
 import { Sheet, StepBar, kg } from './ui'
+
+/** Floats under the HUD when the map data came from the offline cache. */
+const HudCached = ({ cachedAt }: { cachedAt: string | null }) => (cachedAt ? <div className="hud-cached"><CachedBadge cachedAt={cachedAt} /></div> : null)
 
 type Level = { level: number; xp: number; floor: number; next: number; pct: number }
 type Quest = Localized & { id: string; type: 'add_land' | 'guidance' | 'plant' | 'harvest' | 'scan'; points: number; field_id: number | null; urgent?: boolean }
@@ -72,7 +76,7 @@ function LandsSheet({ fields, onClose, onOpen, onRoute, onEdit, onAdd, onChange 
 
 export function FarmHome() {
   const { t, pick, num, user, refreshUser } = useApp()
-  const { data, reload } = useData<FarmData>('/dashboard/farm')
+  const { data, cachedAt, reload } = useData<FarmData>('/dashboard/farm')
   const stage = useRef<StageHandle>(null)
   const [drawing, setDrawing] = useState(false)
   const [managing, setManaging] = useState(false)
@@ -95,7 +99,7 @@ export function FarmHome() {
 
   return (
     <MapStage ref={stage} fields={fields} onChange={changed} drawing={drawing} onDrawingChange={setDrawing}>
-      <div className="hud-top">
+      <div className="hud-top"><HudCached cachedAt={cachedAt} />
         <div className="glass hud-pill grow">
           <div className="row between">
             <b className="truncate">{user?.name}</b>
@@ -161,7 +165,7 @@ type AgentData = {
 
 export function AgentHome() {
   const { t, num } = useApp()
-  const { data, reload } = useData<AgentData>('/dashboard/agent')
+  const { data, cachedAt, reload } = useData<AgentData>('/dashboard/agent')
   const stage = useRef<StageHandle>(null)
   const [drawing, setDrawing] = useState(false)
   const [farmerId, setFarmerId] = useState<number | null>(null)
@@ -188,7 +192,7 @@ export function AgentHome() {
 
   return (
     <MapStage ref={stage} fields={data?.fields ?? []} onChange={reload} showFarmer drawing={drawing} onDrawingChange={setDrawing} drawFarmer={farmer} onDrawBack={() => { setDrawing(false); setPicking(true) }}>
-      <div className="hud-top">
+      <div className="hud-top"><HudCached cachedAt={cachedAt} />
         <div className="glass hud-pill grow row between">
           <div><b>{t('আজকের ভিজিট', "Today's visits")}</b><div className="sub small">{num(data?.stats.due ?? 0)} {t('জমি বাকি', data?.stats.due === 1 ? 'land due' : 'lands due')} · {num(data?.stats.scans_today ?? 0)} {t('স্ক্যান হয়েছে', 'scanned')}</div></div>
           <button className="btn small" onClick={() => setPicking(true)}>➕ {t('জমি যোগ করুন', 'Add land')}</button>
@@ -245,7 +249,7 @@ type Filter = 'all' | 'attention' | 'weather' | Health
 
 export function OfficerHome() {
   const { t, num } = useApp()
-  const { data, reload } = useData<OfficerData>('/dashboard/officer')
+  const { data, cachedAt, reload } = useData<OfficerData>('/dashboard/officer')
   const stage = useRef<StageHandle>(null)
   const [filter, setFilter] = useState<Filter>('attention')
 
@@ -269,7 +273,7 @@ export function OfficerHome() {
   return (
     // The whole district stays on the map; the filter only narrows the land list.
     <MapStage ref={stage} fields={data?.fields ?? []} onChange={reload} showFarmer>
-      <div className="hud-top">
+      <div className="hud-top"><HudCached cachedAt={cachedAt} />
         <div className="glass hud-pill grow row between">
           <div className="grow">
             <b className="truncate">{data?.district ?? '…'}</b>
@@ -300,7 +304,7 @@ function LandCard({ field, onOpen }: { field: Field; onOpen: () => void }) {
       <span className="grow" style={{ minWidth: 0 }}>
         <b className="truncate" style={{ display: 'block' }}>{field.farmer?.name} · {field.name}</b>
         <span className="sub small truncate" style={{ display: 'block' }}>
-          <span style={{ color: h.color, fontWeight: 600 }}>{t(h.bn, h.en)}</span> · {field.cycle ? pick(field.cycle) : t('ফসল নেই', 'No crop')} · {num(field.area_acres)} {t('একর', 'ac')}
+          <span style={{ color: h.text, fontWeight: 600 }}>{t(h.bn, h.en)}</span> · {field.cycle ? pick(field.cycle) : t('ফসল নেই', 'No crop')} · {num(field.area_acres)} {t('একর', 'ac')}
         </span>
       </span>
     </button>

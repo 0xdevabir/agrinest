@@ -81,7 +81,7 @@ export function FlowDone({ icon, title, body, children }: { icon: ReactNode; tit
 export function HealthPill({ status }: { status: Health }) {
   const { t } = useApp()
   const h = HEALTH[status]
-  return <span className="pill" style={{ color: h.color, background: `${h.color}22` }}><i className="dot" />{t(h.bn, h.en)}</span>
+  return <span className="pill" style={{ color: h.text, background: `${h.color}22` }}><i className="dot" style={{ background: h.color }} />{t(h.bn, h.en)}</span>
 }
 
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
