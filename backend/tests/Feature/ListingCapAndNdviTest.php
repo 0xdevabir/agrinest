@@ -47,8 +47,10 @@ class ListingCapAndNdviTest extends TestCase
         $this->postJson('/api/listings', ['field_id' => $field->id, 'crop' => 'rice', 'quantity_kg' => $half, 'price_per_kg' => 30])->assertCreated();
         $this->postJson('/api/listings', ['field_id' => $field->id, 'crop' => 'rice', 'quantity_kg' => $half + 10, 'price_per_kg' => 30])->assertUnprocessable();
 
-        // A listing with no field (or no crop cycle) has no basis for a cap.
-        $this->postJson('/api/listings', ['crop' => 'rice', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertCreated();
+        // Leaving field_id out does not skip the cap: it checks the farmer's total for the crop.
+        $this->postJson('/api/listings', ['crop' => 'rice', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertUnprocessable();
+        // A crop the farmer has no cycle for has no basis for a cap (stored produce).
+        $this->postJson('/api/listings', ['crop' => 'potato', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertCreated();
         $this->postJson('/api/listings', ['field_id' => $field->id, 'crop' => 'potato', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertCreated();
 
         config(['agri.listing_cap.enabled' => false]);

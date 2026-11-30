@@ -76,7 +76,7 @@ class ConsentController extends Controller
 
         return response()->json([
             'ok' => true,
-            'message' => __($data['granted'] ? 'reach.consent_granted' : 'reach.consent_withdrawn', [], 'bn'),
+            'message' => __($data['granted'] ? 'reach.consent_granted' : 'reach.consent_withdrawn'),
             'message_en' => __($data['granted'] ? 'reach.consent_granted' : 'reach.consent_withdrawn', [], 'en'),
         ] + $this->index($request)->getData(true));
     }
@@ -119,7 +119,7 @@ class ConsentController extends Controller
         return response()->json([
             'ok' => true,
             'status' => $deletion->status,
-            'message' => __($key, [], 'bn'),
+            'message' => __($key),
             'message_en' => __($key, [], 'en'),
         ], 202);
     }
