@@ -85,3 +85,13 @@ Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function (
     Route::post('/offers/{offer}/accept', [MarketController::class, 'accept']);
     Route::post('/offers/{offer}/reject', [MarketController::class, 'reject']);
 });
+
+// WS4 — real data & reach: prices, consent (PDPO 2025), alerts, NDVI.
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/prices', [\App\Http\Controllers\PriceController::class, 'index']);
+    Route::get('/consents', [\App\Http\Controllers\ConsentController::class, 'index']);
+    Route::post('/consents', [\App\Http\Controllers\ConsentController::class, 'store']);
+    Route::post('/me/delete-request', [\App\Http\Controllers\ConsentController::class, 'deleteRequest'])->middleware('throttle:auth');
+    Route::get('/alerts', [\App\Http\Controllers\AlertController::class, 'index']);
+    Route::get('/fields/{field}/ndvi', [\App\Http\Controllers\NdviController::class, 'show']);
+});

@@ -28,6 +28,54 @@ return [
         'key' => env('NOVA_API_KEY'),
     ],
 
+    // ---- WS4 -----------------------------------------------------------------------------------
+    // Fallback forecast when Atlas fails. Free, keyless, non-commercial terms (10k calls/day).
+    'open_meteo' => [
+        'url' => env('OPEN_METEO_URL', 'https://api.open-meteo.com/v1'),
+        'timeout' => (int) env('OPEN_METEO_TIMEOUT', 8),
+    ],
+
+    // Circuit breaker for the primary weather source: after N failures, skip it for M seconds.
+    'weather_breaker' => [
+        'failures' => (int) env('WEATHER_BREAKER_FAILURES', 3),
+        'cooldown' => (int) env('WEATHER_BREAKER_COOLDOWN', 300),
+        'sync_budget' => (int) env('WEATHER_SYNC_BUDGET', 1500), // seconds for the hourly all-fields sync
+    ],
+
+    // Daily agroclimatology history (community=AG), ~0.5° grid, from 1981.
+    'nasa_power' => [
+        'url' => env('NASA_POWER_URL', 'https://power.larc.nasa.gov/api/temporal/daily/point'),
+        'timeout' => (int) env('NASA_POWER_TIMEOUT', 30),
+    ],
+
+    // SMS: "log" (default, writes to the log) or "http" (a BD gateway). Presets fill in the
+    // gateway's URL and parameter names; any SMS_PARAM_* overrides a preset.
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'),
+        'preset' => env('SMS_PRESET'), // sms_net_bd | bulksmsbd | null (generic)
+        'url' => env('SMS_URL'),
+        'method' => env('SMS_METHOD'), // GET or POST
+        'api_key' => env('SMS_API_KEY'),
+        'sender_id' => env('SMS_SENDER_ID'),
+        'params' => array_filter([
+            'api_key' => env('SMS_PARAM_API_KEY'),
+            'to' => env('SMS_PARAM_TO'),
+            'message' => env('SMS_PARAM_MESSAGE'),
+            'sender_id' => env('SMS_PARAM_SENDER_ID'),
+        ]),
+        'extra' => json_decode((string) env('SMS_EXTRA_PARAMS', '{}'), true) ?: [],
+        'timeout' => (int) env('SMS_TIMEOUT', 10),
+    ],
+
+    // Sentinel-2 NDVI via the Copernicus Data Space Statistical API. Off when the id is missing.
+    'copernicus' => [
+        'client_id' => env('COPERNICUS_CLIENT_ID'),
+        'client_secret' => env('COPERNICUS_CLIENT_SECRET'),
+        'token_url' => env('COPERNICUS_TOKEN_URL', 'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token'),
+        'stats_url' => env('COPERNICUS_STATS_URL', 'https://sh.dataspace.copernicus.eu/api/v1/statistics'),
+        'timeout' => (int) env('COPERNICUS_TIMEOUT', 30),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

@@ -65,6 +65,7 @@ class MarketController extends Controller
             'field_id' => ['nullable', 'integer', Rule::exists('fields', 'id')->where('farmer_id', $user->id)],
             'note' => 'nullable|string|max:500',
         ]);
+        app(\App\Services\ListingCap::class)->assert($data['field_id'] ?? null, $data['crop'], (float) $data['quantity_kg']);
         $listing = Listing::create($data + ['farmer_id' => $user->id, 'district' => $user->district]);
 
         return response()->json(['listing' => $this->listing($listing->load('farmer', 'field'), $user->id)], 201);

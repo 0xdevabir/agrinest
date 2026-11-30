@@ -1,0 +1,16 @@
+<?php
+
+// SMS templates. Bangla is what is sent; keep each under 70 characters where possible (1 SMS part).
+return [
+    'scan_verdict' => 'AgriNest: আপনার ":field" জমির স্ক্যান দেখেছেন কৃষি কর্মকর্তা। ফলাফল: :verdict। পরামর্শ অ্যাপে দেখুন।',
+    'weather_high' => 'AgriNest সতর্কতা: ":field" জমিতে আগামী কয়েক দিন খারাপ আবহাওয়ার ঝুঁকি। নালা পরিষ্কার রাখুন, স্প্রে করবেন না।',
+    'offer_accepted' => 'AgriNest: আপনার :crop এর প্রস্তাব (:qty কেজি, :price টাকা/কেজি) গ্রহণ করা হয়েছে।',
+    'offer_countered' => 'AgriNest: :crop এর প্রস্তাবে নতুন দাম এসেছে: :qty কেজি, :price টাকা/কেজি। অ্যাপে উত্তর দিন।',
+
+    'verdicts' => [
+        'healthy' => 'সুস্থ',
+        'watch' => 'নজরে রাখুন',
+        'treat' => 'চিকিৎসা দরকার',
+        'urgent' => 'জরুরি',
+    ],
+];
