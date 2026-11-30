@@ -12,6 +12,7 @@ export type TabIcon =
   | 'chart'
   | 'badge'
   | 'shield'
+  | 'chat'
 
 export function TabGlyph({ name }: { name: TabIcon }) {
   return (
@@ -81,6 +82,12 @@ const paths: Record<TabIcon, ReactNode> = {
       <path d="M5.4 19.4V14.1a.75.75 0 0 1 .75-.75h1.6a.75.75 0 0 1 .75.75V19.4z" />
       <path d="M10.25 19.4V8.35a.75.75 0 0 1 .75-.75h1.6a.75.75 0 0 1 .75.75V19.4z" />
       <path d="M15.1 19.4v-7.7a.75.75 0 0 1 .75-.75h1.6a.75.75 0 0 1 .75.75v7.7z" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M5.25 5.25h13.5a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H11l-4.25 3.5v-3.5h-1.5a1.5 1.5 0 0 1-1.5-1.5v-8.5a1.5 1.5 0 0 1 1.5-1.5z" />
+      <path d="M8.25 9.75h7.5M8.25 12.75h4.5" />
     </>
   ),
   shield: (

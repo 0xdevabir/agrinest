@@ -95,3 +95,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/alerts', [\App\Http\Controllers\AlertController::class, 'index']);
     Route::get('/fields/{field}/ndvi', [\App\Http\Controllers\NdviController::class, 'show']);
 });
+
+// Krishi Bondhu — the Bangla farm assistant, and the questions it sends to district officers.
+Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
+    Route::post('/assistant/ask', [\App\Http\Controllers\AssistantController::class, 'ask'])->middleware('throttle:30,60,assistant-ask');
+    Route::get('/assistant/history', [\App\Http\Controllers\AssistantController::class, 'history']);
+    Route::post('/assistant/{message}/escalate', [\App\Http\Controllers\AssistantController::class, 'escalate'])->middleware('throttle:30,60,assistant-escalate');
+    Route::get('/officer/questions', [\App\Http\Controllers\OfficerQuestionController::class, 'index']);
+    Route::post('/officer/questions/{question}/answer', [\App\Http\Controllers\OfficerQuestionController::class, 'answer']);
+});

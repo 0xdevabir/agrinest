@@ -95,6 +95,7 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
 const TABS: Record<Role, { href: string; icon: TabIcon; bn: string; en: string }[]> = {
   farmer: [
     { href: '/', icon: 'field', bn: 'আমার খামার', en: 'My Farm' },
+    { href: '/assistant', icon: 'chat', bn: 'কৃষি বন্ধু', en: 'Krishi Bondhu' },
     { href: '/market', icon: 'market', bn: 'বাজার', en: 'Market' },
     { href: '/profile', icon: 'medal', bn: 'প্রোফাইল', en: 'Profile' },
   ],
@@ -106,6 +107,7 @@ const TABS: Record<Role, { href: string; icon: TabIcon; bn: string; en: string }
   officer: [
     { href: '/', icon: 'map', bn: 'এলাকা', en: 'Area' },
     { href: '/reviews', icon: 'review', bn: 'রিভিউ', en: 'Reviews' },
+    { href: '/officer-questions', icon: 'chat', bn: 'প্রশ্ন', en: 'Questions' },
     { href: '/profile', icon: 'person', bn: 'প্রোফাইল', en: 'Profile' },
   ],
   admin: [

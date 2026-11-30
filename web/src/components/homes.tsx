@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
@@ -115,6 +116,9 @@ export function FarmHome() {
           <span className="tab-ico" aria-hidden><TabGlyph name="field" /></span>{t('আমার জমি', 'My lands')}
           {data && <span className="lands-count">{num(fields.length)}</span>}
         </button>
+        <Link href="/assistant" className="btn lands-btn" aria-label={t('কৃষি বন্ধুকে প্রশ্ন করুন', 'Ask Krishi Bondhu')}>
+          <span aria-hidden>🎙️</span>{t('কৃষি বন্ধু', 'Krishi Bondhu')}
+        </Link>
         <button className="round glass" aria-label={t('সব জমি দেখুন', 'Show all land')} onClick={() => stage.current?.fitAll()}>🎯</button>
       </div>
 
