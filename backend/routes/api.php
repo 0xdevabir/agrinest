@@ -95,3 +95,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/alerts', [\App\Http\Controllers\AlertController::class, 'index']);
     Route::get('/fields/{field}/ndvi', [\App\Http\Controllers\NdviController::class, 'show']);
 });
+
+// Krishi Passport: the farmer's consented, verifiable farm record.
+Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
+    Route::get('/passport', [\App\Http\Controllers\PassportController::class, 'show']);
+    Route::post('/passport/shares', [\App\Http\Controllers\PassportController::class, 'store'])->middleware('throttle:20,1');
+    Route::post('/passport/shares/{share}/revoke', [\App\Http\Controllers\PassportController::class, 'revoke']);
+});
+// Public, read-only, rate-limited: what a lender or insurer opens from the farmer's link.
+Route::middleware('throttle:30,1')->group(function () {
+    Route::get('/passport/v/{token}.json', [\App\Http\Controllers\PassportController::class, 'publicJson'])->where('token', '[A-Za-z0-9]{32,128}');
+    Route::get('/passport/v/{token}', [\App\Http\Controllers\PassportController::class, 'publicShow'])->where('token', '[A-Za-z0-9]{32,128}');
+    Route::post('/passport/verify', [\App\Http\Controllers\PassportController::class, 'verify']);
+});

@@ -39,6 +39,16 @@ export default function ProfilePage() {
       <div className="profile">
         <div className="profile-main">
           {user?.role === 'farmer' && <FarmerSummary />}
+          {user?.role === 'farmer' && (
+            <section className="card row" style={{ marginTop: 12 }}>
+              <Mark name="handshake" frame="chip" />
+              <div className="grow">
+                <h2 style={{ margin: 0 }}>{t('কৃষি পাসপোর্ট', 'Krishi Passport')}</h2>
+                <div className="sub small">{t('আপনার যাচাইযোগ্য খামার রেকর্ড। সম্মতি দিয়ে ব্যাংক, বিমা বা ক্রেতার সাথে শেয়ার করুন।', 'Your verifiable farm record. Share it with a bank, insurer or buyer, with your consent.')}</div>
+              </div>
+              <Link className="btn small" href="/passport">{t('খুলুন', 'Open')}</Link>
+            </section>
+          )}
           {isOfficer && (perfError ? <div className="notice high" role="alert">{perfError}</div> : perf ? <PerformancePanel data={perf} /> : <Skeletons n={3} />)}
           {!isOfficer && (
             <section className="card" style={{ marginTop: user?.role === 'farmer' ? 12 : 0 }}>

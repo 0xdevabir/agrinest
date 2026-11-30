@@ -121,3 +121,119 @@ export const HEALTH: Record<Health, { color: string; text: string; bn: string; e
   urgent: { color: '#d9443f', text: '#ad2a25', bn: 'জরুরি', en: 'Urgent' },
   unknown: { color: '#3a9db0', text: '#1d6573', bn: 'স্ক্যান হয়নি', en: 'Not scanned' },
 }
+
+// ---- Krishi Passport ------------------------------------------------------------------------
+
+export type PassportComponent = {
+  id: string
+  weight: number
+  score: number
+  points: number
+  has_data: boolean
+  label: Localized
+  explain: Localized
+  detail: Localized
+}
+
+export type PassportScore = {
+  total: number
+  band: 'strong' | 'good' | 'building' | 'thin'
+  components: PassportComponent[]
+  method: Localized
+  not_used: string[]
+  is_credit_decision: false
+}
+
+export type PassportPurpose = 'loan' | 'insurance' | 'buyer'
+export type PassportScope = 'summary' | 'summary_map'
+export type PassportSeason = Localized & { id: string }
+
+export type Passport = {
+  version: string
+  issuer: string
+  generated_at: string
+  scope: PassportScope
+  share: null | { purpose: PassportPurpose; expires_at: string; consent_ref?: string | number | null }
+  demo: boolean
+  farmer: {
+    name: string
+    district: string | null
+    upazila: string | null
+    member_since: string | null
+    verified_by: { agent: null | { name: string }; officers: { name: string; organization: string | null; reviews: number }[] }
+  }
+  land: {
+    fields: number
+    area: { acres: number; decimal: number; bigha: number; hectare: number }
+    seasons: (PassportSeason & { crops: string[] })[]
+    plots: { name: string; district?: string; upazila?: string; area_decimal: number; crops: string[]; map?: { center: { lat: number; lng: number }; boundary: unknown } }[]
+  }
+  history: {
+    cycles: {
+      crop: string
+      name: Localized
+      variety: string | null
+      season: PassportSeason
+      sown_on: string
+      harvested_on: string | null
+      status: string
+      area_decimal: number
+      actual_kg: number | null
+      estimate_kg: number | null
+      baseline: 'district' | 'national'
+      ratio: number | null
+    }[]
+    harvested: number
+    avg_ratio: number | null
+  }
+  care: {
+    scans: number
+    reviewed: number
+    verdicts: Record<string, number>
+    guidance: number
+    guidance_done: number
+    guidance_done_pct: number | null
+    median_response_days: number | null
+  }
+  market: { deals: number; volume_kg: number; total_taka: number; listings_sold: number }
+  score: PassportScore
+  disclaimer: Localized
+}
+
+export type PassportShare = {
+  id: number
+  purpose: PassportPurpose
+  scope: PassportScope
+  state: 'active' | 'expired' | 'revoked'
+  token: string | null
+  path: string | null
+  api_path: string | null
+  snapshot_hash: string
+  score: number
+  consent_id: number | null
+  expires_at: string
+  revoked_at: string | null
+  created_at: string
+  view_count: number
+  last_viewed_at: string | null
+}
+
+export type PassportView = { id: number; share_id: number; purpose: PassportPurpose | null; via: 'page' | 'api' | 'verify'; agent: string | null; viewer: string; at: string }
+
+export type PassportMine = {
+  passport: Passport
+  shares: PassportShare[]
+  views: PassportView[]
+  options: { purposes: PassportPurpose[]; scopes: PassportScope[]; days: number[]; max_active: number }
+  weights: Record<string, number>
+}
+
+export type PassportPublic = {
+  passport: Passport
+  verification: { verified: boolean; hash: string; signature: string; algorithm: string; signed_at: string; issuer: string; verify_url: string }
+  share: { purpose: PassportPurpose; scope: PassportScope; expires_at: string; state: string }
+  is_credit_decision: false
+  disclaimer: Localized
+}
+
+export type PassportVerifyResult = { valid: boolean; authentic: boolean; hash_matches: boolean; signature_valid: boolean; issued: boolean; state: string | null; hash: string; message: string; message_en: string }
