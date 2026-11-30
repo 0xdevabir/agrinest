@@ -18,3 +18,5 @@ apps/api/uploads/
 ml/.venv/
 ml/data/
 ml/runs/
+
+.claude/worktrees/
