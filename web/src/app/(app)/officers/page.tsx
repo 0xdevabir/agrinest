@@ -5,20 +5,25 @@ import { useNational } from '@/components/national'
 import { Mark } from '@/components/picture'
 import { Empty, Skeletons, dateLabel } from '@/components/ui'
 import { useApp } from '@/lib/app'
+import { useState } from 'react'
 
 export default function OfficersPage() {
   const { t, num, lang, user } = useApp()
-  const { data, error } = useNational()
+  const [page, setPage] = useState(1)
+  const { data, error } = useNational(page)
 
   if (user?.role !== 'admin') return <div className="page"><Empty icon={<Mark name="lock" frame="empty" />}>{t('এই পাতা শুধু জাতীয় প্রশাসকের জন্য', 'This page is for national admins')}</Empty></div>
   if (error) return <div className="page wide"><div className="notice high" role="alert">{error}</div></div>
   if (!data) return <div className="page wide"><Skeletons n={4} /></div>
 
-  const behind = data.officers.filter((o) => o.behind).length
+  // The list is paged; the counts come from the server's totals, not from this page.
+  const total = data.officers_meta?.total ?? data.totals.officers ?? data.officers.length
+  const behind = data.officers_meta?.behind ?? data.officers.filter((o) => o.behind).length
+  const pages = data.officers_meta?.pages ?? 1
   return (
     <div className="page wide">
       <h1 className="large-title">{t('কর্মকর্তা', 'Officers')}</h1>
-      <p className="sub">{t(`${num(data.officers.length)} জনের মধ্যে ${num(behind)} জন পিছিয়ে। ${num(data.overdue_days)} দিনের বেশি পুরনো স্ক্যান থাকলে পিছিয়ে ধরা হয়।`, `${num(behind)} of ${num(data.officers.length)} behind. An officer is behind when a scan in their district waits over ${num(data.overdue_days)} days.`)}</p>
+      <p className="sub">{t(`${num(total)} জনের মধ্যে ${num(behind)} জন পিছিয়ে। ${num(data.overdue_days)} দিনের বেশি পুরনো স্ক্যান থাকলে পিছিয়ে ধরা হয়।`, `${num(behind)} of ${num(total)} behind. An officer is behind when a scan in their district waits over ${num(data.overdue_days)} days.`)}</p>
 
       {data.officers.length === 0 ? <Empty icon={<Mark name="people" frame="empty" />}>{t('এখনো কোনো কর্মকর্তা নেই', 'No officers yet')}</Empty> : (
         <div className="table-wrap card" style={{ marginTop: 16 }}>
@@ -41,6 +46,13 @@ export default function OfficersPage() {
             </tbody>
           </table>
         </div>
+      )}
+      {pages > 1 && (
+        <nav className="row between" style={{ marginTop: 12 }} aria-label={t('পাতা', 'Pages')}>
+          <button className="btn soft small" disabled={page <= 1} onClick={() => setPage(page - 1)}>← {t('আগের', 'Previous')}</button>
+          <span className="sub">{t(`পাতা ${num(page)} / ${num(pages)}`, `Page ${page} of ${pages}`)}</span>
+          <button className="btn soft small" disabled={page >= pages} onClick={() => setPage(page + 1)}>{t('পরের', 'Next')} →</button>
+        </nav>
       )}
     </div>
   )

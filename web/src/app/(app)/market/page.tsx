@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CachedBadge } from '@/components/network'
 import { CropPicture, Mark, cropSrc } from '@/components/picture'
+import { PriceHint } from '@/components/prices'
 import { Empty, FlowDone, HealthPill, Segmented, Sheet, StepBar, StepNav, dateLabel, kg } from '@/components/ui'
-import { api } from '@/lib/api'
+import { ApiError, api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
-import type { Crop, Health, Localized } from '@/lib/types'
+import type { Crop, Field, Health, Localized } from '@/lib/types'
 
 type Base = Localized & { id: number; crop: string; emoji: string; quantity_kg: number; price_per_kg: number; reference_price: number; district?: string; note?: string; mine: boolean; offers_count: number }
 type Listing = Base & { farmer: string; health_status?: Health }
@@ -341,16 +342,40 @@ function CreateSheet({ isFarmer, onClose, onDone }: { isFarmer: boolean; onClose
   const [stage, setStage] = useState(1)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  // A listing names the field it comes from, so the server can cap it at that field's expected harvest.
+  const { data: farm } = useData<{ fields: Field[] }>(isFarmer ? '/dashboard/farm' : null)
+  const [fieldId, setFieldId] = useState<number | ''>('')
+  const [cap, setCap] = useState<number | null>(null)
   const chosen = data?.crops.find((c) => c.id === crop)
+  const growing = (farm?.fields ?? []).filter((f) => f.cycle?.crop === crop)
   const steps = [t('ফসল', 'Crop'), t('দর', 'Price'), t('প্রকাশ', 'Publish')]
+
+  const pickCrop = (id: string, reference: number) => {
+    setCrop(id)
+    if (!p) setP(String(reference))
+    setCap(null)
+    // Default to the one field growing this crop, if there is exactly one.
+    const matches = (farm?.fields ?? []).filter((f) => f.cycle?.crop === id)
+    setFieldId(matches.length === 1 ? matches[0].id : '')
+    setStage(2)
+  }
 
   const submit = async () => {
     setBusy(true)
     setError('')
     try {
-      await api(isFarmer ? '/listings' : '/buy-posts', { body: { crop, quantity_kg: Number(q), price_per_kg: Number(p), note: note.trim() || null } })
+      await api(isFarmer ? '/listings' : '/buy-posts', { body: { crop, quantity_kg: Number(q), price_per_kg: Number(p), note: note.trim() || null, ...(isFarmer && fieldId ? { field_id: fieldId } : {}) } })
       setStage(4)
-    } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+    } catch (e) {
+      // More than the field can yield: say so, fill in the most allowed and go back to the amount.
+      const max = e instanceof ApiError && e.status === 422 ? Number(e.data?.max_quantity_kg) : NaN
+      if (Number.isFinite(max)) {
+        setCap(max)
+        if (max >= 1) setQ(String(Math.floor(max)))
+        setError(t(e instanceof ApiError ? e.data?.message ?? e.message : '', e instanceof ApiError ? e.data?.message_en ?? e.message : ''))
+        setStage(2)
+      } else setError((e as Error).message)
+    } finally { setBusy(false) }
   }
 
   return (
@@ -359,7 +384,7 @@ function CreateSheet({ isFarmer, onClose, onDone }: { isFarmer: boolean; onClose
         <>
           <StepBar steps={steps} step={1} title={isFarmer ? t('কোন ফসল বিক্রি করবেন?', 'Which crop are you selling?') : t('কোন ফসল কিনবেন?', 'Which crop do you want?')} hint={t('ফসলে ট্যাপ করুন', 'Tap the crop')} />
           <div className="chips" style={{ flexWrap: 'wrap' }}>
-            {(data?.crops ?? []).map((c) => <button key={c.id} className={`chip${crop === c.id ? ' on' : ''}`} aria-pressed={crop === c.id} onClick={() => { setCrop(c.id); if (!p) setP(String(c.reference_price)); setStage(2) }}>{<><CropPicture crop={c.id} frame="chip" alt="" />{pick(c)}</>}</button>)}
+            {(data?.crops ?? []).map((c) => <button key={c.id} className={`chip${crop === c.id ? ' on' : ''}`} aria-pressed={crop === c.id} onClick={() => pickCrop(c.id, c.reference_price)}>{<><CropPicture crop={c.id} frame="chip" alt="" />{pick(c)}</>}</button>)}
           </div>
         </>
       )}
@@ -367,11 +392,22 @@ function CreateSheet({ isFarmer, onClose, onDone }: { isFarmer: boolean; onClose
         <>
           <StepBar steps={steps} step={2} title={<>{chosen && <CropPicture crop={chosen.id} frame="chip" alt="" />}{chosen ? `${pick(chosen)}: ` : ''}{t('পরিমাণ ও দাম', 'quantity and price')}</>} />
           <div className="grid-2">
-            <div><label className="lbl" htmlFor="cq">{t('পরিমাণ (কেজি)', 'Quantity (kg)')}</label><input id="cq" className="input" type="number" inputMode="decimal" min={1} value={q} onChange={(e) => setQ(e.target.value)} /></div>
+            <div><label className="lbl" htmlFor="cq">{t('পরিমাণ (কেজি)', 'Quantity (kg)')}</label><input id="cq" className="input" type="number" inputMode="decimal" min={1} max={cap ?? undefined} value={q} onChange={(e) => setQ(e.target.value)} aria-invalid={cap !== null && Number(q) > cap} /></div>
             <div><label className="lbl" htmlFor="cp">{t('দাম (৳/কেজি)', 'Price (৳/kg)')}</label><input id="cp" className="input" type="number" inputMode="decimal" min={1} value={p} onChange={(e) => setP(e.target.value)} /></div>
           </div>
+          {isFarmer && growing.length > 0 && (
+            <div>
+              <label className="lbl" htmlFor="cf">{t('কোন জমির ফসল?', 'From which land?')}</label>
+              <select id="cf" className="input" value={fieldId} onChange={(e) => { setFieldId(e.target.value ? Number(e.target.value) : ''); setCap(null) }}>
+                <option value="">{t('বলতে চাই না', 'Not specified')}</option>
+                {growing.map((f) => <option key={f.id} value={f.id}>{f.name} · {num(f.area_acres)} {t('একর', 'ac')}</option>)}
+              </select>
+            </div>
+          )}
+          {error && cap !== null && <div className="notice warn" role="alert">{error}</div>}
+          {crop && <PriceHint crop={crop} />}
           {chosen && <div className="sub small">{t('আনুমানিক সাধারণ দর', 'Rough usual price')}: ৳{num(chosen.reference_price)}/{t('কেজি', 'kg')}. {t('আজকের বাজার যাচাই করুন।', "Check today's market.")}</div>}
-          <StepNav onBack={() => setStage(1)} onNext={() => setStage(3)} disabled={!(Number(q) >= 1) || !(Number(p) >= 1)} />
+          <StepNav onBack={() => setStage(1)} onNext={() => { setError(''); setStage(3) }} disabled={!(Number(q) >= 1) || !(Number(p) >= 1) || (cap !== null && Number(q) > cap)} />
         </>
       )}
       {stage === 3 && (

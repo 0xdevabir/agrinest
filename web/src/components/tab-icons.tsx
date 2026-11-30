@@ -12,6 +12,10 @@ export type TabIcon =
   | 'chart'
   | 'badge'
   | 'shield'
+  | 'more'
+  | 'bell'
+  | 'price'
+  | 'lock'
 
 export function TabGlyph({ name }: { name: TabIcon }) {
   return (
@@ -87,6 +91,31 @@ const paths: Record<TabIcon, ReactNode> = {
     <>
       <path d="M12 3.5 5.25 6v5.4c0 4.3 2.8 7.5 6.75 9.1 3.95-1.6 6.75-4.8 6.75-9.1V6L12 3.5z" />
       <path d="M9.1 12.1 11.15 14.1 15.1 10" />
+    </>
+  ),
+  more: (
+    <>
+      <circle cx="6" cy="12" r="1.4" />
+      <circle cx="12" cy="12" r="1.4" />
+      <circle cx="18" cy="12" r="1.4" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M6.25 16.75V11a5.75 5.75 0 0 1 11.5 0v5.75l1.5 1.75H4.75l1.5-1.75z" />
+      <path d="M10 20.25a2.1 2.1 0 0 0 4 0" />
+    </>
+  ),
+  price: (
+    <>
+      <path d="M3.75 18.25 9 12.5l3.5 3.25 7.75-8.5" />
+      <path d="M15.5 7.25h4.75V12" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5.25" y="10.5" width="13.5" height="10" rx="2" />
+      <path d="M8.25 10.5V7.75a3.75 3.75 0 0 1 7.5 0v2.75" />
     </>
   ),
   badge: (

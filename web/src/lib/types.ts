@@ -95,9 +95,53 @@ export type Guidance = {
 
 export type Localized = { en: string; bn: string }
 
+/** GET /api/prices (one entry per commodity) and GET /api/prices?commodity= (`series` included). */
+export type PriceScope = 'district' | 'national' | 'reference'
+export type PriceAction = 'sell' | 'hold' | 'wait' | 'unknown'
+export type PriceSummary = {
+  commodity: string
+  label: Localized
+  district: string | null
+  scope: PriceScope
+  unit: 'kg'
+  currency: 'BDT'
+  latest: null | { price_per_kg: number; date: string | null; kind: string; markets?: number }
+  trend: { d7_pct: number | null; d30_pct: number | null; mean30: number | null; slope_per_day: number | null }
+  series?: { date: string; price_per_kg: number }[]
+  last_updated: string | null
+  source: string | null
+  sources: string[]
+  cached: boolean
+  stale: boolean
+  hint: Localized & { action: PriceAction; diff_from_mean_pct: number | null }
+  disclaimer?: Localized
+}
+export type PriceList = { prices: PriceSummary[]; district: string | null; disclaimer: Localized }
+
+/** GET /api/consents. A purpose never answered has `version` null. */
+export type ConsentPurpose = 'sms' | 'location' | 'photo_training'
+export type Consent = { purpose: ConsentPurpose; label: Localized; granted: boolean; version: string | null; granted_at: string | null; withdrawn_at: string | null }
+export type Consents = { version: string; consents: Consent[] }
+
+/** GET /api/alerts: what was (or would have been) sent by SMS. */
+export type AlertItem = { id: number; type: string; text: string; sms_status: string; created_at: string; sent_at: string | null }
+
+/** An agent's request to manage a farmer (GET /api/claims, `claims` on /dashboard/farm). */
+export type Claim = {
+  id: number
+  status: 'pending' | 'approved' | 'declined' | 'cancelled'
+  agent: { id: number; name: string; phone: string; organization?: string | null; district?: string | null }
+  created_at: string
+  decided_at: string | null
+}
+
 export type FieldDetail = Field & {
   weather: null | {
     place?: string
+    /** Which service gave the forecast; Open-Meteo is the fallback when Atlas is down. */
+    source?: 'atlas' | 'open_meteo' | string
+    /** True when both services failed and the last snapshot is being kept. */
+    cached?: boolean
     current: { condition: string; temp_c: number; humidity: number; rain_chance: number; wind_kph: number; icon?: string }
     daily: { day: string; condition: string; high_c: number; rain_chance: number; icon?: string }[]
   }

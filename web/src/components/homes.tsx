@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
-import { HEALTH, type Field, type Health, type Localized } from '@/lib/types'
+import { HEALTH, type Claim, type Field, type Health, type Localized } from '@/lib/types'
 import { FarmerForm } from './actions'
+import { AlertBell } from './alerts'
 import { MapStage, addLandSteps, type StageHandle } from './MapStage'
 import { TabGlyph } from './tab-icons'
 import { CropPicture, Mark, type MarkName } from './picture'
@@ -23,6 +24,8 @@ type FarmData = {
   fields: Field[]
   alerts: FarmAlert[]
   totals: { acres: number; growing: number; expected_kg: number }
+  /** Agents asking to manage this farmer, pending only. */
+  claims?: Claim[]
 }
 
 const QUEST_ICON: Record<Quest['type'], MarkName> = { add_land: 'pin', guidance: 'officer', plant: 'seedling', harvest: 'harvest', scan: 'camera' }
@@ -108,6 +111,7 @@ export function FarmHome() {
           <div className="progress" style={{ height: 6, margin: '6px 0 4px' }} role="progressbar" aria-valuenow={data?.level.pct ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label="XP"><i style={{ width: `${data?.level.pct ?? 0}%`, background: '#5f7a57' }} /></div>
           {data && <div className="sub small truncate">{num(data.totals.acres)} {t('একর', 'acres')} · {num(data.totals.growing)} {t('ফসল চলছে', 'growing')} · ~{kg(data.totals.expected_kg, num, t)}</div>}
         </div>
+        <AlertBell />
       </div>
 
       <div className="fab">
@@ -131,6 +135,7 @@ export function FarmHome() {
       )}
 
       <div className="hud-bottom">
+        {data?.claims?.[0] && <ClaimCard claim={data.claims[0]} more={data.claims.length - 1} onDone={reload} />}
         {alert && (
           <div className={`notice map-alert ${alert.level === 'high' ? 'high' : 'warn'}`} role="status">
             <button className="map-alert-open" onClick={() => { hideAlert(alert); stage.current?.open(alert.field_id) }}>
@@ -156,11 +161,55 @@ export function FarmHome() {
   )
 }
 
+/**
+ * An agent asked to manage this farmer's land. The farmer decides; nothing is shared until they approve.
+ */
+function ClaimCard({ claim, more, onDone }: { claim: Claim; more: number; onDone: () => void | Promise<void> }) {
+  const { t, num, toast } = useApp()
+  const [busy, setBusy] = useState<'approve' | 'decline' | null>(null)
+  const decide = async (action: 'approve' | 'decline') => {
+    if (action === 'decline' && !window.confirm(t(`${claim.agent.name}-এর অনুরোধ বাতিল করবেন?`, `Decline ${claim.agent.name}'s request?`))) return
+    setBusy(action)
+    try {
+      await api(`/claims/${claim.id}/${action}`, { method: 'POST' })
+      toast(action === 'approve' ? `✅ ${t('অনুমোদন দেওয়া হয়েছে', 'Approved')}` : t('অনুরোধ বাতিল হয়েছে', 'Request declined'))
+      await onDone()
+    } catch (e) {
+      toast((e as Error).message)
+      // 409: someone already decided it; show the current state.
+      await onDone()
+    } finally { setBusy(null) }
+  }
+  const who = [claim.agent.organization, claim.agent.district].filter(Boolean).join(', ')
+  return (
+    <div className="notice info map-alert claim-card" role="group" aria-label={t('এজেন্টের অনুরোধ', 'Agent request')}>
+      <div className="stack grow" style={{ gap: 8, padding: '4px 6px' }}>
+        <div className="row" style={{ alignItems: 'flex-start' }}>
+          <span aria-hidden><Mark name="handshake" frame="inline" /></span>
+          <span className="grow">
+            <b>{t(`${claim.agent.name} আপনার জমির তথ্য দেখতে ও হালনাগাদ করতে চান`, `${claim.agent.name} wants to manage your land records`)}</b>
+            <span className="sub small" style={{ display: 'block' }}>
+              {who && `${who} · `}{t('অনুমোদন দিলে তিনি আপনার জমি, স্ক্যান ও ফসলের তথ্য দেখতে পারবেন।', 'If you approve, they can see your land, scans and crops.')}
+              {more > 0 && ` · ${t(`আরও ${num(more)}টি অনুরোধ`, `${more} more request${more > 1 ? 's' : ''}`)}`}
+            </span>
+          </span>
+        </div>
+        <div className="row">
+          <button className="btn small grow" disabled={!!busy} onClick={() => decide('approve')}>{busy === 'approve' ? '…' : t('অনুমোদন দিন', 'Approve')}</button>
+          <button className="btn small soft grow" disabled={!!busy} onClick={() => decide('decline')}>{busy === 'decline' ? '…' : t('না', 'Decline')}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 type AgentData = {
   fields: Field[]
   visit_queue: Field[]
   farmers: { id: number; name: string; village?: string; fields_count: number }[]
   stats: { farmers: number; lands: number; due: number; scans_today: number }
+  /** Farmers who already had an account and have not yet approved this agent. */
+  pending_claims?: { id: number; farmer: { id: number; name: string; village?: string | null }; created_at: string }[]
 }
 
 export function AgentHome() {
@@ -184,6 +233,7 @@ export function AgentHome() {
 
   const draw = (id: number) => { setFarmerId(id); setPicking(false); setRegistering(false); setDrawing(true) }
   const farmer = data?.farmers.find((f) => f.id === farmerId)
+  const pending = data?.pending_claims?.length ?? 0
 
   // A link can name a farmer who is not this agent's; land must never be drawn with no owner.
   useEffect(() => {
@@ -194,9 +244,10 @@ export function AgentHome() {
     <MapStage ref={stage} fields={data?.fields ?? []} onChange={reload} showFarmer drawing={drawing} onDrawingChange={setDrawing} drawFarmer={farmer} onDrawBack={() => { setDrawing(false); setPicking(true) }}>
       <div className="hud-top"><HudCached cachedAt={cachedAt} />
         <div className="glass hud-pill grow row between">
-          <div><b>{t('আজকের ভিজিট', "Today's visits")}</b><div className="sub small">{num(data?.stats.due ?? 0)} {t('জমি বাকি', data?.stats.due === 1 ? 'land due' : 'lands due')} · {num(data?.stats.scans_today ?? 0)} {t('স্ক্যান হয়েছে', 'scanned')}</div></div>
+          <div className="grow"><b>{t('আজকের ভিজিট', "Today's visits")}</b><div className="sub small">{num(data?.stats.due ?? 0)} {t('জমি বাকি', data?.stats.due === 1 ? 'land due' : 'lands due')} · {num(data?.stats.scans_today ?? 0)} {t('স্ক্যান হয়েছে', 'scanned')}{pending > 0 && ` · ${t(`${num(pending)}টি অনুমোদনের অপেক্ষায়`, `${pending} awaiting approval`)}`}</div></div>
           <button className="btn small" onClick={() => setPicking(true)}>➕ {t('জমি যোগ করুন', 'Add land')}</button>
         </div>
+        <AlertBell />
       </div>
 
       {picking && (
@@ -222,6 +273,19 @@ export function AgentHome() {
                   ))}
                 </div>
               )}
+              {pending > 0 && (
+                <div>
+                  <div className="lbl">{t('কৃষকের অনুমোদনের অপেক্ষায়', 'Waiting for the farmer to approve')}</div>
+                  <div className="group">
+                    {data?.pending_claims?.map((c) => (
+                      <div key={c.id} className="cell">
+                        <span className="icon-tile" aria-hidden><Mark name="handshake" /></span>
+                        <span className="grow"><b>{c.farmer.name}</b><div className="sub small truncate">{[c.farmer.village, t('অনুরোধ পাঠানো হয়েছে', 'Request sent')].filter(Boolean).join(' · ')}</div></span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <button className="btn soft block" onClick={() => setRegistering(true)}>➕ {t('তালিকায় নেই? নতুন কৃষক যোগ করুন', 'Not listed? Add a new farmer')}</button>
             </>
           )}
@@ -243,6 +307,8 @@ type OfficerData = {
   district: string
   fields: Field[]
   stats: { lands: number; farmers: number; pending: number; urgent: number; weather_risk: number; reviewed_today: number; reviewed_week: number }
+  /** Without ?per_page the whole district comes back, up to a cap; `truncated` says the cap was hit. */
+  meta?: { page: number; per_page: number; total: number; pages: number; truncated?: boolean }
 }
 
 type Filter = 'all' | 'attention' | 'weather' | Health
@@ -281,8 +347,14 @@ export function OfficerHome() {
           </div>
           <div style={{ textAlign: 'right' }}><b style={{ fontSize: 20 }}>{num(data?.stats.reviewed_today ?? 0)}</b><div className="sub small">{t('আজ রিভিউ', 'reviewed today')}</div></div>
         </div>
+        <AlertBell />
       </div>
       <div className="land-rail">
+        {data?.meta?.truncated && (
+          <div className="notice warn map-alert" role="status">
+            <span style={{ padding: '4px 6px' }}>{t(`মানচিত্রে ${num(data.fields.length)}টি জমি দেখানো হচ্ছে, মোট ${num(data.meta.total)}টি। রিভিউ তালিকা থেকে বাকিগুলো দেখুন।`, `Showing ${data.fields.length} of ${data.meta.total} lands on the map. Use the review list for the rest.`)}</span>
+          </div>
+        )}
         <div className="chips" style={{ padding: '0 12px' }}>
           {chips.map((c) => <button key={c.id} className={`chip glass${filter === c.id ? ' on' : ''}`} onClick={() => setFilter(c.id)}>{c.label}</button>)}
         </div>

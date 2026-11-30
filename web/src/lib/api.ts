@@ -22,8 +22,13 @@ export function clearApiCache() {
   try { if ('caches' in window) caches.delete(API_CACHE).catch(() => undefined) } catch { /* no Cache Storage */ }
 }
 
+/** The language chosen in the app; the API answers in Bangla unless told `X-Locale: en`. */
+let locale: 'bn' | 'en' = 'bn'
+export function setApiLocale(l: 'bn' | 'en') { locale = l }
+
 export class ApiError extends Error {
-  constructor(message: string, public status: number) { super(message) }
+  /** `data` is the parsed error body, for extra fields such as `max_quantity_kg`. */
+  constructor(message: string, public status: number, public data: any = null) { super(message) }
   /** True when the request never reached the server: offline, dropped or timed out. */
   get network() { return this.status === 0 || this.status === 408 }
 }
@@ -40,19 +45,41 @@ export const NET_MESSAGES = {
   generic: 'কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন / Something went wrong. Try again',
 } as const
 
-function errorFor(status: number, data: any): ApiError {
+/** One half of a "বাংলা / English" message, in the chosen language. */
+export function inLocale(message: string) {
+  const [bn, en] = message.split(' / ')
+  return locale === 'en' ? en ?? bn : bn
+}
+
+/** The throttle message, with the wait from Retry-After when the server sends one. */
+function throttled(retryAfter: string | null) {
+  const seconds = Number(retryAfter)
+  if (!retryAfter || !Number.isFinite(seconds) || seconds <= 0) return inLocale(NET_MESSAGES.tooMany)
+  const minutes = Math.max(1, Math.ceil(seconds / 60))
+  return locale === 'en'
+    ? `Too many tries. Try again in ${minutes} minute${minutes > 1 ? 's' : ''}.`
+    : `অনেকবার চেষ্টা করা হয়েছে। ${String(minutes).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])} মিনিট পরে আবার চেষ্টা করুন।`
+}
+
+function errorFor(status: number, data: any, retryAfter: string | null = null): ApiError {
+  // Some answers carry their own English text next to Bangla field errors (the listing cap, consent).
+  if (locale === 'en' && status < 500 && typeof data?.message_en === 'string' && data.message_en) return new ApiError(data.message_en, status, data)
+  // Field errors come first: the login throttle, for one, explains itself under errors.phone.
   const first = data?.errors ? (Object.values(data.errors)[0] as string[] | undefined)?.[0] : null
-  if (first) return new ApiError(first, status)
-  const fallback =
+  if (first) return new ApiError(first, status, data)
+  // Laravel's own throttle answers in English ("Too Many Attempts."), so it is replaced.
+  if (status === 429) return new ApiError(throttled(retryAfter), status, data)
+  const fallback = inLocale(
     status === 408 || status === 504 ? NET_MESSAGES.timeout
       : status === 413 ? NET_MESSAGES.tooLarge
-        : status === 429 ? NET_MESSAGES.tooMany
-          : status === 403 ? NET_MESSAGES.forbidden
-            : status === 404 ? NET_MESSAGES.notFound
-              : status >= 500 ? NET_MESSAGES.server
-                : NET_MESSAGES.generic
+        : status === 403 ? NET_MESSAGES.forbidden
+          : status === 404 ? NET_MESSAGES.notFound
+            : status >= 500 ? NET_MESSAGES.server
+              : NET_MESSAGES.generic,
+  )
   // Server text is kept for 4xx (it explains the problem); 5xx text is rarely useful to a farmer.
-  return new ApiError(status < 500 && typeof data?.message === 'string' && data.message ? data.message : fallback, status)
+  const text = locale === 'en' && typeof data?.message_en === 'string' ? data.message_en : data?.message
+  return new ApiError(status < 500 && typeof text === 'string' && text ? text : fallback, status, data)
 }
 
 function onUnauthorized(status: number, hadToken: boolean) {
@@ -70,6 +97,7 @@ export async function apiRequest<T = any>(path: string, opts: Opts = {}): Promis
   const token = getToken()
   const headers: Record<string, string> = { Accept: 'application/json', ...opts.headers }
   if (token) headers.Authorization = `Bearer ${token}`
+  if (locale === 'en') headers['X-Locale'] = 'en'
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json'
 
   const abort = new AbortController()
@@ -83,14 +111,14 @@ export async function apiRequest<T = any>(path: string, opts: Opts = {}): Promis
       signal: abort.signal,
     })
   } catch {
-    throw abort.signal.aborted ? new ApiError(NET_MESSAGES.timeout, 408) : new ApiError(NET_MESSAGES.offline, 0)
+    throw abort.signal.aborted ? new ApiError(inLocale(NET_MESSAGES.timeout), 408) : new ApiError(inLocale(NET_MESSAGES.offline), 0)
   } finally {
     clearTimeout(timer)
   }
 
   const data = await res.json().catch(() => null)
   onUnauthorized(res.status, !!token)
-  if (!res.ok) throw errorFor(res.status, data)
+  if (!res.ok) throw errorFor(res.status, data, res.headers.get('Retry-After'))
   return { data: data as T, cachedAt: res.headers.get(CACHED_AT), status: res.status }
 }
 
@@ -109,6 +137,7 @@ export function upload<T = any>(path: string, form: FormData, opts: { idempotenc
     xhr.open('POST', `/api${path}`)
     xhr.setRequestHeader('Accept', 'application/json')
     if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`)
+    if (locale === 'en') xhr.setRequestHeader('X-Locale', 'en')
     if (opts.idempotencyKey) xhr.setRequestHeader('Idempotency-Key', opts.idempotencyKey)
     // Long enough for a few compressed photos on slow 3G, short enough not to hang forever.
     xhr.timeout = 180_000
@@ -118,11 +147,11 @@ export function upload<T = any>(path: string, form: FormData, opts: { idempotenc
       try { data = JSON.parse(xhr.responseText) } catch { /* not JSON */ }
       onUnauthorized(xhr.status, !!token)
       if (xhr.status >= 200 && xhr.status < 300) resolve({ data: data as T, status: xhr.status })
-      else reject(errorFor(xhr.status, data))
+      else reject(errorFor(xhr.status, data, xhr.getResponseHeader('Retry-After')))
     }
-    xhr.onerror = () => reject(new ApiError(NET_MESSAGES.offline, 0))
-    xhr.ontimeout = () => reject(new ApiError(NET_MESSAGES.timeout, 408))
-    xhr.onabort = () => reject(new ApiError(NET_MESSAGES.offline, 0))
+    xhr.onerror = () => reject(new ApiError(inLocale(NET_MESSAGES.offline), 0))
+    xhr.ontimeout = () => reject(new ApiError(inLocale(NET_MESSAGES.timeout), 408))
+    xhr.onabort = () => reject(new ApiError(inLocale(NET_MESSAGES.offline), 0))
     opts.signal?.addEventListener('abort', () => xhr.abort())
     xhr.send(form)
   })
