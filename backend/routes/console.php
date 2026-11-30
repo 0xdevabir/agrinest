@@ -51,3 +51,14 @@ Artisan::command('agrinest:outbreaks:detect', function (\App\Services\Outbreak\O
     $this->info('Outbreak Radar: '.json_encode($detector->run()));
 })->purpose('Detect crop-disease outbreaks and alert nearby farmers');
 Schedule::command('agrinest:outbreaks:detect')->everyThirtyMinutes()->withoutOverlapping(10);
+
+// Disaster Shield: turn the hourly field weather risk into suggested events. Nobody is notified until an officer confirms.
+Artisan::command('agrinest:disasters:suggest', function (\App\Services\Disaster\DisasterSuggester $suggester) {
+    $created = $suggester->suggest();
+    $this->info(count($created).' disaster suggestion(s) created.');
+    foreach ($created as $e) {
+        $this->line("  #{$e->id} {$e->name}");
+    }
+})->purpose('Suggest disaster events from high field weather risk');
+
+Schedule::command('agrinest:disasters:suggest')->hourlyAt(20)->withoutOverlapping();

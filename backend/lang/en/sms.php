@@ -8,6 +8,7 @@ return [
     'offer_countered' => 'AgriNest: new terms on your :crop offer: :qty kg at Tk :price/kg. Reply in the app.',
     'assistant_answer' => 'AgriNest: an agriculture officer answered your question. See it in "Krishi Bondhu" in the app.',
     'outbreak_nearby' => 'AgriNest alert: :disease found within :km km of your area. Check your leaves and scan if needed.',
+    'disaster_report' => 'AgriNest: :event. If your crop was damaged, report it in 2 minutes in the app ("Disaster Shield").',
 
     'verdicts' => [
         'healthy' => 'healthy',
