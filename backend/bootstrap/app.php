@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Middleware\RequestId;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Sentry\Laravel\Integration;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,8 +19,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo('/login');
         // The web container proxies /api. Only private-network proxies are believed, so audit logs get the real client IP and the public can't forge it.
         $middleware->trustProxies(at: ['127.0.0.1', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16']);
+        // First, so every log line and error report for the request carries its id.
+        $middleware->prepend(RequestId::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Reports to Sentry only when SENTRY_LARAVEL_DSN / SENTRY_DSN is set; otherwise a no-op.
+        Integration::handles($exceptions);
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

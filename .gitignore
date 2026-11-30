@@ -18,3 +18,7 @@ apps/api/uploads/
 ml/.venv/
 ml/data/
 ml/runs/
+
+# Server-side state written by ops/deploy.sh and ops/backup.sh
+/backups/
+/.deploy/
