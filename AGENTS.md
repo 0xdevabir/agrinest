@@ -1,41 +1,60 @@
-# AgriSathi — Agent Router
+# AgriNest — Agent Router
 
-Use **one specialized agent per feature**. Do not mix scopes. Platform first; Crop Guardian is the hero gate.
+**Round 2 plan:** [`docs/ROUND2_PLAN.md`](docs/ROUND2_PLAN.md). **Research:** [`docs/research/`](docs/research/).
 
-Full plan: [`docs/ULTIMATE_PLAN.md`](docs/ULTIMATE_PLAN.md)  
-Source PDF: [`docs/AgriSathi Unified AI Farming Platform — Hackathon Plan.pdf`](docs/AgriSathi%20Unified%20AI%20Farming%20Platform%20%E2%80%94%20Hackathon%20Plan.pdf)
+## Stack
 
-## Invoke
+| Part | What it is |
+|---|---|
+| `backend/` | Laravel 13 API (PHP 8.4, Sanctum, FrankenPHP) |
+| `web/` | Next.js 15 PWA with MapLibre |
+| Database | Postgres 17 |
+| Deployment | Docker Compose |
+| `ml/` | The disease classifier and its ONNX inference service |
 
-In Cursor chat, attach or mention the skill under `.cursor/skills/<name>/SKILL.md`, e.g.:
+The earlier prototype (`apps/`, `libs/`, `supabase/`, `hono-try/`) has been removed. The original AgriSathi plan is kept in `docs/archive/`.
 
-> Follow `.cursor/skills/agrisathi-crop-guardian/SKILL.md` and implement Crop Guardian E2E.
+## Workstreams
 
-| Order | Agent skill | Owns | Gate |
-|------:|-------------|------|------|
-| 0 | `agrisathi-platform` | Monorepo, Supabase schema, PWA shell, Bangla fonts, shared types/API contracts | Profile + home shell |
-| 1 | `agrisathi-crop-guardian` | Disease model, diagnose API, camera UI, Rx KB, diagnosis Events | **GATE A — hour 24** |
-| 2 | `agrisathi-precision-farm` | Stage calendar, Open-Meteo, irrigation/fertilizer rules, advice card | GATE B |
-| 3 | `agrisathi-climate-smart` | Risk thresholds, variety hints, weather_alert Events | GATE B |
-| 4 | `agrisathi-yieldmax` | Baseline × stress deltas, yield API, home range UI | GATE C |
-| 5 | `agrisathi-farmmarket` | DAM prices, sell/wait hint, listings capped by yield | GATE C |
-| 6 | `agrisathi-demo-pitch` | Rahim seed, Bangla copy, 4-min script, backup video checklist | Demo-ready |
+Each workstream has one owner and its own set of files. See plan §3 for the exact file lists.
+
+| WS | Owns | Gate |
+|---|---|---|
+| WS1 Platform security | Auth, market concurrency, private photos, districts, indexes, login page | Gate A |
+| WS2 DevOps | Compose, Dockerfiles, `.github/`, `ops/`, health, backups, observability | Gate A |
+| WS3 Crop Guard AI | `ml/`, CropGuard/Nova services, scan jobs | Gate A (model) / Gate B (integration) |
+| WS4 Data & reach | DAM prices, Open-Meteo fallback, SMS, consent, NDVI | Gate B |
+| WS5 Farmer UX | PWA/offline, compression, TTS, accessibility, prices and consent UI | Gate B |
+| WS6 Pitch & demo | Demo seed, script, deck, video | Demo-ready |
 
 ## Hard rules (all agents)
 
-1. One product: read/write shared `Farmer → Field → Event` model only.
-2. Bangla-first UI; fonts Hind Siliguri or Noto Sans Bengali from hour one.
-3. If Crop Guardian E2E is not green, pause other feature depth.
-4. Cut order: FarmMarket buyer matching → YieldMax history → Climate risk map → voice. Never cut Crop Guardian or shared profile.
-5. Live API down → cached/seeded data; say so in pitch.
-6. Chemical advice: cite BRRI/DAE; tell farmer to confirm with local officer.
-7. Stack: Next.js PWA (`web/`) · Laravel API (`backend/`) · Postgres · Docker Compose. `apps/`, `libs/` and `supabase/` are the unused earlier prototype; don't build on them.
-8. Prefer working thin vertical slices over unfinished breadth.
-
-## Parallelism
-
-| Safe in parallel after GATE A | Must stay serial |
-|------------------------------|------------------|
-| Precision Farm UI + Climate Smart rules | Platform schema before all |
-| YieldMax calc + FarmMarket CSV ingest | Diagnose Event before YieldMax demo |
-| Demo seed/copy anytime after schema | Hero model path until backup LLM wired |
+1. **One product, one field record.**
+   - Every feature reads and writes the shared Farmer → Field → CropCycle/Scan/Guidance/Listing model.
+   - Every state change is audited.
+2. **Bangla first.**
+   - Every UI string goes through `t(bn, en)`.
+   - Fonts are Hind Siliguri.
+   - Backend errors must be translatable.
+3. **The hero flow must never break.** The hero flow is: scan → AI first look → officer verdict → map/dashboard → yield → market. If it is red, stop and fix it first.
+4. **Cut order:** NDVI → voice input → offline scan queue → insurer export → game polish. Never cut the hero flow, security or the shared profile.
+5. **External calls fail safely.**
+   - Every external call needs a timeout, retries, a cached fallback, and a visible "cached" label.
+   - Mention the fallbacks in the pitch.
+6. **Chemical advice** cites BRRI/DAE and tells the farmer to confirm with their local officer. Never give doses from the AI.
+7. **Privacy.**
+   - Photos are private and have EXIF data stripped.
+   - Phone numbers are visible only to roles that need them.
+   - Aggregate views stop at upazila level.
+   - Consent is recorded.
+8. **Production standard.**
+   - Tests run on Postgres in CI.
+   - No N+1 queries.
+   - No secrets in code or client bundles.
+   - Prefer working thin slices over unfinished breadth.
+9. **Git.**
+   - Agents work in their own worktree or branch and never push or touch the server.
+   - The orchestrator merges to `main` after the tests pass, pushes, and deploys.
+10. **Shared server.**
+    - Production is `/opt/webnest/agrinest`, compose project `agrinest`.
+    - The server hosts other apps. Never run commands outside the `agrinest` project (no global `docker system prune`, no nginx changes to other sites).

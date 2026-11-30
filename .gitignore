@@ -14,3 +14,7 @@ apps/api/uploads/
 
 
 
+*.tsbuildinfo
+ml/.venv/
+ml/data/
+ml/runs/
