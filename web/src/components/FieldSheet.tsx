@@ -5,6 +5,8 @@ import { api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
 import type { Field, FieldDetail, Scan } from '@/lib/types'
 import { EditLandSheet, GuidanceSheet, HarvestSheet, PlantSheet, ReviewSheet, ScanCard, ScanSheet } from './actions'
+import { ListenButton } from './ListenButton'
+import { CachedBadge } from './network'
 import { CropPicture, Mark, type MarkName } from './picture'
 import { HealthPill, Sheet, dateLabel, kg } from './ui'
 
@@ -15,7 +17,7 @@ const ADVICE_MARK: Record<string, MarkName> = { water: 'water', fertilizer: 'fer
 
 export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, onRoute }: { id: number; intent?: FieldIntent; preview?: Field; onClose: () => void; onChange: () => void | Promise<void>; onRedraw: () => void; onRoute: () => void }) {
   const { t, pick, num, lang, user, toast, refreshUser } = useApp()
-  const { data, error, reload } = useData<{ field: FieldDetail }>(`/fields/${id}`)
+  const { data, error, cachedAt, reload } = useData<{ field: FieldDetail }>(`/fields/${id}`)
   const f = data?.field
   const [action, setAction] = useState<Action>(null)
   const [reviewing, setReviewing] = useState<Scan | null>(null)
@@ -58,7 +60,8 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
   const head = f ?? preview
   const cycle = head?.cycle
   const pendingGuidance = f?.guidance.filter((g) => !g.done_at) ?? []
-  const pendingScans = f?.scans.filter((s) => s.status === 'pending') ?? []
+  const reviewable = (s: Scan) => s.status === 'pending' || s.status === 'needs_officer'
+  const pendingScans = f?.scans.filter(reviewable) ?? []
 
   return (
     <>
@@ -68,8 +71,9 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
         subtitle={head && <>{head.farmer?.name} · {num(head.area_acres)} {t('একর', 'acres')}{head.village ? ` · ${head.village}` : ''}</>}
         onClose={onClose}
       >
-        {error && <div className="notice high" role="alert">{error}</div>}
-        {!f && !error && <div className="skeleton" style={{ height: 220 }} />}
+        {error && !f && <div className="notice high" role="alert">{error}</div>}
+        {f && cachedAt && <div><CachedBadge cachedAt={cachedAt} /></div>}
+        {!f && !error &&<div className="skeleton" style={{ height: 220 }} />}
 
         {f && (
           <>
@@ -123,6 +127,7 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
                   <span className="sub small">{g.officer}{g.due_on ? ` · ${t('শেষ তারিখ', 'by')} ${dateLabel(g.due_on, lang)}` : ''}</span>
                   {canManage && <button className="btn small" onClick={() => doneGuidance(g.id)}>✓ {t('করেছি', 'Done')}</button>}
                 </div>
+                <ListenButton text={`${g.title}। ${g.body}`} />
               </div>
             ))}
 
@@ -132,6 +137,7 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
                 <div className="group">
                   {f.advice.map((a, i) => <div className="cell" key={i}><span className="icon-tile" aria-hidden><Mark name={ADVICE_MARK[a.icon] ?? 'leaf'} /></span><span>{pick(a)}</span></div>)}
                 </div>
+                <ListenButton text={f.advice.map((a) => pick(a)).join('। ')} />
               </>
             )}
 
@@ -180,7 +186,7 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
 
             {f.scans.length > 0 && <h3 className="section-title" style={{ margin: '6px 0 -2px' }}><Mark name="search" frame="chip" />{t('ক্রপ গার্ড', 'Crop Guard')}</h3>}
             {f.scans.slice(0, 5).map((s) => (
-              <ScanCard key={s.id} scan={s} action={isOfficer && s.status === 'pending' ? <button className="btn block" onClick={() => setReviewing(s)}>🔬 {t('রিভিউ করুন', 'Review')}</button> : undefined} />
+              <ScanCard key={s.id} scan={s} action={isOfficer && reviewable(s) ? <button className="btn block" onClick={() => setReviewing(s)}>🔬 {t('রিভিউ করুন', 'Review')}</button> : undefined} />
             ))}
             {isOfficer && !pendingScans.length && f.scans.length === 0 && <div className="sub small">{t('এই জমির কোনো স্ক্যান এখনো আসেনি।', 'No scans from this land yet.')}</div>}
 

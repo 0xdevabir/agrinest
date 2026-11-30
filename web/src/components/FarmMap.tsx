@@ -437,7 +437,7 @@ export const FarmMap = forwardRef<MapHandle, Props>(function FarmMap({ fields, s
       const inner = document.createElement('span')
       const img = document.createElement('img')
       img.alt = ''
-      img.src = cropSrc(f.cycle?.crop)
+      img.src = cropSrc(f.cycle?.crop, 160)
       inner.appendChild(img)
       orb.appendChild(inner)
       const label = document.createElement('div')

@@ -41,27 +41,43 @@ export type Scan = {
   id: number
   field_id: number
   note?: string | null
-  status: 'pending' | 'reviewed'
+  /**
+   * analyzing: the AI is still working (async pipeline). pending: first look done, awaiting the officer.
+   * needs_officer: the AI was unsure and sent it straight to the officer. reviewed: the officer gave a verdict.
+   */
+  status: ScanStatus
   verdict?: Health | null
   reviewer?: string | null
   submitted_by?: string | null
   created_at: string
+  /** Whatever URL the API gives (may be signed and short-lived). */
   photos: string[]
-  ai: {
-    label: string
-    name_en: string
-    name_bn: string
-    confidence: number
-    severity: string
-    summary_en: string
-    summary_bn: string
-    steps_en: string[]
-    steps_bn: string[]
-    source: string
-    chemical_note_en: string
-    chemical_note_bn: string
-  }
+  /** Null while the AI is still analysing. */
+  ai: ScanAI | null
   field?: Field
+}
+
+export type ScanStatus = 'analyzing' | 'pending' | 'needs_officer' | 'reviewed' | 'failed'
+
+export type Prediction = { label: string; name_en?: string; name_bn?: string; confidence: number }
+
+export type ScanAI = {
+  label: string
+  name_en: string
+  name_bn: string
+  confidence: number
+  severity: string
+  summary_en: string
+  summary_bn: string
+  steps_en: string[]
+  steps_bn: string[]
+  /** model (our ONNX classifier), nova (Amazon Nova) or heuristic (colour check). */
+  source: string
+  chemical_note_en: string
+  chemical_note_bn: string
+  /** Top classes, best first; empty for the older heuristic answers. */
+  predictions: Prediction[]
+  model_version?: string | null
 }
 
 export type Guidance = {
@@ -97,10 +113,11 @@ export type FieldDetail = Field & {
 
 export type Crop = Localized & { id: string; emoji: string; days: number; reference_price: number }
 
-export const HEALTH: Record<Health, { color: string; bn: string; en: string }> = {
-  healthy: { color: '#4fa35b', bn: 'সুস্থ', en: 'Healthy' },
-  watch: { color: '#d9a21b', bn: 'নজরে রাখুন', en: 'Watch' },
-  treat: { color: '#e07b2c', bn: 'চিকিৎসা দরকার', en: 'Needs care' },
-  urgent: { color: '#d9443f', bn: 'জরুরি', en: 'Urgent' },
-  unknown: { color: '#3a9db0', bn: 'স্ক্যান হয়নি', en: 'Not scanned' },
+/** `color` paints map fills and dots; `text` is a darker shade that keeps 4.5:1 contrast on light backgrounds. */
+export const HEALTH: Record<Health, { color: string; text: string; bn: string; en: string }> = {
+  healthy: { color: '#4fa35b', text: '#2e6b38', bn: 'সুস্থ', en: 'Healthy' },
+  watch: { color: '#d9a21b', text: '#7a5600', bn: 'নজরে রাখুন', en: 'Watch' },
+  treat: { color: '#e07b2c', text: '#9a4a0f', bn: 'চিকিৎসা দরকার', en: 'Needs care' },
+  urgent: { color: '#d9443f', text: '#ad2a25', bn: 'জরুরি', en: 'Urgent' },
+  unknown: { color: '#3a9db0', text: '#1d6573', bn: 'স্ক্যান হয়নি', en: 'Not scanned' },
 }

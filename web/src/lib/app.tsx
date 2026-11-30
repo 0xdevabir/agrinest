@@ -1,7 +1,8 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { api, getToken, setToken } from './api'
+import { ApiError, api, apiRequest, clearApiCache, getToken, setToken } from './api'
+import { saveAuth } from './scanQueue'
 
 export type Lang = 'bn' | 'en'
 export type Role = 'farmer' | 'agent' | 'officer' | 'buyer' | 'admin'
@@ -24,8 +25,21 @@ type Ctx = {
 const AppContext = createContext<Ctx | null>(null)
 
 /** Last answer per endpoint, so returning to a page shows it at once while it refreshes. */
-const cache = new Map<string, unknown>()
+const cache = new Map<string, { data: unknown; cachedAt: string | null }>()
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯'
+/** The signed-in user, kept so the app still opens offline. */
+const USER_KEY = 'agrinest.user'
+
+function rememberUser(u: User | null) {
+  try {
+    if (u) localStorage.setItem(USER_KEY, JSON.stringify(u))
+    else localStorage.removeItem(USER_KEY)
+  } catch { /* not persisted */ }
+}
+
+function rememberedUser(): User | null {
+  try { return JSON.parse(localStorage.getItem(USER_KEY) ?? 'null') } catch { return null }
+}
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('bn')
@@ -35,8 +49,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   const refreshUser = useCallback(async () => {
-    const data = await api<{ user: User }>('/auth/me')
-    setUser(data.user)
+    try {
+      const data = await api<{ user: User }>('/auth/me')
+      setUser(data.user)
+      rememberUser(data.user)
+    } catch (e) {
+      // Offline or the server is unreachable: carry on as the last signed-in user.
+      const saved = e instanceof ApiError && e.network ? rememberedUser() : null
+      if (!saved) throw e
+      setUser(saved)
+    }
   }, [])
 
   useEffect(() => {
@@ -49,6 +71,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [refreshUser])
 
   useEffect(() => { document.documentElement.lang = lang }, [lang])
+
+  // The service worker needs the current token to send queued scans in the background.
+  useEffect(() => {
+    if (!ready) return
+    const token = getToken()
+    saveAuth(user && token ? { token, userId: user.id } : null)
+  }, [user, ready])
 
   const value = useMemo<Ctx>(() => ({
     lang,
@@ -64,11 +93,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     user,
     ready,
-    signIn: (token, u) => { cache.clear(); setToken(token); setUser(u) },
+    signIn: (token, u) => {
+      cache.clear()
+      clearApiCache()
+      setToken(token)
+      rememberUser(u)
+      setUser(u)
+    },
     signOut: async () => {
       await api('/auth/logout', { method: 'POST' }).catch(() => undefined)
       setToken(null)
+      rememberUser(null)
       cache.clear()
+      clearApiCache()
       setUser(null)
     },
     refreshUser,
@@ -93,23 +130,35 @@ export function useApp() {
   return ctx
 }
 
-/** Loads a GET endpoint; `reload` refetches without blanking what is on screen. */
+/**
+ * Loads a GET endpoint; `reload` refetches without blanking what is on screen.
+ * `cachedAt` is set (ISO time) when what is shown is a saved copy, not a fresh answer:
+ * either the service worker answered from its cache or the request failed and the
+ * last answer in memory is shown. Pair it with <CachedBadge>.
+ */
 export function useData<T>(path: string | null) {
-  const [result, setResult] = useState<{ path: string | null; data: T | null; error: string | null } | null>(null)
+  const [result, setResult] = useState<{ path: string | null; data: T | null; error: string | null; cachedAt: string | null } | null>(null)
   const wanted = useRef(path)
   wanted.current = path
   const reload = useCallback(async () => {
     if (!path) return
     try {
-      const data = await api<T>(path)
-      cache.set(path, data)
+      const { data, cachedAt } = await apiRequest<T>(path)
+      cache.set(path, { data, cachedAt })
       // A slow answer for a page already left must not replace the current one.
-      if (wanted.current === path) setResult({ path, data, error: null })
+      if (wanted.current === path) setResult({ path, data, error: null, cachedAt })
     } catch (e) {
-      if (wanted.current === path) setResult({ path, data: (cache.get(path) as T) ?? null, error: (e as Error).message })
+      const saved = cache.get(path)
+      if (wanted.current === path) setResult({ path, data: (saved?.data as T) ?? null, error: (e as Error).message, cachedAt: saved ? saved.cachedAt ?? new Date().toISOString() : null })
     }
   }, [path])
   useEffect(() => { reload() }, [reload])
   const fresh = result?.path === path ? result : null
-  return { data: fresh ? fresh.data : path ? (cache.get(path) as T) ?? null : null, error: fresh?.error ?? null, reload }
+  const saved = path ? cache.get(path) : undefined
+  return {
+    data: fresh ? fresh.data : (saved?.data as T) ?? null,
+    error: fresh?.error ?? null,
+    cachedAt: fresh ? fresh.cachedAt : saved?.cachedAt ?? null,
+    reload,
+  }
 }
