@@ -18,9 +18,13 @@ class OversightController extends Controller
     /** A scan waiting longer than this counts against the district's officers. */
     private const OVERDUE_DAYS = 3;
 
+    /** Officers per page when the client does not ask for a size; ranking is computed over all of them first. */
+    private const OFFICERS_PER_PAGE = 100;
+
     public function national(Request $request, Agronomy $agronomy): JsonResponse
     {
-        abort_unless($request->user()->isRole('admin'), 403);
+        $viewer = $request->user();
+        abort_unless($viewer->isRole('admin'), 403);
 
         $health = ['healthy' => 0, 'watch' => 0, 'treat' => 0, 'urgent' => 0, 'unknown' => 0];
         $crops = [];
@@ -41,7 +45,7 @@ class OversightController extends Controller
             return $key;
         };
 
-        Field::query()->with('activeCycle')->chunkById(500, function ($fields) use (&$health, &$crops, &$districts, &$totals, $crop, $district, $agronomy) {
+        Field::query()->with(['activeCycle'] + DashboardController::harvestedCycles())->chunkById(500, function ($fields) use (&$health, &$crops, &$districts, &$totals, $crop, $district, $agronomy) {
             foreach ($fields as $f) {
                 $key = $district($f->district);
                 $districts[$key]['acres'] += $f->area_acres;
@@ -122,8 +126,11 @@ class OversightController extends Controller
         $lastReview = Scan::whereNotNull('reviewed_by')->selectRaw('reviewed_by, MAX(reviewed_at) as at')->groupBy('reviewed_by')->pluck('at', 'reviewed_by');
         $guidance = Guidance::where('created_at', '>=', $monthAgo)->selectRaw('officer_id, COUNT(*) as n')->groupBy('officer_id')->pluck('n', 'officer_id');
 
-        $officers = User::where('role', 'officer')->orderBy('name')->get(['id', 'name', 'phone', 'organization', 'district'])
-            ->map(function ($officer) use (&$districts, $district, $backlog, $reviews, $lastReview, $guidance, $cutoff) {
+        // A demo admin is shown to strangers, so it never sees a real officer's phone.
+        $showPhone = fn (User $officer) => ! $viewer->is_demo || $officer->is_demo;
+
+        $officers = User::where('role', 'officer')->orderBy('name')->get(['id', 'name', 'phone', 'organization', 'district', 'is_demo'])
+            ->map(function ($officer) use (&$districts, $district, $backlog, $reviews, $lastReview, $guidance, $cutoff, $showPhone) {
                 $key = $district($officer->district);
                 $districts[$key]['officers']++;
                 $done = $reviews->get($officer->id, collect());
@@ -132,7 +139,7 @@ class OversightController extends Controller
                 return [
                     'id' => $officer->id,
                     'name' => $officer->name,
-                    'phone' => $officer->phone,
+                    'phone' => $showPhone($officer) ? $officer->phone : null,
                     'organization' => $officer->organization,
                     'district' => $officer->district,
                     'pending' => $districts[$key]['pending'],
@@ -150,6 +157,17 @@ class OversightController extends Controller
 
         $districtRows = collect($districts)->sortByDesc('sold_value')->values();
 
+        // Officers are ranked over everyone (most behind first), then paged. `officers_meta` describes the page.
+        $perPage = min(max($request->integer('per_page', self::OFFICERS_PER_PAGE), 1), 500);
+        $page = max($request->integer('page', 1), 1);
+        $officersMeta = [
+            'page' => $page,
+            'per_page' => $perPage,
+            'total' => $officers->count(),
+            'pages' => max((int) ceil($officers->count() / $perPage), 1),
+            'behind' => $officers->where('behind', true)->count(),
+        ];
+
         return response()->json([
             'overdue_days' => self::OVERDUE_DAYS,
             'totals' => $totals + $sales + [
@@ -165,7 +183,8 @@ class OversightController extends Controller
             'crops' => collect($crops)->map(fn ($c) => $c + ['avg_price' => $c['sold_kg'] > 0 ? round($c['sold_value'] / $c['sold_kg'], 2) : null])->sortByDesc('acres')->values(),
             'weeks' => array_values($weeks),
             'districts' => $districtRows,
-            'officers' => $officers,
+            'officers' => $officers->forPage($page, $perPage)->values(),
+            'officers_meta' => $officersMeta,
         ]);
     }
 }

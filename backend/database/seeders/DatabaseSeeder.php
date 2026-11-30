@@ -13,9 +13,11 @@ use App\Models\User;
 use App\Services\Audit;
 use App\Services\Geo;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\DemoAccounts;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
-/** Demo world: Mymensingh in detail, plus other districts for the national view. All demo accounts use the password "password". */
+/** Demo world: Mymensingh in detail, plus other districts for the national view. Demo accounts get random passwords and are reached only through POST /api/auth/demo/{role} when DEMO_LOGIN=true. */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -35,6 +37,9 @@ class DatabaseSeeder extends Seeder
         if ($fresh) {
             $this->auditTrail();
         }
+
+        // Marks every demo account and gives it a fresh random password. On an existing database the change is audited.
+        DemoAccounts::secure($fresh ? null : app(Audit::class));
     }
 
     /** Sample trail derived from the demo records. These rows carry no IP, which marks them as seeded. */
@@ -75,7 +80,7 @@ class DatabaseSeeder extends Seeder
     /** A national admin, and districts whose officers are ahead, behind or missing. */
     private function nation(): void
     {
-        User::create(['name' => 'Farhana Rahman', 'phone' => '01700000007', 'password' => 'password', 'role' => 'admin', 'organization' => 'Ministry of Agriculture']);
+        User::create(['name' => 'Farhana Rahman', 'phone' => '01700000007', 'password' => Str::random(40), 'role' => 'admin', 'organization' => 'Ministry of Agriculture']);
 
         $buyer = User::where('phone', '01700000004')->first();
         $broker = User::where('phone', '01700000006')->first();
@@ -92,7 +97,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($places as $i => [$district, $officerName, $lng, $lat, $crop, $overdue, $deals]) {
             $n = 10 + $i * 3;
-            $base = ['password' => 'password', 'district' => $district];
+            $base = ['password' => Str::random(40), 'district' => $district];
             $officer = $officerName ? User::create($base + ['name' => $officerName, 'phone' => '017000000'.$n, 'role' => 'officer', 'organization' => "DAE $district"]) : null;
             $farmer = User::create($base + ['name' => "$district Farmer", 'phone' => '017000000'.($n + 1), 'role' => 'farmer']);
             $by = $farmer;
@@ -134,7 +139,7 @@ class DatabaseSeeder extends Seeder
     private function mymensingh(): void
     {
 
-        $base = ['password' => 'password', 'district' => 'Mymensingh', 'upazila' => 'Trishal', 'village' => 'Boira'];
+        $base = ['password' => Str::random(40), 'district' => 'Mymensingh', 'upazila' => 'Trishal', 'village' => 'Boira'];
         $agent = User::create($base + ['name' => 'Karim Agent', 'phone' => '01700000002', 'role' => 'agent', 'xp' => 0]);
         $officer = User::create($base + ['name' => 'Nasrin Sultana', 'phone' => '01700000003', 'role' => 'officer', 'organization' => 'DAE Mymensingh']);
         $abir = User::create($base + ['name' => 'Abir Hossain', 'phone' => '01700000001', 'role' => 'farmer', 'agent_id' => $agent->id]);

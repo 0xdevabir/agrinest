@@ -212,7 +212,7 @@ class AgrinestFlowTest extends TestCase
     {
         $agent = $this->user('agent');
         Sanctum::actingAs($agent);
-        $farmerId = $this->postJson('/api/agent/farmers', ['name' => 'No Phone', 'phone' => '01999'])->assertCreated()->json('farmer.id');
+        $farmerId = $this->postJson('/api/agent/farmers', ['name' => 'No Phone', 'phone' => '01911111111'])->assertCreated()->json('farmer.id');
         $this->postJson('/api/fields', ['name' => 'Agent plot', 'points' => self::POINTS, 'farmer_id' => $farmerId])->assertCreated();
 
         $stranger = $this->user('farmer');
