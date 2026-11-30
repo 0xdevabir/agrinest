@@ -15,7 +15,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY . .
 RUN composer dump-autoload --optimize --no-dev \
     && chmod +x docker-entrypoint.sh \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && mkdir -p storage/app/public storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && printf 'upload_max_filesize=8M\npost_max_size=56M\nmemory_limit=512M\n' > "$PHP_INI_DIR/conf.d/agrinest.ini" \
     && printf ':8000 {\n\troot * /app/public\n\tencode zstd gzip\n\tphp_server\n}\n' > /etc/frankenphp/Caddyfile
 

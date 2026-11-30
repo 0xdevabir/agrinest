@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FarmerClaimController;
 use App\Http\Controllers\FieldController;
 use App\Http\Controllers\GuidanceController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\MarketController;
 use App\Http\Controllers\OversightController;
@@ -13,7 +14,8 @@ use App\Http\Controllers\ScanController;
 use App\Http\Middleware\RefreshTokenExpiry;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/health', fn () => ['status' => 'ok']);
+Route::get('/health/live', [HealthController::class, 'live']);
+Route::get('/health', [HealthController::class, 'show'])->middleware('throttle:60,1');
 
 Route::get('/auth/config', [AuthController::class, 'config']);
 Route::get('/districts', [AuthController::class, 'districts']);

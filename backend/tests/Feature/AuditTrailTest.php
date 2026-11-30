@@ -25,6 +25,33 @@ class AuditTrailTest extends TestCase
         return User::create($attrs + ['name' => ucfirst($role), 'phone' => '0190000'.str_pad((string) ++$this->n, 4, '0', STR_PAD_LEFT), 'password' => 'secret-pass', 'role' => $role, 'district' => 'Mymensingh']);
     }
 
+    /**
+     * Simulates someone with raw table access editing the trail. On Postgres the
+     * append-only trigger blocks this, so a table owner would have to disable it first.
+     */
+    private function tamper(callable $change): void
+    {
+        $pg = DB::getDriverName() === 'pgsql';
+        if ($pg) {
+            DB::statement('ALTER TABLE audit_logs DISABLE TRIGGER audit_logs_append_only');
+        }
+        $change();
+        if ($pg) {
+            DB::statement('ALTER TABLE audit_logs ENABLE TRIGGER audit_logs_append_only');
+        }
+    }
+
+    public function test_postgres_refuses_to_edit_the_trail(): void
+    {
+        if (DB::getDriverName() !== 'pgsql') {
+            $this->markTestSkipped('The append-only trigger exists only on Postgres.');
+        }
+        $entry = app(Audit::class)->record('test.one');
+
+        $this->expectExceptionMessage('append-only');
+        DB::table('audit_logs')->where('id', $entry->id)->update(['actor_name' => 'Someone else']);
+    }
+
     private function scan(User $farmer): Scan
     {
         $field = Field::create(['farmer_id' => $farmer->id, 'created_by' => $farmer->id, 'name' => 'North plot', 'boundary' => ['type' => 'Polygon', 'coordinates' => []], 'lat' => 24.7, 'lng' => 90.4, 'area_acres' => 1, 'district' => 'Mymensingh']);
@@ -83,7 +110,7 @@ class AuditTrailTest extends TestCase
         $this->assertTrue($audit->verify()['ok']);
         $this->assertSame($first->hash, $second->prev_hash);
 
-        DB::table('audit_logs')->where('id', $second->id)->update(['actor_name' => 'Someone else']);
+        $this->tamper(fn () => DB::table('audit_logs')->where('id', $second->id)->update(['actor_name' => 'Someone else']));
 
         $this->assertSame(['ok' => false, 'entries' => 1, 'broken_id' => $second->id], $audit->verify());
     }
@@ -95,7 +122,7 @@ class AuditTrailTest extends TestCase
         $middle = $audit->record('test.two');
         $last = $audit->record('test.three');
 
-        DB::table('audit_logs')->where('id', $middle->id)->delete();
+        $this->tamper(fn () => DB::table('audit_logs')->where('id', $middle->id)->delete());
 
         $this->assertSame($last->id, $audit->verify()['broken_id']);
     }

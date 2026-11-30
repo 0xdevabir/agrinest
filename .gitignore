@@ -20,3 +20,7 @@ ml/data/
 ml/runs/
 
 .claude/worktrees/
+
+# Server-side state written by ops/deploy.sh and ops/backup.sh
+/backups/
+/.deploy/

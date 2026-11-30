@@ -1,4 +1,17 @@
+# AgriNest production stack. Always run with the project name pinned:
+#   docker compose -p agrinest up -d --build
+# The server is shared with other apps: published ports bind to 127.0.0.1 only and
+# nginx on the host terminates TLS and proxies to WEB_PORT.
 name: agrinest
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-backend-build: &backend-build
+  context: ./backend
 
 x-backend-env: &backend-env
   APP_NAME: AgriNest
@@ -6,7 +19,8 @@ x-backend-env: &backend-env
   APP_KEY: ${APP_KEY:?Set APP_KEY in .env (see .env.example)}
   APP_DEBUG: "false"
   APP_URL: ${APP_URL:-http://localhost:5173}
-  LOG_CHANNEL: stderr
+  LOG_CHANNEL: ${LOG_CHANNEL:-json}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
   DB_CONNECTION: pgsql
   DB_HOST: db
   DB_PORT: "5432"
@@ -15,13 +29,29 @@ x-backend-env: &backend-env
   DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
   SESSION_DRIVER: array
   CACHE_STORE: database
-  QUEUE_CONNECTION: sync
+  QUEUE_CONNECTION: database
+  DEMO_LOGIN: ${DEMO_LOGIN:-false}
+  ATLAS_URL: ${ATLAS_URL:-https://atlas.zohirrayhan.com}
   ATLAS_API_KEY: ${ATLAS_API_KEY:-}
+  NOVA_URL: ${NOVA_URL:-https://nova.zohirrayhan.me/v1}
   NOVA_API_KEY: ${NOVA_API_KEY:-}
+  SENTRY_LARAVEL_DSN: ${SENTRY_DSN:-}
+  SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+  SENTRY_RELEASE: ${SENTRY_RELEASE:-}
+  SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0}
+
+# Photos and other files. "public" is the legacy public disk; "private" holds files
+# served only through authenticated routes. Every backend container that touches
+# files (api, queue, scheduler) mounts both.
+x-backend-volumes: &backend-volumes
+  - agrinest-uploads:/app/storage/app/public
+  - agrinest-private:/app/storage/app/private
+  - agrinest-tiles:/app/storage/framework/cache/data
 
 services:
   db:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_DB: agrinest
       POSTGRES_USER: agrinest
@@ -33,45 +63,71 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    logging: *logging
 
   api:
-    build: ./backend
+    build: *backend-build
+    restart: unless-stopped
     environment:
       <<: *backend-env
       RUN_MIGRATIONS: "true"
-      SEED_DEMO: ${SEED_DEMO:-true}
-    volumes:
-      - agrinest-uploads:/app/storage/app/public
-      - agrinest-tiles:/app/storage/framework/cache/data
+      SEED_DEMO: ${SEED_DEMO:-false}
+    volumes: *backend-volumes
     ports:
-      - "${API_PORT:-8000}:8000"
+      - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live"]
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 40s
+    logging: *logging
 
-  scheduler:
-    build: ./backend
+  queue:
+    build: *backend-build
+    restart: unless-stopped
     environment: *backend-env
-    command: ["php", "artisan", "schedule:work"]
+    volumes: *backend-volumes
+    # --max-time recycles the worker hourly (restart policy brings it back) so leaks can't build up.
+    command: ["php", "artisan", "queue:work", "--tries=3", "--backoff=10", "--max-time=3600"]
+    stop_grace_period: 60s
     # The image's default check probes the web server, which this container doesn't run.
+    # Queue health (backlog, lag, failed jobs) is reported by /api/health instead.
     healthcheck:
       disable: true
     depends_on:
       api:
         condition: service_healthy
+    logging: *logging
+
+  scheduler:
+    build: *backend-build
+    restart: unless-stopped
+    environment: *backend-env
+    volumes: *backend-volumes
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy
+    logging: *logging
 
   web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+    restart: unless-stopped
     environment:
       API_PROXY_TARGET: http://api:8000
+      SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
     ports:
-      - "${WEB_PORT:-5173}:5173"
+      - "127.0.0.1:${WEB_PORT:-5173}:5173"
     depends_on:
       api:
         condition: service_healthy
@@ -81,8 +137,10 @@ services:
       timeout: 5s
       retries: 8
       start_period: 20s
+    logging: *logging
 
 volumes:
   agrinest-db:
   agrinest-uploads:
+  agrinest-private:
   agrinest-tiles:

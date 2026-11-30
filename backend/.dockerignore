@@ -7,3 +7,6 @@ storage/app/public/*
 database/*.sqlite
 tests
 .phpunit.cache
+storage/app/private/*
+storage/framework/cache/data/*
+bootstrap/cache/*.php
