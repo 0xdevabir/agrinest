@@ -281,3 +281,43 @@ export type PassportPublic = {
 }
 
 export type PassportVerifyResult = { valid: boolean; authentic: boolean; hash_matches: boolean; signature_valid: boolean; issued: boolean; state: string | null; hash: string; message: string; message_en: string }
+
+/** Krishi Bondhu (কৃষি বন্ধু): one question and its grounded answer. */
+export type AssistantCitation = { id: string; title: string; title_en: string; source: string; url: string | null }
+
+export type AssistantMessage = {
+  id: number
+  question: string
+  answer_bn: string
+  answer_en: string
+  citations: AssistantCitation[]
+  confidence: 'low' | 'medium' | 'high'
+  needs_officer: boolean
+  safety_flags: string[]
+  mode: 'ai' | 'cached' | 'guardrail' | 'off_topic'
+  cached: boolean
+  cached_label: Localized | null
+  context: Localized[]
+  field_id: number | null
+  created_at: string
+  officer_question: { id: number; status: 'open' | 'answered'; answer: string | null; answered_at: string | null; officer: string | null } | null
+}
+
+/** A farmer's question sent from Krishi Bondhu to the district officer. */
+export type OfficerQuestion = {
+  id: number
+  question: string
+  ai_answer: string | null
+  status: 'open' | 'answered'
+  answer: string | null
+  answered_at: string | null
+  officer: string | null
+  farmer: { name: string; upazila: string | null } | null
+  field: { id: number; name: string } | null
+  district: string
+  citations: AssistantCitation[]
+  confidence: 'low' | 'medium' | 'high' | null
+  safety_flags: string[]
+  context: Localized[]
+  created_at: string
+}

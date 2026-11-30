@@ -15,6 +15,7 @@ export const MORE_LINKS: MoreLink[] = [
   { href: '/alerts', icon: 'bell', bn: 'বিজ্ঞপ্তি', en: 'Notifications', badge: 'alerts' },
   { href: '/prices', icon: 'price', bn: 'বাজারদর', en: 'Market prices', roles: ['farmer', 'agent', 'officer', 'buyer', 'admin'] },
   { href: '/privacy', icon: 'lock', bn: 'গোপনীয়তা ও সম্মতি', en: 'Privacy & consent' },
+  { href: '/passport', icon: 'badge', bn: 'কৃষি পাসপোর্ট', en: 'Krishi Passport', roles: ['farmer'] },
   // Other workstreams: add your page on its own line here (assistant, outbreaks, disaster, passport…).
 ]
 
