@@ -245,6 +245,22 @@ Tasks:
 6. A Bangla fallback for every error. Accessibility: labels, keyboard access and a contrast pass.
 7. Prices page plus the sell/wait hint, and consent screens. These are wired to WS4's APIs in wave 2.
 
+### Wave 2 — Winning features (started 30 Nov)
+
+These features build on the same Farmer → Field → Scan record. Each one has its own agent and worktree, and adds new files plus one nav entry.
+
+| Feature | What it does | Why judges care |
+|---|---|---|
+| **Krishi Bondhu** (কৃষি বন্ধু) — Bangla voice assistant | The farmer speaks a question in Bangla. The answer is grounded in a curated BRRI/DAE/BARI knowledge base and the farmer's own field context (crop, stage, weather, last verdict, price). It cites sources, never gives doses, and offers one tap to ask the officer, who answers through an officer question queue. If Nova is down, it serves a labelled cached answer. | Visible AI depth (RAG + LLM + guardrails), and it works for low-literacy users. Keeps the "AI first, officer final word" promise. |
+| **Outbreak Radar** (রোগ সতর্কতা রাডার) | Finds space–time clusters of officer-verified diagnoses, scores them with explainable weather-favourability rules (blast, brown spot, BLB, late blight), and alerts nearby farmers by SMS and in-app. Adds an officer/national map layer and a district risk forecast. | Turns individual scans into national disease surveillance. The headline B2G value for DAE. |
+| **Disaster Shield** (দুর্যোগ সুরক্ষা) | An officer declares a flood or cyclone event. Farmers report damage in two taps (field, % loss, photo). Officers verify. The system produces an audited upazila damage report (CSV and printable Bangla form) with a tamper-evident hash, for DAE rehabilitation and index insurers. | Bangladesh's 2024 floods cost Tk 6,969 crore in crop damage. This replaces slow paper assessment. |
+| **Krishi Passport** (কৃষি পাসপোর্ট) | A farmer-owned, consented record: fields, seasons, yields, verified care and sales, plus a transparent reliability score that is explicitly not a credit decision. Farmers share it through expiring links and a QR code; the snapshot is HMAC-signed and verifiable, and there is a lender JSON API. | Opens up formal credit and insurance. The B2B revenue stream (banks, MFIs, insurers). |
+| **Wave 2 UX** | Prices page with sell/hold hint, consent and delete-my-data, alerts inbox, farmer claim approval, pagination, X-Locale/429 handling, and a "More / আরও" nav menu. | Completes the WS4/WS1 APIs end to end. |
+
+Deferred until the WS3 merge: **Officer Copilot**, which adds an AI-drafted verdict and an urgency-sorted review queue.
+
+Updated demo arc: scan → AI first look → officer verdict → the **Outbreak Radar** lights up and neighbours get SMS → Rahim asks **Krishi Bondhu** by voice → yield → market sale → **Krishi Passport** shared with a lender by QR. Backup story: **Disaster Shield** flood report.
+
 ### WS6 — Pitch, demo, evidence (wave 3, from 16 Dec)
 
 - Demo seed story: Rahim (Rangpur), an officer, a government buyer, with realistic history.
