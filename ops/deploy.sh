@@ -50,7 +50,7 @@ cd "$APP_DIR" || die "$APP_DIR not found"
 # One deploy at a time.
 mkdir -p .deploy backups
 exec 9>.deploy/lock
-flock -n 9 || die "another deploy is running"
+if command -v flock >/dev/null; then flock -n 9 || die "another deploy is running"; else log "flock not found; running without a deploy lock"; fi
 
 # Refuse to deploy over hand edits to tracked files; they would be lost on rollback.
 if ! git diff --quiet || ! git diff --cached --quiet; then die "tracked files have local changes; commit or discard them first"; fi
