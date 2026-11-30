@@ -45,3 +45,14 @@ Schedule::command('agrinest:sync-weather')->hourly()->withoutOverlapping();
 // WS4: nightly DAM prices (Dhaka evening, after markets report) and weekly NASA POWER warm-up.
 Schedule::command('agrinest:prices:fetch')->dailyAt('21:30')->timezone('Asia/Dhaka')->withoutOverlapping(60);
 Schedule::command('agrinest:nasa-power:warm')->weekly()->withoutOverlapping()->when(fn () => (bool) config('agri.yield.use_nasa_power'));
+
+// Disaster Shield: turn the hourly field weather risk into suggested events. Nobody is notified until an officer confirms.
+Artisan::command('agrinest:disasters:suggest', function (\App\Services\Disaster\DisasterSuggester $suggester) {
+    $created = $suggester->suggest();
+    $this->info(count($created).' disaster suggestion(s) created.');
+    foreach ($created as $e) {
+        $this->line("  #{$e->id} {$e->name}");
+    }
+})->purpose('Suggest disaster events from high field weather risk');
+
+Schedule::command('agrinest:disasters:suggest')->hourlyAt(20)->withoutOverlapping();

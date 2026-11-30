@@ -95,3 +95,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/alerts', [\App\Http\Controllers\AlertController::class, 'index']);
     Route::get('/fields/{field}/ndvi', [\App\Http\Controllers\NdviController::class, 'show']);
 });
+
+// Disaster Shield — declared disasters, 2-tap damage reports, officer verification, relief exports.
+Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
+    Route::get('/disasters', [\App\Http\Controllers\DisasterController::class, 'index']);
+    Route::post('/disasters', [\App\Http\Controllers\DisasterController::class, 'store']);
+    Route::get('/disasters/{disaster}', [\App\Http\Controllers\DisasterController::class, 'show'])->whereNumber('disaster');
+    Route::post('/disasters/{disaster}/activate', [\App\Http\Controllers\DisasterController::class, 'activate'])->whereNumber('disaster');
+    Route::post('/disasters/{disaster}/close', [\App\Http\Controllers\DisasterController::class, 'close'])->whereNumber('disaster');
+    Route::get('/disasters/{disaster}/summary', [\App\Http\Controllers\DisasterController::class, 'summary'])->whereNumber('disaster');
+    Route::get('/disasters/{disaster}/export.csv', [\App\Http\Controllers\DisasterController::class, 'exportCsv'])->whereNumber('disaster');
+    Route::get('/disasters/{disaster}/report', [\App\Http\Controllers\DisasterController::class, 'report'])->whereNumber('disaster');
+    Route::post('/disasters/{disaster}/reports', [\App\Http\Controllers\DamageReportController::class, 'store'])->whereNumber('disaster')->middleware('throttle:20,1');
+    Route::get('/damage-reports', [\App\Http\Controllers\DamageReportController::class, 'index']);
+    Route::post('/damage-reports/{report}/verify', [\App\Http\Controllers\DamageReportController::class, 'verify'])->whereNumber('report');
+    Route::get('/damage-reports/{report}/photos/{index}', [\App\Http\Controllers\DamageReportController::class, 'photo'])->whereNumber(['report', 'index']);
+    Route::get('/damage-reports/{report}/voice', [\App\Http\Controllers\DamageReportController::class, 'voice'])->whereNumber('report');
+});
