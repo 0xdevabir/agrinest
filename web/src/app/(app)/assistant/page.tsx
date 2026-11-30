@@ -37,10 +37,30 @@ type Recognition = {
   stop: () => void
 }
 
+/**
+ * Only browsers whose speech service actually knows Bangla: Chrome (desktop/Android) and Edge.
+ * Safari, iOS browsers (all WebKit) and Brave expose the API but return phonetic junk for bn-BD,
+ * or fail with a network error, so the mic is hidden there and the farmer types instead.
+ */
 function recognitionClass(): (new () => Recognition) | null {
   if (typeof window === 'undefined') return null
   const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
+  const Rec = w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
+  if (!Rec) return null
+  const ua = navigator.userAgent
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  const chromium = /Chrome\/|Edg\//.test(ua) && !ios
+  const brave = !!(navigator as unknown as { brave?: unknown }).brave
+  return chromium && !brave ? Rec : null
+}
+
+/** A usable transcript has real words: Bangla letters for bn, letters for en. Junk like "-l--ra--e--" is rejected. */
+function looksLikeSpeech(s: string, lang: string): boolean {
+  const text = s.trim()
+  if (text.length < 2) return false
+  const letters = (text.match(lang === 'en' ? /[A-Za-zঀ-৿]/g : /[ঀ-৿]/g) ?? []).length
+  const visible = text.replace(/\s/g, '').length
+  return letters >= 2 && letters / visible >= 0.6
 }
 
 export default function AssistantPage() {
@@ -117,7 +137,10 @@ export default function AssistantPage() {
     rec.onend = () => {
       setListening(false)
       recognition.current = null
-      if (heard.trim()) ask(heard)
+      if (!heard.trim()) return
+      if (looksLikeSpeech(heard, lang)) { ask(heard); return }
+      setText('')
+      toast(t('কথাটা ঠিক বোঝা যায়নি। আবার বলুন, অথবা লিখে প্রশ্ন করুন।', 'Could not understand that. Try again, or type your question.'))
     }
     recognition.current = rec
     setListening(true)
