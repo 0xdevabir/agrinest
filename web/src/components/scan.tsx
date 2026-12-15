@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ApiError, NET_MESSAGES, upload, uuid, type ApiBody } from '@/lib/api'
 import { useApp } from '@/lib/app'
 import { compressPhoto } from '@/lib/compress'
+import { RETAKE, checkPhoto, type QualityFlag } from '@/lib/photoQuality'
 import { useOnline } from '@/lib/network'
 import { enqueueScan, scanForm } from '@/lib/scanQueue'
 import { isAnalyzing, normalizeScan, pollScan } from '@/lib/scans'
@@ -14,7 +15,7 @@ import { FlowDone, HealthPill, Sheet, StepBar, StepNav, dateLabel } from './ui'
 
 const MAX_PHOTOS = 6
 
-type Photo = { id: string; blob: Blob; url: string }
+type Photo = { id: string; blob: Blob; url: string; flags: QualityFlag[] }
 type Phase = 'photos' | 'note' | 'sending' | 'failed' | 'queued' | 'result'
 
 function mb(bytes: number) {
@@ -67,10 +68,11 @@ export function ScanSheet({ field, onClose, onDone }: { field: Field; onClose: (
     for (const file of take) {
       try {
         const blob = await compressPhoto(file)
+        const flags = await checkPhoto(blob)
         if (!alive.current) return
         const url = URL.createObjectURL(blob)
         urls.current.push(url)
-        setPhotos((p) => [...p, { id: uuid(), blob, url }])
+        setPhotos((p) => [...p, { id: uuid(), blob, url, flags }])
       } catch (e) {
         if (alive.current) setPhotoError((e as Error).message)
       } finally {
@@ -204,7 +206,8 @@ export function ScanSheet({ field, onClose, onDone }: { field: Field; onClose: (
             <ul className="photos photo-picks" aria-label={t('বাছাই করা ছবি', 'Chosen photos')}>
               {photos.map((p, i) => (
                 <li key={p.id}>
-                  <img src={p.url} alt={`${t('ছবি', 'Photo')} ${num(i + 1)}`} />
+                  <img src={p.url} alt={`${t('ছবি', 'Photo')} ${num(i + 1)}`} style={p.flags.length ? { outline: '3px solid var(--warn, #c27c0e)' } : undefined} />
+                  {p.flags.length > 0 && <span className="photo-flag" aria-hidden>!</span>}
                   <button type="button" className="photo-remove" aria-label={t(`ছবি ${num(i + 1)} সরান`, `Remove photo ${i + 1}`)} onClick={() => removePhoto(p.id)}>✕</button>
                 </li>
               ))}
@@ -212,6 +215,12 @@ export function ScanSheet({ field, onClose, onDone }: { field: Field; onClose: (
             </ul>
           )}
           {photoError && <div className="notice high" role="alert">{photoError}</div>}
+          {photos.some((p) => p.flags.length) && (
+            // A warning, not a block: the officer can still judge a weak photo.
+            <div className="notice warn" role="status">
+              <span>{[...new Set(photos.flatMap((p) => p.flags))].map((f) => t(RETAKE[f].bn, RETAKE[f].en)).join('। ')}{t('। চাইলে ✕ চেপে আবার তুলুন।', '. Press ✕ and retake if you can.')}</span>
+            </div>
+          )}
           <button type="button" className="btn soft block" style={{ minHeight: photos.length ? 50 : 130, flexDirection: 'column' }} disabled={photos.length + preparing >= MAX_PHOTOS} onClick={() => camera.current?.click()}>
             {!photos.length && <Mark name="camera" frame="card" />}
             {photos.length ? t('আরও ছবি তুলুন', 'Take another photo') : t('ছবি তুলুন (৬টি পর্যন্ত)', 'Take photos (up to 6)')}

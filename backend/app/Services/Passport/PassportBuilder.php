@@ -9,6 +9,7 @@ use App\Models\Listing;
 use App\Models\Offer;
 use App\Models\Scan;
 use App\Models\User;
+use App\Services\FarmLedger;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -176,6 +177,8 @@ class PassportBuilder
                 'total_taka' => (int) round($taka),
                 'listings_sold' => $listings->where('status', 'sold')->count(),
             ],
+            // F2: only when the farmer keeps a diary; costs are self-reported, deal income is verified.
+            'ledger' => app(FarmLedger::class)->passportFacts($farmer),
             'score' => $score,
             'disclaimer' => config('passport.disclaimer'),
         ];

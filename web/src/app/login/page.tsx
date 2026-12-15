@@ -32,6 +32,11 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [step, setStep] = useState(1)
+  // Sign in with a password, with an SMS code, or reset a forgotten password with a code.
+  const [via, setVia] = useState<'password' | 'otp' | 'reset'>('password')
+  const [code, setCode] = useState('')
+  const [codeSent, setCodeSent] = useState(false)
+  const [info, setInfo] = useState('')
   const steps = [t('ধরন', 'Type'), t('তথ্য', 'Details'), t('এলাকা', 'Area')]
 
   const [demoRoles, setDemoRoles] = useState<string[]>([])
@@ -67,9 +72,29 @@ export default function LoginPage() {
     }
   }
 
+  const sendCode = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      const data = await api<{ message: string; dev_code?: string }>('/auth/otp', { body: { phone: form.phone, purpose: via === 'reset' ? 'reset' : 'login' } })
+      setCodeSent(true)
+      // dev_code comes only from local demos without a real SMS gateway.
+      setInfo(data.dev_code ? `${data.message} (${t('ডেমো কোড', 'Demo code')}: ${data.dev_code})` : data.message)
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const switchVia = (v: typeof via) => { setVia(v); setCodeSent(false); setCode(''); setInfo(''); setError('') }
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    if (mode === 'login') enter('/auth/login', { phone: form.phone, password: form.password })
+    if (mode === 'login' && via !== 'password' && !codeSent) sendCode()
+    else if (mode === 'login' && via === 'otp') enter('/auth/otp/verify', { phone: form.phone, code })
+    else if (mode === 'login' && via === 'reset') enter('/auth/password/reset', { phone: form.phone, code, password: form.password })
+    else if (mode === 'login') enter('/auth/login', { phone: form.phone, password: form.password })
     else if (step < 3) setStep(step + 1)
     else enter('/auth/register', { ...form, role, buyer_type: role === 'buyer' ? form.buyer_type : null })
   }
@@ -91,7 +116,19 @@ export default function LoginPage() {
         {mode === 'login' && (
           <>
             <input className="input" required inputMode="tel" aria-label={t('মোবাইল নম্বর', 'Mobile number')} placeholder={t('মোবাইল নম্বর', 'Mobile number')} autoComplete="tel" value={form.phone} onChange={set('phone')} />
-            <input className="input" required type="password" aria-label={t('পাসওয়ার্ড', 'Password')} placeholder={t('পাসওয়ার্ড', 'Password')} autoComplete="current-password" value={form.password} onChange={set('password')} />
+            {via === 'password' && <input className="input" required type="password" aria-label={t('পাসওয়ার্ড', 'Password')} placeholder={t('পাসওয়ার্ড', 'Password')} autoComplete="current-password" value={form.password} onChange={set('password')} />}
+            {via !== 'password' && codeSent && (
+              <input className="input" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code" aria-label={t('৬ অঙ্কের কোড', '6-digit code')} placeholder={t('SMS-এ পাওয়া ৬ অঙ্কের কোড', '6-digit code from the SMS')} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
+            )}
+            {via === 'reset' && codeSent && <input className="input" required minLength={8} type="password" aria-label={t('নতুন পাসওয়ার্ড', 'New password')} placeholder={t('নতুন পাসওয়ার্ড (৮+ অক্ষর)', 'New password (8+ characters)')} autoComplete="new-password" value={form.password} onChange={set('password')} />}
+            {info && <p className="sub small" role="status">{info}</p>}
+            <div className="row between small">
+              {via === 'password'
+                ? <button type="button" className="link" onClick={() => switchVia('otp')}>{t('SMS কোড দিয়ে প্রবেশ', 'Sign in with an SMS code')}</button>
+                : <button type="button" className="link" onClick={() => switchVia('password')}>{t('পাসওয়ার্ড দিয়ে প্রবেশ', 'Sign in with a password')}</button>}
+              {via !== 'reset' && <button type="button" className="link" onClick={() => switchVia('reset')}>{t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot password?')}</button>}
+              {via !== 'password' && codeSent && <button type="button" className="link" disabled={busy} onClick={sendCode}>{t('আবার কোড পাঠান', 'Send the code again')}</button>}
+            </div>
           </>
         )}
         {mode === 'register' && step === 1 && (
@@ -145,7 +182,7 @@ export default function LoginPage() {
         {error && <div className="notice high" role="alert">{error}</div>}
         <div className="row">
           {mode === 'register' && step > 1 && <button type="button" className="btn soft" disabled={busy} onClick={() => { setStep(step - 1); setError('') }}>← {t('পেছনে', 'Back')}</button>}
-          <button className="btn grow" disabled={busy}>{busy ? '…' : mode === 'login' ? t('প্রবেশ করুন', 'Sign in') : step < 3 ? `${t('পরের ধাপ', 'Next')} →` : t('শুরু করুন', 'Get started')}</button>
+          <button className="btn grow" disabled={busy}>{busy ? '…' : mode === 'login' && via !== 'password' && !codeSent ? t('কোড পাঠান', 'Send code') : mode === 'login' && via === 'reset' ? t('পাসওয়ার্ড বদলান', 'Change password') : mode === 'login' ? t('প্রবেশ করুন', 'Sign in') : step < 3 ? `${t('পরের ধাপ', 'Next')} →` : t('শুরু করুন', 'Get started')}</button>
         </div>
 
         {mode === 'login' && demos.length > 0 && (

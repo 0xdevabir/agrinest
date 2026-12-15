@@ -14,7 +14,7 @@ import { TabGlyph } from './tab-icons'
 import { CropPicture, Mark, type MarkName } from './picture'
 import { CachedBadge } from './network'
 import { DisasterBanner } from './disaster'
-import { Sheet, StepBar, kg } from './ui'
+import { Sheet, StepBar, kg, area as areaText } from './ui'
 
 /** Floats under the HUD when the map data came from the offline cache. */
 const HudCached = ({ cachedAt }: { cachedAt: string | null }) => (cachedAt ? <div className="hud-cached"><CachedBadge cachedAt={cachedAt} /></div> : null)
@@ -67,7 +67,7 @@ function LandsSheet({ fields, onClose, onOpen, onRoute, onEdit, onAdd, onChange 
                 <span className="icon-tile" aria-hidden>{f.cycle ? <CropPicture crop={f.cycle.crop} /> : <Mark name="pin" />}</span>
                 <span className="grow" style={{ minWidth: 0 }}>
                   <b className="truncate" style={{ display: 'block' }}>{f.name}</b>
-                  <span className="sub small truncate" style={{ display: 'block' }}>{f.cycle ? pick(f.cycle) : t('ফসল নেই', 'No crop')} · {num(f.area_acres)} {t('একর', 'ac')}</span>
+                  <span className="sub small truncate" style={{ display: 'block' }}>{f.cycle ? pick(f.cycle) : t('ফসল নেই', 'No crop')} · {areaText(f.area_acres, num, t)}</span>
                 </span>
               </button>
               <button className="close" style={{ marginRight: 8, flex: 'none' }} aria-label={`${t('যাওয়ার পথ', 'Directions')}: ${f.name}`} title={t('যাওয়ার পথ', 'Directions')} onClick={() => onRoute(f.id)}>🧭</button>
@@ -113,7 +113,7 @@ export function FarmHome() {
             {data && <span className="xp">{t('লেভেল', 'Level')} {num(data.level.level)}</span>}
           </div>
           <div className="progress" style={{ height: 6, margin: '6px 0 4px' }} role="progressbar" aria-valuenow={data?.level.pct ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label="XP"><i style={{ width: `${data?.level.pct ?? 0}%`, background: '#5f7a57' }} /></div>
-          {data && <div className="sub small truncate">{num(data.totals.acres)} {t('একর', 'acres')} · {num(data.totals.growing)} {t('ফসল চলছে', 'growing')} · ~{kg(data.totals.expected_kg, num, t)}</div>}
+          {data && <div className="sub small truncate">{areaText(data.totals.acres, num, t)} · {num(data.totals.growing)} {t('ফসল চলছে', 'growing')} · ~{kg(data.totals.expected_kg, num, t)}</div>}
         </div>
         <AlertBell />
       </div>
@@ -397,7 +397,7 @@ function LandCard({ field, onOpen }: { field: Field; onOpen: () => void }) {
       <span className="grow" style={{ minWidth: 0 }}>
         <b className="truncate" style={{ display: 'block' }}>{field.farmer?.name} · {field.name}</b>
         <span className="sub small truncate" style={{ display: 'block' }}>
-          <span style={{ color: h.text, fontWeight: 600 }}>{t(h.bn, h.en)}</span> · {field.cycle ? pick(field.cycle) : t('ফসল নেই', 'No crop')} · {num(field.area_acres)} {t('একর', 'ac')}
+          <span style={{ color: h.text, fontWeight: 600 }}>{t(h.bn, h.en)}</span> · {field.cycle ? pick(field.cycle) : t('ফসল নেই', 'No crop')} · {areaText(field.area_acres, num, t)}
         </span>
       </span>
     </button>

@@ -8,7 +8,7 @@ import { EditLandSheet, GuidanceSheet, HarvestSheet, PlantSheet, ReviewSheet, Sc
 import { ListenButton } from './ListenButton'
 import { CachedBadge } from './network'
 import { CropPicture, Mark, type MarkName } from './picture'
-import { HealthPill, Sheet, dateLabel, kg } from './ui'
+import { HealthPill, Sheet, dateLabel, kg, area as areaText } from './ui'
 
 export type FieldIntent = 'plant' | 'scan' | 'harvest' | 'edit-land'
 type Action = FieldIntent | 'guidance' | 'edit-crop' | null
@@ -68,7 +68,7 @@ export function FieldSheet({ id, intent, preview, onClose, onChange, onRedraw, o
       <Sheet
         overMap
         title={<>{cycle ? <CropPicture crop={cycle.crop} frame="inline" alt="" /> : <Mark name="pin" frame="inline" />}{head?.name ?? '…'}</>}
-        subtitle={head && <>{head.farmer?.name} · {num(head.area_acres)} {t('একর', 'acres')}{head.village ? ` · ${head.village}` : ''}</>}
+        subtitle={head && <>{head.farmer?.name} · {areaText(head.area_acres, num, t)}{head.village ? ` · ${head.village}` : ''}</>}
         onClose={onClose}
       >
         {error && !f && <div className="notice high" role="alert">{error}</div>}

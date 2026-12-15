@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CachedBadge } from '@/components/network'
 import { CropPicture, Mark, cropSrc } from '@/components/picture'
 import { PriceHint } from '@/components/prices'
-import { Empty, FlowDone, HealthPill, Segmented, Sheet, StepBar, StepNav, dateLabel, kg } from '@/components/ui'
+import { Empty, FlowDone, HealthPill, Segmented, Sheet, StepBar, StepNav, dateLabel, kg, area as areaText } from '@/components/ui'
 import { ApiError, api } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
 import type { Crop, Field, Health, Localized } from '@/lib/types'
@@ -403,7 +403,7 @@ function CreateSheet({ isFarmer, onClose, onDone }: { isFarmer: boolean; onClose
               <label className="lbl" htmlFor="cf">{t('কোন জমির ফসল?', 'From which land?')}</label>
               <select id="cf" className="input" value={fieldId} onChange={(e) => { setFieldId(e.target.value ? Number(e.target.value) : ''); setCap(null) }}>
                 <option value="">{t('বলতে চাই না', 'Not specified')}</option>
-                {growing.map((f) => <option key={f.id} value={f.id}>{f.name} · {num(f.area_acres)} {t('একর', 'ac')}</option>)}
+                {growing.map((f) => <option key={f.id} value={f.id}>{f.name} · {areaText(f.area_acres, num, t)}</option>)}
               </select>
             </div>
           )}

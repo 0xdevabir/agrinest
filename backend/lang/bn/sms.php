@@ -8,7 +8,12 @@ return [
     'offer_countered' => 'AgriNest: :crop এর প্রস্তাবে নতুন দাম এসেছে: :qty কেজি, :price টাকা/কেজি। অ্যাপে উত্তর দিন।',
     'assistant_answer' => 'AgriNest: আপনার প্রশ্নের উত্তর দিয়েছেন কৃষি কর্মকর্তা। অ্যাপের "কৃষি বন্ধু" তে দেখুন।',
     'outbreak_nearby' => 'AgriNest সতর্কতা: আপনার এলাকায় :km কিমির মধ্যে :disease শনাক্ত হয়েছে। পাতা পরীক্ষা করুন, প্রয়োজনে স্ক্যান করুন।',
+    'broadcast' => 'AgriNest পরামর্শ (:officer, কৃষি কর্মকর্তা): :body',
     'disaster_report' => 'AgriNest: :event। ক্ষতি হলে ২ মিনিটে রিপোর্ট করুন — অ্যাপে "দুর্যোগ সুরক্ষা"।',
+
+    // Transactional: sent without the SMS consent. Never logged with the digits.
+    'otp' => 'AgriNest কোড: :code। :minutes মিনিট কাজ করবে। কাউকে বলবেন না, কর্মকর্তাকেও না।',
+    'otp_incentive' => 'AgriNest: ":program" হাতে পেলে তবেই কর্মকর্তাকে এই কোড বলুন: :code। :minutes মিনিট কাজ করবে।',
 
     'verdicts' => [
         'healthy' => 'সুস্থ',

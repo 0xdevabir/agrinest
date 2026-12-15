@@ -10,6 +10,7 @@ use App\Models\ScanPhoto;
 use App\Services\Agronomy;
 use App\Services\Game;
 use App\Services\Presenter;
+use App\Services\ReviewCopilot;
 use App\Services\ScanPhotos;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -116,6 +117,16 @@ class ScanController extends Controller
             ->take(self::QUEUE_LIMIT)->get();
 
         return response()->json(['scans' => $scans->map(fn ($s) => $this->present->scan($s) + ['field' => $this->present->field($s->field)])]);
+    }
+
+    /** G2: the Copilot's draft verdict and message; `diagnosis` redrafts it for the officer's own call. */
+    public function draft(Request $request, Scan $scan, ReviewCopilot $copilot): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user->isRole('officer') && $scan->field()->visibleTo($user)->exists(), 403);
+        $diagnosis = $request->validate(['diagnosis' => ['nullable', Rule::in(array_keys(config('agri.diseases')))]])['diagnosis'] ?? null;
+
+        return response()->json(['draft' => $copilot->draft($scan, $diagnosis)]);
     }
 
     public function review(Request $request, Scan $scan): JsonResponse

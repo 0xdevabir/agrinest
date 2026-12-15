@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation'
 import { ActivityList, ChainCheck, PerformancePanel, useStamp, type AuditEntry, type Performance } from '@/components/audit'
 import { Tile } from '@/components/national'
 import { Mark, type MarkName } from '@/components/picture'
-import { Segmented, Skeletons, kg } from '@/components/ui'
+import { Segmented, Skeletons, kg, area as areaText } from '@/components/ui'
 import { useApp, useData, type Lang } from '@/lib/app'
 import type { Guidance, Localized } from '@/lib/types'
+import type { AreaUnit, WeightUnit } from '@/lib/units'
 
 type Farm = {
   level: { level: number; xp: number; next: number; pct: number }
@@ -25,7 +26,7 @@ const ROLE: Record<string, [string, string]> = {
 }
 
 export default function ProfilePage() {
-  const { t, num, user, lang, setLang, signOut } = useApp()
+  const { t, num, user, lang, setLang, signOut, units, setUnits } = useApp()
   const router = useRouter()
   const isOfficer = user?.role === 'officer'
   const { data: perf, error: perfError } = useData<Performance>(isOfficer ? `/officers/${user.id}/performance` : null)
@@ -79,6 +80,13 @@ export default function ProfilePage() {
             <h2>{t('ভাষা', 'Language')}</h2>
             <Segmented<Lang> value={lang} onChange={setLang} options={[{ id: 'bn', label: 'বাংলা' }, { id: 'en', label: 'English' }]} />
           </section>
+          <section className="card">
+            <h2>{t('জমি ও ওজনের একক', 'Land and weight units')}</h2>
+            <Segmented<AreaUnit> value={units.area} onChange={(area) => setUnits({ ...units, area })} options={[{ id: 'bigha', label: t('বিঘা', 'Bigha') }, { id: 'decimal', label: t('শতাংশ', 'Decimal') }, { id: 'acre', label: t('একর', 'Acre') }]} />
+            <div style={{ height: 8 }} />
+            <Segmented<WeightUnit> value={units.weight} onChange={(weight) => setUnits({ ...units, weight })} options={[{ id: 'maund', label: t('মণ', 'Maund') }, { id: 'kg', label: t('কেজি', 'Kg') }]} />
+            <p className="sub small" style={{ marginTop: 8 }}>{t('১ বিঘা = ৩৩ শতাংশ, ১ মণ = ৪০ কেজি। আপনার এলাকায় আলাদা হলে একর/কেজি ব্যবহার করুন।', '1 bigha = 33 decimal, 1 maund = 40 kg. If yours differ locally, use acre/kg.')}</p>
+          </section>
           <Link href="/privacy" className="card row between" style={{ fontWeight: 600 }}>
             <span className="row"><span aria-hidden>🔒</span>{t('গোপনীয়তা ও সম্মতি', 'Privacy & consent')}</span>
             <span aria-hidden>›</span>
@@ -100,7 +108,7 @@ function FarmerSummary() {
     <>
       <div className="tiles" style={{ marginTop: 0 }}>
         <Tile label={t('লেভেল', 'Level')} value={num(data.level.level)} note={`${num(data.level.xp)} / ${num(data.level.next)} XP`} />
-        <Tile label={t('জমি', 'Land')} value={`${num(data.totals.acres)} ${t('একর', 'acres')}`} note={`${num(data.fields.length)} ${t('টি জমি', data.fields.length === 1 ? 'plot' : 'plots')}`} />
+        <Tile label={t('জমি', 'Land')} value={`${areaText(data.totals.acres, num, t)}`} note={`${num(data.fields.length)} ${t('টি জমি', data.fields.length === 1 ? 'plot' : 'plots')}`} />
         <Tile label={t('ফসল চলছে', 'Growing now')} value={num(data.totals.growing)} note={`~${kg(data.totals.expected_kg, num, t)}`} />
       </div>
 

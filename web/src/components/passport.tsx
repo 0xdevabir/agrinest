@@ -215,6 +215,19 @@ export function PassportBody({ p }: { p: Passport }) {
           <div className="tile"><span className="sub small">{t('মোট টাকা', 'Total Taka')}</span><b>{taka(p.market.total_taka)}</b></div>
         </div>
       </section>
+
+      {p.ledger && (
+        <section className="card">
+          <h2>{t('খরচ-আয়ের খাতা', 'Farm diary')}</h2>
+          <div className="tiles" style={{ marginTop: 0 }}>
+            <div className="tile"><span className="sub small">{t('মৌসুম', 'Seasons')}</span><b>{num(p.ledger.cycles_recorded)}</b></div>
+            <div className="tile"><span className="sub small">{t('খরচ', 'Costs')}</span><b>{taka(p.ledger.cost_tk)}</b></div>
+            <div className="tile"><span className="sub small">{t('আয়', 'Income')}</span><b>{taka(p.ledger.income_tk)}</b></div>
+            <div className="tile"><span className="sub small">{t('লাভ', 'Profit')}</span><b>{taka(p.ledger.profit_tk)}</b></div>
+          </div>
+          <p className="sub small">{t(`খরচ কৃষকের লেখা; ${taka(p.ledger.verified_income_tk)} আয় AgriNest-এর চুক্তি থেকে যাচাই করা।`, `Costs are written by the farmer; ${taka(p.ledger.verified_income_tk)} of income is verified from AgriNest deals.`)}</p>
+        </section>
+      )}
     </>
   )
 }

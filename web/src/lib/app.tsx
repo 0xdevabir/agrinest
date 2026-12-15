@@ -3,10 +3,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ApiError, api, apiRequest, clearApiCache, getToken, setApiLocale, setToken } from './api'
 import { saveAuth } from './scanQueue'
+import { loadUnits, setUnits as saveUnits, type Units } from './units'
 
 export type Lang = 'bn' | 'en'
 export type Role = 'farmer' | 'agent' | 'officer' | 'buyer' | 'admin'
-export type User = { id: number; name: string; phone: string; role: Role; buyer_type?: string; organization?: string; district?: string; upazila?: string; village?: string; xp: number; is_demo?: boolean }
+export type User = { id: number; name: string; phone: string; role: Role; buyer_type?: string; organization?: string; district?: string; upazila?: string; village?: string; union_name?: string; xp: number; is_demo?: boolean; officer_level?: 'district' | 'upazila' | 'union' | null }
 /** What /auth/login, /auth/register and /auth/demo return. The token stops working at `expires_at`. */
 export type Session = { token: string; expires_at?: string; user: User }
 
@@ -23,6 +24,9 @@ type Ctx = {
   signOut: (opts?: { local?: boolean }) => Promise<void>
   refreshUser: () => Promise<void>
   toast: (message: string) => void
+  /** Bigha/decimal and maund for display; the API stays in acres and kg. */
+  units: Units
+  setUnits: (u: Units) => void
 }
 
 const AppContext = createContext<Ctx | null>(null)
@@ -46,6 +50,8 @@ function rememberedUser(): User | null {
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('bn')
+  const [units, setUnitsState] = useState<Units>({ area: 'acre', weight: 'kg' })
+  useEffect(() => { setUnitsState(loadUnits()) }, [])
   const [user, setUser] = useState<User | null>(null)
   const [ready, setReady] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
@@ -119,7 +125,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       clearTimeout(timer.current)
       timer.current = setTimeout(() => setMessage(null), 2800)
     },
-  }), [lang, user, ready, refreshUser])
+    units,
+    setUnits: (u) => { saveUnits(u); setUnitsState(u) },
+  }), [lang, user, ready, refreshUser, units])
 
   return (
     <AppContext.Provider value={value}>

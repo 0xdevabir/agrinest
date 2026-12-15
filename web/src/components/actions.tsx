@@ -1,13 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { api, apiRequest } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
 import { HEALTH, type Crop, type Field, type Health, type Scan } from '@/lib/types'
 import { CropPicture, Mark } from './picture'
 import { ScanCard } from './scan'
-import { FlowDone, Sheet, StepBar, StepNav } from './ui'
+import { FlowDone, Sheet, StepBar, StepNav, area as areaText } from './ui'
 
 export { ScanCard, ScanSheet } from './scan'
 
@@ -186,7 +186,7 @@ export function EditLandSheet({ field, onClose, onDone, onRedraw, onRemove }: Ac
   })
 
   return (
-    <Sheet title={t('জমি সম্পাদনা', 'Edit land')} subtitle={`${num(field.area_acres)} ${t('একর', 'acres')}`} onClose={onClose}>
+    <Sheet title={t('জমি সম্পাদনা', 'Edit land')} subtitle={`${areaText(field.area_acres, num, t)}`} onClose={onClose}>
       <div><label className="lbl" htmlFor="land-name">{t('জমির নাম', 'Land name')}</label><input id="land-name" className="input" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></div>
       <Err text={error} />
       <button className="btn block" disabled={busy || !name.trim() || name.trim() === field.name} onClick={submit}>{busy ? '…' : t('নাম সংরক্ষণ করুন', 'Save name')}</button>
@@ -284,6 +284,18 @@ export function GuidanceSheet({ field, onClose, onDone }: ActionProps) {
 const VERDICTS: Exclude<Health, 'unknown'>[] = ['healthy', 'watch', 'treat', 'urgent']
 
 /** Look at the scan, decide, correct the message, send. */
+type CopilotDraft = { verdict: Exclude<Health, 'unknown'>; diagnosis: string | null; title_bn: string; title_en: string; body_bn: string; body_en: string; reasons: string[] }
+
+const REASONS: Record<string, { bn: string; en: string }> = {
+  officer_diagnosis: { bn: 'আপনার রোগ নির্ণয়', en: 'your diagnosis' },
+  ai_model: { bn: 'নিজস্ব AI মডেল', en: 'our AI model' },
+  ai_vision: { bn: 'Nova AI', en: 'Nova AI' },
+  'ai_color-rules': { bn: 'রঙ পরীক্ষা', en: 'colour check' },
+  weather_risk: { bn: 'আবহাওয়া ঝুঁকি', en: 'weather risk' },
+  repeat_problem: { bn: 'আগেও একই সমস্যা', en: 'same problem before' },
+  ai_unsure: { bn: 'AI নিশ্চিত নয়', en: 'AI unsure' },
+}
+
 export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: () => void; onDone: () => void | Promise<void> }) {
   const { t, lang } = useApp()
   const suggested: Exclude<Health, 'unknown'> = ({ none: 'healthy', low: 'watch', medium: 'treat', high: 'urgent' } as const)[(scan.ai?.severity ?? 'low') as 'none'] ?? 'watch'
@@ -296,6 +308,26 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
   const [stage, setStage] = useState(1)
   const { busy, error, run } = useSubmit()
   const steps = [t('দেখুন', 'Check'), t('সিদ্ধান্ত', 'Verdict'), t('বার্তা', 'Message'), t('শেষ', 'Finish')]
+  // G2 Copilot: a draft built from BRRI/DAE steps and this field's record. It follows the officer's
+  // diagnosis until they type their own message; then their words are kept.
+  const [draft, setDraft] = useState<CopilotDraft | null>(null)
+  const [edited, setEdited] = useState(false)
+  useEffect(() => {
+    let live = true
+    api<{ draft: CopilotDraft }>(`/scans/${scan.id}/draft${diagnosis ? `?diagnosis=${diagnosis}` : ''}`)
+      .then(({ draft: d }) => {
+        if (!live) return
+        setDraft(d)
+        setVerdict(d.verdict)
+        if (!edited) {
+          setTitle(lang === 'bn' ? d.title_bn : d.title_en)
+          setBody(lang === 'bn' ? d.body_bn : d.body_en)
+        }
+      })
+      .catch(() => undefined) // the AI's own pre-fill stays
+    return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- redraft only when the diagnosis changes
+  }, [scan.id, diagnosis])
   const who = scan.field?.farmer?.name ?? t('কৃষক', 'The farmer')
 
   const submit = () => run(async () => {
@@ -309,7 +341,16 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
         <>
           <StepBar steps={steps} step={1} title={t('ছবি ও AI-এর ধারণা দেখুন', 'Check the photos and the AI finding')} />
           <ScanCard scan={scan} />
-          <StepNav onNext={() => setStage(2)} />
+          {draft && (
+            <div className="card" style={{ marginTop: 10 }}>
+              <div className="sub small">🤖 {t('কপাইলট খসড়া', 'Copilot draft')} · {draft.reasons.map((r) => { const l = REASONS[r] ?? (r.startsWith('ai_') ? { bn: 'AI-এর ধারণা', en: 'AI finding' } : { bn: r, en: r }); return t(l.bn, l.en) }).join(' · ')}</div>
+              <b>{t(HEALTH[draft.verdict].bn, HEALTH[draft.verdict].en)} — {title}</b>
+              <p className="small" style={{ whiteSpace: 'pre-line', marginTop: 4 }}>{body}</p>
+              <button className="btn block" style={{ marginTop: 8 }} disabled={busy || !title.trim() || !body.trim()} onClick={submit}>{busy ? '…' : t('খসড়া ঠিক আছে, পাঠান', 'Draft is right, send it')}</button>
+              <Err text={error} />
+            </div>
+          )}
+          <StepNav onNext={() => setStage(2)} label={draft ? `${t('বদলে পাঠাব', 'Change it')} →` : undefined} />
         </>
       )}
       {stage === 2 && (
@@ -331,8 +372,8 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
       {stage === 3 && (
         <>
           <StepBar steps={steps} step={3} title={t('কৃষকের জন্য বার্তা', 'Message for the farmer')} hint={t('AI-এর খসড়া থেকে শুরু। পাঠানোর আগে সংশোধন করুন।', 'Pre-filled from the AI draft. Correct it before sending.')} />
-          <input className="input" maxLength={120} aria-label={t('শিরোনাম', 'Title')} value={title} onChange={(e) => setTitle(e.target.value)} />
-          <textarea className="input" rows={5} maxLength={2000} aria-label={t('পরামর্শ', 'Guidance')} value={body} onChange={(e) => setBody(e.target.value)} />
+          <input className="input" maxLength={120} aria-label={t('শিরোনাম', 'Title')} value={title} onChange={(e) => { setEdited(true); setTitle(e.target.value) }} />
+          <textarea className="input" rows={5} maxLength={2000} aria-label={t('পরামর্শ', 'Guidance')} value={body} onChange={(e) => { setEdited(true); setBody(e.target.value) }} />
           <Err text={error} />
           <StepNav onBack={() => setStage(2)} onNext={submit} disabled={!title.trim() || !body.trim()} busy={busy} label={`${t('কৃষককে পাঠান', 'Send to farmer')} →`} />
         </>

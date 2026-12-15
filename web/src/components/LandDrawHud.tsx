@@ -2,7 +2,7 @@
 
 import { useApp } from '@/lib/app'
 import type { LandIssue } from '@/lib/landGeo'
-import { StepBar } from './ui'
+import { StepBar, area as areaText } from './ui'
 import type { LandDraft } from './useLandDraft'
 
 type Props = {
@@ -66,7 +66,7 @@ export function LandDrawHud({ draft, step, title, hideHint, busy, cancelLabel, d
         <div className="glass draw-panel">
           {n >= 3 && (
             <div className="draw-stats">
-              <span><b>{num(Math.round(area * 100) / 100)}</b> {t('একর', 'acres')}</span>
+              <span><b>{areaText(area, num, t)}</b></span>
               <span><b>{num(Math.round(area * 100))}</b> {t('শতক', 'decimals')}</span>
               <span><b>{draft.distance(length)}</b> {t('সীমানা', 'around')}</span>
             </div>

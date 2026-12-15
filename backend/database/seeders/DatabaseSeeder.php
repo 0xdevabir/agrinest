@@ -2,16 +2,21 @@
 
 namespace Database\Seeders;
 
+use App\Models\Broadcast;
 use App\Models\BuyPost;
 use App\Models\CropCycle;
 use App\Models\Field;
 use App\Models\Guidance;
+use App\Models\IncentiveBeneficiary;
+use App\Models\IncentiveProgram;
+use App\Models\LedgerEntry;
 use App\Models\Listing;
 use App\Models\Offer;
 use App\Models\Scan;
 use App\Models\User;
 use App\Services\Audit;
 use App\Services\Geo;
+use App\Services\IncentiveEligibility;
 use App\Support\DemoAccounts;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
@@ -143,7 +148,7 @@ class DatabaseSeeder extends Seeder
         $agent = User::create($base + ['name' => 'Karim Agent', 'phone' => '01700000002', 'role' => 'agent', 'xp' => 0]);
         $officer = User::create($base + ['name' => 'Nasrin Sultana', 'phone' => '01700000003', 'role' => 'officer', 'officer_level' => 'district', 'organization' => 'DAE Mymensingh']);
         // The officers under her: the Trishal Upazila Agriculture Officer and the Dhanikhola union's SAAO.
-        User::create($base + ['name' => 'Mahbub Alam', 'phone' => '01700000024', 'role' => 'officer', 'officer_level' => 'upazila', 'organization' => 'DAE Trishal (UAO)']);
+        $uao = User::create($base + ['name' => 'Mahbub Alam', 'phone' => '01700000024', 'role' => 'officer', 'officer_level' => 'upazila', 'organization' => 'DAE Trishal (UAO)']);
         User::create($base + ['name' => 'Shirin Akter', 'phone' => '01700000025', 'role' => 'officer', 'officer_level' => 'union', 'union_name' => 'Dhanikhola', 'organization' => 'DAE Trishal (SAAO, Dhanikhola)']);
         $abir = User::create($base + ['name' => 'Abir Hossain', 'phone' => '01700000001', 'role' => 'farmer', 'agent_id' => $agent->id, 'union_name' => 'Trishal']);
         $rahim = User::create($base + ['name' => 'Rahim Mia', 'phone' => '01700000005', 'role' => 'farmer', 'agent_id' => $agent->id, 'village' => 'Dhanikhola', 'union_name' => 'Dhanikhola']);
@@ -176,6 +181,24 @@ class DatabaseSeeder extends Seeder
 
         $offer = Offer::create(['listing_id' => $listing->id, 'buyer_id' => $broker->id, 'farmer_id' => $abir->id, 'turn_user_id' => $abir->id, 'quantity_kg' => 450, 'price_per_kg' => 76]);
         $offer->rounds()->create(['user_id' => $broker->id, 'quantity_kg' => 450, 'price_per_kg' => 76, 'note' => 'I can collect from your field.']);
+
+        // F2: Rahim keeps a farm diary for this Boro season.
+        $cycle = $rahimPlot->cycles()->latest('id')->first();
+        foreach ([['seed', 1800, 'BRRI dhan49 বীজ', 52], ['fertilizer', 4200, 'ইউরিয়া, টিএসপি, পটাশ', 50], ['labour', 6000, 'রোপণ', 48], ['irrigation', 2500, 'শ্যালো মেশিন', 30], ['pesticide', 900, null, 10]] as [$category, $tk, $note, $ago]) {
+            LedgerEntry::create(['farmer_id' => $rahim->id, 'crop_cycle_id' => $cycle->id, 'created_by' => $rahim->id, 'kind' => 'cost', 'category' => $category, 'amount_tk' => $tk, 'note' => $note, 'spent_on' => today()->subDays($ago)]);
+        }
+
+        // G1: an open Boro seed program. Rahim is approved and ready for handover; Abir is eligible and waits for approval.
+        $program = IncentiveProgram::create(['name_bn' => 'বোরো বীজ ও সার প্রণোদনা ২০২৬', 'name_en' => 'Boro seed and fertilizer incentive 2026', 'district' => 'Mymensingh', 'upazila' => 'Trishal',
+            'crop' => 'rice', 'min_acres' => 0, 'max_acres' => 7.5, 'created_by' => $officer->id, 'ends_on' => today()->addDays(30),
+            'items' => [['name_bn' => 'ধান বীজ', 'name_en' => 'Rice seed', 'qty' => 5, 'unit' => 'kg'], ['name_bn' => 'ডিএপি সার', 'name_en' => 'DAP fertilizer', 'qty' => 10, 'unit' => 'kg']]]);
+        app(IncentiveEligibility::class)->refresh($program);
+        IncentiveBeneficiary::where('program_id', $program->id)->where('farmer_id', $rahim->id)->update(['status' => 'approved', 'approved_by' => $officer->id, 'approved_at' => now()->subDay()]);
+
+        // G3: the upazila officer's advisory to Trishal rice farmers.
+        Broadcast::create(['officer_id' => $uao->id, 'district' => 'Mymensingh', 'status' => 'sent', 'recipients' => 2, 'queued' => 2,
+            'audience' => ['filters' => ['crop' => 'rice', 'union' => null, 'risk' => null], 'area' => $uao->officerAreaLabel()],
+            'body' => 'ত্রিশালে বোরো ধানে ব্লাস্ট দেখা যাচ্ছে। পাতায় চোখের মতো দাগ দেখলে অ্যাপে ছবি পাঠান। জমিতে পানি ধরে রাখুন।']);
     }
 
     private function field(User $farmer, User $by, string $name, array $points, string $crop, int $sownDaysAgo, ?string $variety = null): Field
@@ -195,6 +218,8 @@ class DatabaseSeeder extends Seeder
             'lat' => $lat, 'lng' => $lng, 'area_acres' => Geo::acres($ring),
             'district' => $farmer->district, 'upazila' => $farmer->upazila, 'union_name' => $farmer->union_name, 'village' => $farmer->village,
         ]);
+        // Mapped months ago, so incentive checks do not flag the demo land as just added.
+        $field->forceFill(['created_at' => now()->subMonths(4)])->saveQuietly();
         CropCycle::create([
             'field_id' => $field->id, 'crop' => $crop, 'variety' => $variety,
             'sown_on' => today()->subDays($sownDaysAgo),
