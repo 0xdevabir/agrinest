@@ -53,7 +53,7 @@ class DisasterSuggester
         foreach ($hits as $district => $hit) {
             $total = (int) ($totals[$district] ?? $hit['n']);
             // Many fields, or a large share of a small district (but never one lone field).
-            if ($hit['n'] < $minFields && ($hit['n'] < 2 || $hit['n'] / max(1, $total) < $minShare)) {
+            if ($hit['n'] < $minFields && ($hit['n'] < 2 || $minShare > $hit['n'] / max(1, $total))) {
                 continue;
             }
             $out[] = [

@@ -5,10 +5,12 @@ namespace Tests\Feature;
 use App\Models\AuditLog;
 use App\Models\MarketPrice;
 use App\Models\User;
+use App\Services\Prices\DamHttp;
 use App\Services\Prices\PriceInsights;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -29,6 +31,9 @@ class PricesTest extends TestCase
             MarketPrice::create(['commodity' => 'onion', 'variety' => 'পেঁয়াজ', 'district' => $district, 'market' => 'Test', 'unit' => 'kg',
                 'wholesale_min' => $price - 1, 'wholesale_max' => $price + 1, 'price_date' => today()->subDays($ago), 'source' => $source, 'fetched_at' => now()]);
         }
+        // The app computed (and cached) reference prices at boot, before these rows existed;
+        // the real ingest commands clear this cache the same way.
+        cache()->forget('prices:reference:v1');
     }
 
     public function test_seed_csv_imports_and_is_labelled_as_seed_data(): void
@@ -116,7 +121,7 @@ class PricesTest extends TestCase
 
     public function test_fetch_stores_ticker_prices_and_survives_a_dead_source(): void
     {
-        \Illuminate\Support\Sleep::fake();
+        Sleep::fake();
         Http::fake([
             'market.dam.gov.bd/market_daily_price_report*' => fn () => throw new ConnectionException('timed out'),
             'market.dam.gov.bd/*' => Http::response('<span class="stockbox"><a href="#">পেঁয়াজ - দেশী</a>:&nbsp;৬০.০০ - ৬৪.০০</span>'
@@ -136,7 +141,7 @@ class PricesTest extends TestCase
 
     public function test_tls_verification_is_only_disabled_for_the_configured_dam_hosts(): void
     {
-        $options = fn () => \App\Services\Prices\DamHttp::client()->getOptions();
+        $options = fn () => DamHttp::client()->getOptions();
 
         $this->assertFalse($options()['verify']);
         config(['agri.prices.dam.url' => 'https://example.org']);

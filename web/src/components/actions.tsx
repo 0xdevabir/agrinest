@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { api, apiRequest } from '@/lib/api'
 import { useApp, useData } from '@/lib/app'
 import { HEALTH, type Crop, type Field, type Health, type Scan } from '@/lib/types'
@@ -34,7 +34,7 @@ const Err = ({ text }: { text: string }) => (text ? <div className="notice high"
 /** The form an agent fills to register a farmer. */
 export function FarmerForm({ label, onBack, onDone }: { label: ReactNode; onBack?: () => void; onDone: (farmer: { id: number; name: string }, linked: boolean) => void | Promise<void> }) {
   const { t } = useApp()
-  const [form, setForm] = useState({ name: '', phone: '', village: '' })
+  const [form, setForm] = useState({ name: '', phone: '', village: '', upazila: '', union_name: '' })
   const [requested, setRequested] = useState<string | null>(null)
   const { busy, error, run } = useSubmit()
 
@@ -51,7 +51,7 @@ export function FarmerForm({ label, onBack, onDone }: { label: ReactNode; onBack
   if (requested) {
     return (
       <FlowDone icon={<Mark name="handshake" />} title={t('অনুরোধ পাঠানো হয়েছে', 'Request sent')} body={requested}>
-        <button type="button" className="btn soft block" onClick={() => { setRequested(null); setForm({ name: '', phone: '', village: '' }); onBack?.() }}>{onBack ? t('ঠিক আছে', 'OK') : t('আরেকজন যোগ করুন', 'Add another farmer')}</button>
+        <button type="button" className="btn soft block" onClick={() => { setRequested(null); setForm({ name: '', phone: '', village: '', upazila: '', union_name: '' }); onBack?.() }}>{onBack ? t('ঠিক আছে', 'OK') : t('আরেকজন যোগ করুন', 'Add another farmer')}</button>
       </FlowDone>
     )
   }
@@ -61,6 +61,11 @@ export function FarmerForm({ label, onBack, onDone }: { label: ReactNode; onBack
       <div><label className="lbl" htmlFor="farmer-name">{t('কৃষকের নাম', "Farmer's name")}</label><input id="farmer-name" className="input" autoFocus maxLength={120} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
       <div><label className="lbl" htmlFor="farmer-phone">{t('মোবাইল নম্বর', 'Mobile number')}</label><input id="farmer-phone" className="input" inputMode="tel" maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
       <div><label className="lbl" htmlFor="farmer-village">{t('গ্রাম', 'Village')}</label><input id="farmer-village" className="input" maxLength={120} value={form.village} onChange={(e) => setForm({ ...form, village: e.target.value })} /></div>
+      {/* The union and upazila decide which SAAO and UAO look after this farmer's land. */}
+      <div className="grid-2">
+        <div><label className="lbl" htmlFor="farmer-union">{t('ইউনিয়ন', 'Union')}</label><input id="farmer-union" className="input" maxLength={80} value={form.union_name} onChange={(e) => setForm({ ...form, union_name: e.target.value })} /></div>
+        <div><label className="lbl" htmlFor="farmer-upazila">{t('উপজেলা', 'Upazila')}</label><input id="farmer-upazila" className="input" maxLength={80} value={form.upazila} onChange={(e) => setForm({ ...form, upazila: e.target.value })} /></div>
+      </div>
       <Err text={error} />
       <StepNav onBack={onBack} onNext={submit} disabled={!form.name.trim() || !form.phone.trim()} busy={busy} label={label} />
     </>
@@ -283,6 +288,9 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
   const { t, lang } = useApp()
   const suggested: Exclude<Health, 'unknown'> = ({ none: 'healthy', low: 'watch', medium: 'treat', high: 'urgent' } as const)[(scan.ai?.severity ?? 'low') as 'none'] ?? 'watch'
   const [verdict, setVerdict] = useState<Exclude<Health, 'unknown'>>(suggested)
+  const catalog = useData<{ diseases?: { id: string; en: string; bn: string }[] }>('/catalog')
+  // Pre-filled with the AI's label; the officer confirms or corrects it, which trains the next model.
+  const [diagnosis, setDiagnosis] = useState(scan.ai?.label && scan.ai.label !== 'unknown' ? scan.ai.label : '')
   const [title, setTitle] = useState((lang === 'bn' ? scan.ai?.name_bn : scan.ai?.name_en) ?? '')
   const [body, setBody] = useState(((lang === 'bn' ? scan.ai?.steps_bn : scan.ai?.steps_en) ?? []).join('\n'))
   const [stage, setStage] = useState(1)
@@ -291,7 +299,7 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
   const who = scan.field?.farmer?.name ?? t('কৃষক', 'The farmer')
 
   const submit = () => run(async () => {
-    await api(`/scans/${scan.id}/review`, { body: { verdict, title, body } })
+    await api(`/scans/${scan.id}/review`, { body: { verdict, title, body, diagnosis: diagnosis || null } })
     setStage(4)
   })
 
@@ -312,6 +320,11 @@ export function ReviewSheet({ scan, onClose, onDone }: { scan: Scan; onClose: ()
               <button key={v} aria-pressed={verdict === v} className="btn small" style={{ background: verdict === v ? HEALTH[v].text : `${HEALTH[v].color}22`, color: verdict === v ? '#fff' : HEALTH[v].text }} onClick={() => setVerdict(v)}>{t(HEALTH[v].bn, HEALTH[v].en)}</button>
             ))}
           </div>
+          <label className="lbl" htmlFor="review-diagnosis">{t('রোগ/সমস্যা (AI ঠিক হলে রাখুন, ভুল হলে বদলান)', 'Diagnosis (keep it if the AI is right, change it if not)')}</label>
+          <select id="review-diagnosis" className="input" value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)}>
+            <option value="">{t('বলা যাচ্ছে না', 'Cannot tell')}</option>
+            {(catalog.data?.diseases ?? []).filter((d) => d.id !== 'unknown').map((d) => <option key={d.id} value={d.id}>{t(d.bn, d.en)}</option>)}
+          </select>
           <StepNav onBack={() => setStage(1)} onNext={() => setStage(3)} />
         </>
       )}

@@ -2,6 +2,7 @@
 
 namespace App\Services\Disaster;
 
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -14,7 +15,7 @@ use Illuminate\Validation\ValidationException;
  */
 class PrivateMedia
 {
-    public function disk(): \Illuminate\Contracts\Filesystem\Filesystem
+    public function disk(): Filesystem
     {
         return Storage::disk(config('disaster.photos.disk'));
     }

@@ -42,12 +42,19 @@ class ReachServiceProvider extends ServiceProvider
         // Weather risk turns severe → warn the farmer once (only on the change, not every hour).
         Field::updated(function (Field $field) {
             if ($field->wasChanged('weather_risk') && $field->weather_risk === 'high') {
-                app(SmsNotifier::class)->notify($field->farmer, 'weather_high', ['field' => $field->name]);
+                // Explicit load: the hourly sync saves fields in a loop, and only this branch needs the farmer.
+                app(SmsNotifier::class)->notify($field->loadMissing('farmer')->farmer, 'weather_high', ['field' => $field->name]);
             }
         });
 
         // Offer accepted → tell the other side. Offer countered → tell whoever must answer now.
         Offer::updated(function (Offer $offer) {
+            $notifies = ($offer->wasChanged('status') && $offer->status === 'accepted')
+                || ($offer->status === 'pending' && $offer->wasChanged('turn_user_id'));
+            if (! $notifies) {
+                return; // closing a listing rejects offers in a loop; those send nothing and load nothing
+            }
+            $offer->loadMissing('farmer', 'buyer', 'listing', 'buyPost');
             $params = fn () => [
                 'crop' => config('agri.crops.'.($offer->listing?->crop ?? $offer->buyPost?->crop).'.bn', ''),
                 'qty' => rtrim(rtrim(number_format($offer->quantity_kg, 2, '.', ''), '0'), '.'),

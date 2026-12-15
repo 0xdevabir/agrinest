@@ -13,6 +13,9 @@ const config = [
     rules: {
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      // Scan photos are private, short-lived signed URLs and local blob previews; the
+      // next/image optimizer would fetch and cache them server-side, so plain <img> is deliberate.
+      '@next/next/no-img-element': 'off',
     },
   },
 ]

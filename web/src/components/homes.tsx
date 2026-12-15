@@ -315,8 +315,10 @@ export function AgentHome() {
 
 type OfficerData = {
   district: string
+  /** The officer's level and area: district (DD), upazila (UAO) or union (SAAO). */
+  area?: { level: 'district' | 'upazila' | 'union'; bn: string; en: string } | null
   fields: Field[]
-  stats: { lands: number; farmers: number; pending: number; urgent: number; weather_risk: number; reviewed_today: number; reviewed_week: number }
+  stats: { lands: number; farmers: number; pending: number; urgent: number; weather_risk: number; reviewed_today: number; reviewed_week: number; unplaced?: number }
   /** Without ?per_page the whole district comes back, up to a cap; `truncated` says the cap was hit. */
   meta?: { page: number; per_page: number; total: number; pages: number; truncated?: boolean }
 }
@@ -355,7 +357,7 @@ export function OfficerHome() {
       <div className="hud-top"><HudCached cachedAt={cachedAt} />
         <div className="glass hud-pill grow row between">
           <div className="grow">
-            <b className="truncate">{data?.district ?? '…'}</b>
+            <b className="truncate">{data?.area ? t(data.area.bn, data.area.en) : data?.district ?? '…'}</b>
             <div className="sub small truncate">{num(data?.stats.farmers ?? 0)} {t('কৃষক', 'farmers')} · {num(data?.stats.pending ?? 0)} {t('রিভিউ বাকি', 'reviews pending')}</div>
           </div>
           <div style={{ textAlign: 'right' }}><b style={{ fontSize: 20 }}>{num(data?.stats.reviewed_today ?? 0)}</b><div className="sub small">{t('আজ রিভিউ', 'reviewed today')}</div></div>
@@ -363,6 +365,11 @@ export function OfficerHome() {
         <AlertBell />
       </div>
       <div className="land-rail">
+        {data?.area?.level === 'district' && (data.stats.unplaced ?? 0) > 0 && (
+          <div className="notice warn map-alert" role="status">
+            <span style={{ padding: '4px 6px' }}>{t(`${num(data.stats.unplaced ?? 0)}টি জমিতে উপজেলা বা ইউনিয়ন নেই, তাই উপজেলা ও ইউনিয়ন কর্মকর্তারা সেগুলো দেখতে পান না।`, `${data.stats.unplaced} lands have no upazila or union, so upazila and union officers cannot see them.`)}</span>
+          </div>
+        )}
         {data?.meta?.truncated && (
           <div className="notice warn map-alert" role="status">
             <span style={{ padding: '4px 6px' }}>{t(`মানচিত্রে ${num(data.fields.length)}টি জমি দেখানো হচ্ছে, মোট ${num(data.meta.total)}টি। রিভিউ তালিকা থেকে বাকিগুলো দেখুন।`, `Showing ${data.fields.length} of ${data.meta.total} lands on the map. Use the review list for the rest.`)}</span>

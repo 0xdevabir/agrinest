@@ -35,6 +35,10 @@ x-backend-env: &backend-env
   ATLAS_API_KEY: ${ATLAS_API_KEY:-}
   NOVA_URL: ${NOVA_URL:-https://nova.zohirrayhan.me/v1}
   NOVA_API_KEY: ${NOVA_API_KEY:-}
+  VISION_URL: ${VISION_URL:-http://vision:8100}
+  VISION_TOKEN: ${VISION_TOKEN:-}
+  VISION_TIMEOUT: ${VISION_TIMEOUT:-15}
+  VISION_CROPS: ${VISION_CROPS:-rice}
   SENTRY_LARAVEL_DSN: ${SENTRY_DSN:-}
   SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
   SENTRY_RELEASE: ${SENTRY_RELEASE:-}
@@ -49,6 +53,15 @@ x-backend-volumes: &backend-volumes
   - agrinest-tiles:/app/storage/framework/cache/data
 
 services:
+  # Crop Guard's trained rice-leaf classifier (ml/). Internal only: the API calls it, nothing is published.
+  vision:
+    build:
+      context: ./ml
+    restart: unless-stopped
+    environment:
+      VISION_TOKEN: ${VISION_TOKEN:-}
+    logging: *logging
+
   db:
     image: postgres:17
     restart: unless-stopped

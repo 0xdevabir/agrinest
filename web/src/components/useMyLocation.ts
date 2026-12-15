@@ -36,7 +36,6 @@ export function useMyLocation() {
       .then((s) => { if (s.state === 'granted') start() })
       .catch(() => undefined)
     return () => { if (watch.current !== null) navigator.geolocation.clearWatch(watch.current) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return { me, failed, start }

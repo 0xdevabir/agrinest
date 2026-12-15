@@ -1,20 +1,34 @@
 <?php
 
+use App\Http\Controllers\AlertController;
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ConsentController;
+use App\Http\Controllers\DamageReportController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DisasterController;
 use App\Http\Controllers\FarmerClaimController;
 use App\Http\Controllers\FieldController;
 use App\Http\Controllers\GuidanceController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\MarketController;
+use App\Http\Controllers\NdviController;
+use App\Http\Controllers\OfficerQuestionController;
+use App\Http\Controllers\OutbreakController;
 use App\Http\Controllers\OversightController;
+use App\Http\Controllers\PassportController;
+use App\Http\Controllers\PriceController;
 use App\Http\Controllers\ScanController;
 use App\Http\Middleware\RefreshTokenExpiry;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health/live', [HealthController::class, 'live']);
+
+// Private scan photos. No bearer token (an <img> cannot send one): the short-lived signed URL is the permission.
+Route::get('/scans/{scan}/photos/{photo}', [ScanController::class, 'photo'])
+    ->whereNumber(['scan', 'photo'])->middleware(['signed:relative', 'throttle:120,1'])->name('scans.photo');
 Route::get('/health', [HealthController::class, 'show'])->middleware('throttle:60,1');
 
 Route::get('/auth/config', [AuthController::class, 'config']);
@@ -63,6 +77,7 @@ Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function (
     Route::post('/scans/{scan}/review', [ScanController::class, 'review']);
     Route::get('/scans/history', [AuditController::class, 'history']);
     Route::get('/scans/{scan}/trail', [AuditController::class, 'trail']);
+    Route::get('/scans/{scan}', [ScanController::class, 'show'])->whereNumber('scan');
 
     Route::get('/audit', [AuditController::class, 'index']);
     Route::get('/audit/export', [AuditController::class, 'export']);
@@ -88,57 +103,57 @@ Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function (
 
 // WS4 — real data & reach: prices, consent (PDPO 2025), alerts, NDVI.
 Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
-    Route::get('/prices', [\App\Http\Controllers\PriceController::class, 'index']);
-    Route::get('/consents', [\App\Http\Controllers\ConsentController::class, 'index']);
-    Route::post('/consents', [\App\Http\Controllers\ConsentController::class, 'store']);
-    Route::post('/me/delete-request', [\App\Http\Controllers\ConsentController::class, 'deleteRequest'])->middleware('throttle:auth');
-    Route::get('/alerts', [\App\Http\Controllers\AlertController::class, 'index']);
-    Route::get('/fields/{field}/ndvi', [\App\Http\Controllers\NdviController::class, 'show']);
+    Route::get('/prices', [PriceController::class, 'index']);
+    Route::get('/consents', [ConsentController::class, 'index']);
+    Route::post('/consents', [ConsentController::class, 'store']);
+    Route::post('/me/delete-request', [ConsentController::class, 'deleteRequest'])->middleware('throttle:auth');
+    Route::get('/alerts', [AlertController::class, 'index']);
+    Route::get('/fields/{field}/ndvi', [NdviController::class, 'show']);
 });
 
 // Krishi Passport: the farmer's consented, verifiable farm record.
 Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
-    Route::get('/passport', [\App\Http\Controllers\PassportController::class, 'show']);
-    Route::post('/passport/shares', [\App\Http\Controllers\PassportController::class, 'store'])->middleware('throttle:20,1');
-    Route::post('/passport/shares/{share}/revoke', [\App\Http\Controllers\PassportController::class, 'revoke']);
+    Route::get('/passport', [PassportController::class, 'show']);
+    Route::post('/passport/shares', [PassportController::class, 'store'])->middleware('throttle:20,1');
+    Route::post('/passport/shares/{share}/revoke', [PassportController::class, 'revoke']);
 });
 // Public, read-only, rate-limited: what a lender or insurer opens from the farmer's link.
 Route::middleware('throttle:30,1')->group(function () {
-    Route::get('/passport/v/{token}.json', [\App\Http\Controllers\PassportController::class, 'publicJson'])->where('token', '[A-Za-z0-9]{32,128}');
-    Route::get('/passport/v/{token}', [\App\Http\Controllers\PassportController::class, 'publicShow'])->where('token', '[A-Za-z0-9]{32,128}');
-    Route::post('/passport/verify', [\App\Http\Controllers\PassportController::class, 'verify']);
+    Route::get('/passport/v/{token}.json', [PassportController::class, 'publicJson'])->where('token', '[A-Za-z0-9]{32,128}');
+    Route::get('/passport/v/{token}', [PassportController::class, 'publicShow'])->where('token', '[A-Za-z0-9]{32,128}');
+    Route::post('/passport/verify', [PassportController::class, 'verify']);
 });
 
 // Krishi Bondhu — the Bangla farm assistant, and the questions it sends to district officers.
 Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
-    Route::post('/assistant/ask', [\App\Http\Controllers\AssistantController::class, 'ask'])->middleware('throttle:30,60,assistant-ask');
-    Route::get('/assistant/history', [\App\Http\Controllers\AssistantController::class, 'history']);
-    Route::post('/assistant/{message}/escalate', [\App\Http\Controllers\AssistantController::class, 'escalate'])->middleware('throttle:30,60,assistant-escalate');
-    Route::get('/officer/questions', [\App\Http\Controllers\OfficerQuestionController::class, 'index']);
-    Route::post('/officer/questions/{question}/answer', [\App\Http\Controllers\OfficerQuestionController::class, 'answer']);
+    Route::post('/assistant/ask', [AssistantController::class, 'ask'])->middleware('throttle:30,60,assistant-ask');
+    Route::get('/assistant/history', [AssistantController::class, 'history']);
+    Route::post('/assistant/{message}/escalate', [AssistantController::class, 'escalate'])->middleware('throttle:30,60,assistant-escalate');
+    Route::get('/officer/questions', [OfficerQuestionController::class, 'index']);
+    Route::post('/officer/questions/{question}/answer', [OfficerQuestionController::class, 'answer']);
 });
 
 // Outbreak Radar: disease clusters from verified scans, district risk forecast, farmer warnings.
 Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
-    Route::get('/outbreaks', [\App\Http\Controllers\OutbreakController::class, 'index']);
-    Route::get('/outbreaks/risk', [\App\Http\Controllers\OutbreakController::class, 'risk']);
-    Route::get('/outbreaks/nearby', [\App\Http\Controllers\OutbreakController::class, 'nearby']);
-    Route::get('/outbreaks/{outbreak}', [\App\Http\Controllers\OutbreakController::class, 'show'])->whereNumber('outbreak');
+    Route::get('/outbreaks', [OutbreakController::class, 'index']);
+    Route::get('/outbreaks/risk', [OutbreakController::class, 'risk']);
+    Route::get('/outbreaks/nearby', [OutbreakController::class, 'nearby']);
+    Route::get('/outbreaks/{outbreak}', [OutbreakController::class, 'show'])->whereNumber('outbreak');
 });
 
 // Disaster Shield — declared disasters, 2-tap damage reports, officer verification, relief exports.
 Route::middleware(['auth:sanctum', RefreshTokenExpiry::class])->group(function () {
-    Route::get('/disasters', [\App\Http\Controllers\DisasterController::class, 'index']);
-    Route::post('/disasters', [\App\Http\Controllers\DisasterController::class, 'store']);
-    Route::get('/disasters/{disaster}', [\App\Http\Controllers\DisasterController::class, 'show'])->whereNumber('disaster');
-    Route::post('/disasters/{disaster}/activate', [\App\Http\Controllers\DisasterController::class, 'activate'])->whereNumber('disaster');
-    Route::post('/disasters/{disaster}/close', [\App\Http\Controllers\DisasterController::class, 'close'])->whereNumber('disaster');
-    Route::get('/disasters/{disaster}/summary', [\App\Http\Controllers\DisasterController::class, 'summary'])->whereNumber('disaster');
-    Route::get('/disasters/{disaster}/export.csv', [\App\Http\Controllers\DisasterController::class, 'exportCsv'])->whereNumber('disaster');
-    Route::get('/disasters/{disaster}/report', [\App\Http\Controllers\DisasterController::class, 'report'])->whereNumber('disaster');
-    Route::post('/disasters/{disaster}/reports', [\App\Http\Controllers\DamageReportController::class, 'store'])->whereNumber('disaster')->middleware('throttle:20,1');
-    Route::get('/damage-reports', [\App\Http\Controllers\DamageReportController::class, 'index']);
-    Route::post('/damage-reports/{report}/verify', [\App\Http\Controllers\DamageReportController::class, 'verify'])->whereNumber('report');
-    Route::get('/damage-reports/{report}/photos/{index}', [\App\Http\Controllers\DamageReportController::class, 'photo'])->whereNumber(['report', 'index']);
-    Route::get('/damage-reports/{report}/voice', [\App\Http\Controllers\DamageReportController::class, 'voice'])->whereNumber('report');
+    Route::get('/disasters', [DisasterController::class, 'index']);
+    Route::post('/disasters', [DisasterController::class, 'store']);
+    Route::get('/disasters/{disaster}', [DisasterController::class, 'show'])->whereNumber('disaster');
+    Route::post('/disasters/{disaster}/activate', [DisasterController::class, 'activate'])->whereNumber('disaster');
+    Route::post('/disasters/{disaster}/close', [DisasterController::class, 'close'])->whereNumber('disaster');
+    Route::get('/disasters/{disaster}/summary', [DisasterController::class, 'summary'])->whereNumber('disaster');
+    Route::get('/disasters/{disaster}/export.csv', [DisasterController::class, 'exportCsv'])->whereNumber('disaster');
+    Route::get('/disasters/{disaster}/report', [DisasterController::class, 'report'])->whereNumber('disaster');
+    Route::post('/disasters/{disaster}/reports', [DamageReportController::class, 'store'])->whereNumber('disaster')->middleware('throttle:20,1');
+    Route::get('/damage-reports', [DamageReportController::class, 'index']);
+    Route::post('/damage-reports/{report}/verify', [DamageReportController::class, 'verify'])->whereNumber('report');
+    Route::get('/damage-reports/{report}/photos/{index}', [DamageReportController::class, 'photo'])->whereNumber(['report', 'index']);
+    Route::get('/damage-reports/{report}/voice', [DamageReportController::class, 'voice'])->whereNumber('report');
 });

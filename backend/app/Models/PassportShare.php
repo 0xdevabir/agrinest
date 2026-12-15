@@ -66,6 +66,6 @@ class PassportShare extends Model
 
     public function auditDistrict(): ?string
     {
-        return $this->user?->district;
+        return $this->relationLoaded('user') ? $this->user?->district : $this->user()->value('district');
     }
 }

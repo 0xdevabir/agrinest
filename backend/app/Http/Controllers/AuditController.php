@@ -86,7 +86,7 @@ class AuditController extends Controller
         ]);
 
         $page = Scan::where('status', 'reviewed')
-            ->whereHas('field', fn ($q) => $q->where('district', $user->district))
+            ->whereHas('field', fn ($q) => $q->visibleTo($user))
             ->when($data['verdict'] ?? null, fn ($q, $v) => $q->where('verdict', $v))
             ->when($data['mine'] ?? false, fn ($q) => $q->where('reviewed_by', $user->id))
             ->when($data['q'] ?? null, fn ($q, $term) => $q->whereHas('field', function ($f) use ($term) {
@@ -94,7 +94,7 @@ class AuditController extends Controller
                 $f->where(fn ($w) => $w->whereRaw('LOWER(name) LIKE ?', [$like])
                     ->orWhereHas('farmer', fn ($u) => $u->whereRaw('LOWER(name) LIKE ?', [$like])));
             }))
-            ->with('photos', 'submitter', 'reviewer', 'guidance', 'field.farmer', 'field.activeCycle')
+            ->with('photos', 'submitter', 'reviewer', 'guidance.officer', 'field.farmer', 'field.activeCycle')
             ->orderByDesc('reviewed_at')->paginate(25);
 
         return response()->json([
@@ -109,7 +109,7 @@ class AuditController extends Controller
     public function trail(Request $request, Scan $scan): JsonResponse
     {
         $user = $request->user();
-        abort_unless($user->isRole('admin') || ($user->isRole('officer') && $scan->field->district === $user->district), 403);
+        abort_unless($user->isRole('admin') || ($user->isRole('officer') && $scan->field->isVisibleTo($user)), 403);
         $scan->load('photos', 'submitter', 'reviewer', 'guidance', 'field.farmer', 'field.activeCycle');
 
         $guidance = Guidance::where('scan_id', $scan->id)->pluck('id');
@@ -134,7 +134,7 @@ class AuditController extends Controller
         $reviews = Scan::where('reviewed_by', $officer->id)->whereNotNull('reviewed_at')->get(['id', 'ai', 'verdict', 'created_at', 'reviewed_at']);
         $hours = fn ($s) => $s->created_at->diffInMinutes($s->reviewed_at) / 60;
         $recent = $reviews->filter(fn ($s) => $s->reviewed_at->gte(now()->subDays(30)));
-        $pending = Scan::where('status', 'pending')->whereHas('field', fn ($q) => $q->where('district', $officer->district));
+        $pending = Scan::where('status', 'pending')->whereHas('field', fn ($q) => $q->visibleTo($officer));
         $guidance = Guidance::where('officer_id', $officer->id);
 
         $weeks = collect(range(7, 0))->map(function ($ago) use ($reviews) {

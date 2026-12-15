@@ -1,5 +1,8 @@
 <?php
 
+use App\Services\Prices\DamMarketReportSource;
+use App\Services\Prices\DamTickerSource;
+
 // Planning values for estimates. Yields (t/ha) and reference prices (BDT/kg) are approximate
 // national figures; rice, potato and tomato come from the earlier BBS seed, the rest should be
 // checked against current BBS/DAM data before they are quoted as official.
@@ -56,6 +59,22 @@ return [
         'healthy' => ['en' => 'Looks healthy', 'bn' => 'ফসল সুস্থ মনে হচ্ছে', 'severity' => 'none',
             'steps_en' => ['Keep checking regularly', 'Follow today\'s water and fertilizer advice'],
             'steps_bn' => ['নিয়মিত পর্যবেক্ষণ চালিয়ে যান', 'আজকের সেচ ও সার পরামর্শ মেনে চলুন']],
+        // Classes of the Crop Guard model (ml/taxonomy.json). Advice follows BRRI/DAE practice and never gives doses.
+        'leaf_scald' => ['en' => 'Leaf scald', 'bn' => 'পাতা ঝলসানো (লিফ স্ক্যাল্ড) রোগ', 'severity' => 'medium',
+            'steps_en' => ['Do not add extra nitrogen fertilizer for now', 'Keep the drains clear and use balanced fertilizer with potash', 'Use an approved fungicide only on your officer\'s advice'],
+            'steps_bn' => ['এখন বাড়তি ইউরিয়া সার দেবেন না', 'নালা পরিষ্কার রাখুন, পটাশসহ সুষম সার দিন', 'ছত্রাকনাশক শুধু কর্মকর্তার পরামর্শে ব্যবহার করুন']],
+        'tungro' => ['en' => 'Rice tungro', 'bn' => 'ধানের টুংরো রোগ', 'severity' => 'high',
+            'steps_en' => ['Pull out and bury yellow, stunted plants', 'Check for green leafhoppers and use a light trap', 'Tell your officer now: tungro spreads to nearby fields'],
+            'steps_bn' => ['হলুদ ও খাটো হয়ে যাওয়া গাছ তুলে মাটিতে পুঁতে ফেলুন', 'সবুজ পাতাফড়িং আছে কিনা দেখুন, আলোক ফাঁদ ব্যবহার করুন', 'এখনই কর্মকর্তাকে জানান: টুংরো আশপাশের জমিতে ছড়ায়']],
+        'rice_stripe' => ['en' => 'Rice stripe virus', 'bn' => 'ধানের স্ট্রাইপ ভাইরাস রোগ', 'severity' => 'medium',
+            'steps_en' => ['Remove plants with striped, twisted leaves', 'Keep the field and bunds free of weeds where planthoppers hide', 'Ask your officer before any spray'],
+            'steps_bn' => ['ডোরাকাটা ও মোচড়ানো পাতার গাছ তুলে ফেলুন', 'জমি ও আইল আগাছামুক্ত রাখুন, সেখানে গাছফড়িং লুকিয়ে থাকে', 'কোনো স্প্রের আগে কর্মকর্তাকে জিজ্ঞেস করুন']],
+        'leaffolder' => ['en' => 'Rice leaffolder damage', 'bn' => 'পাতা মোড়ানো পোকার আক্রমণ', 'severity' => 'medium',
+            'steps_en' => ['Put bamboo perches in the field for birds', 'Use a light trap at night to check the moths', 'Spray only if your officer confirms the damage is high'],
+            'steps_bn' => ['পাখি বসার জন্য জমিতে ডাল বা কঞ্চি পুঁতে দিন (পার্চিং)', 'রাতে আলোক ফাঁদ দিয়ে মথের সংখ্যা দেখুন', 'ক্ষতি বেশি বলে কর্মকর্তা নিশ্চিত করলেই কেবল স্প্রে করুন']],
+        'insect_damage' => ['en' => 'Insect damage', 'bn' => 'পোকার আক্রমণ', 'severity' => 'medium',
+            'steps_en' => ['Send a close photo of the insect itself', 'Use perches for birds and a light trap', 'Ask your officer before any insecticide'],
+            'steps_bn' => ['পোকাটির কাছ থেকে একটি ছবি পাঠান', 'পাখি বসার ডাল ও আলোক ফাঁদ ব্যবহার করুন', 'কীটনাশকের আগে কর্মকর্তাকে জিজ্ঞেস করুন']],
         'unknown' => ['en' => 'Not sure yet', 'bn' => 'নিশ্চিত শনাক্ত করা যায়নি', 'severity' => 'low',
             'steps_en' => ['Take another clear photo in daylight', 'Wait for the officer\'s review before using chemicals'],
             'steps_bn' => ['দিনের আলোয় আরেকটি পরিষ্কার ছবি তুলুন', 'রাসায়নিক ব্যবহারের আগে কর্মকর্তার পর্যালোচনার অপেক্ষা করুন']],
@@ -69,8 +88,8 @@ return [
         //   dam_market_report – per-market daily report form (slow; DAM currently returns empty tables)
         'sources' => array_filter(explode(',', (string) env('PRICES_SOURCES', 'dam_ticker,dam_market_report'))),
         'source_classes' => [
-            'dam_ticker' => App\Services\Prices\DamTickerSource::class,
-            'dam_market_report' => App\Services\Prices\DamMarketReportSource::class,
+            'dam_ticker' => DamTickerSource::class,
+            'dam_market_report' => DamMarketReportSource::class,
         ],
         // Sources whose rows count as "live" (anything else, e.g. seed_demo or a CSV import, is shown as cached).
         'live_sources' => ['dam_ticker', 'dam_market_report'],

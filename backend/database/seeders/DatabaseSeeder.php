@@ -12,8 +12,8 @@ use App\Models\Scan;
 use App\Models\User;
 use App\Services\Audit;
 use App\Services\Geo;
-use Illuminate\Database\Eloquent\Model;
 use App\Support\DemoAccounts;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -141,9 +141,12 @@ class DatabaseSeeder extends Seeder
 
         $base = ['password' => Str::random(40), 'district' => 'Mymensingh', 'upazila' => 'Trishal', 'village' => 'Boira'];
         $agent = User::create($base + ['name' => 'Karim Agent', 'phone' => '01700000002', 'role' => 'agent', 'xp' => 0]);
-        $officer = User::create($base + ['name' => 'Nasrin Sultana', 'phone' => '01700000003', 'role' => 'officer', 'organization' => 'DAE Mymensingh']);
-        $abir = User::create($base + ['name' => 'Abir Hossain', 'phone' => '01700000001', 'role' => 'farmer', 'agent_id' => $agent->id]);
-        $rahim = User::create($base + ['name' => 'Rahim Mia', 'phone' => '01700000005', 'role' => 'farmer', 'agent_id' => $agent->id, 'village' => 'Dhanikhola']);
+        $officer = User::create($base + ['name' => 'Nasrin Sultana', 'phone' => '01700000003', 'role' => 'officer', 'officer_level' => 'district', 'organization' => 'DAE Mymensingh']);
+        // The officers under her: the Trishal Upazila Agriculture Officer and the Dhanikhola union's SAAO.
+        User::create($base + ['name' => 'Mahbub Alam', 'phone' => '01700000024', 'role' => 'officer', 'officer_level' => 'upazila', 'organization' => 'DAE Trishal (UAO)']);
+        User::create($base + ['name' => 'Shirin Akter', 'phone' => '01700000025', 'role' => 'officer', 'officer_level' => 'union', 'union_name' => 'Dhanikhola', 'organization' => 'DAE Trishal (SAAO, Dhanikhola)']);
+        $abir = User::create($base + ['name' => 'Abir Hossain', 'phone' => '01700000001', 'role' => 'farmer', 'agent_id' => $agent->id, 'union_name' => 'Trishal']);
+        $rahim = User::create($base + ['name' => 'Rahim Mia', 'phone' => '01700000005', 'role' => 'farmer', 'agent_id' => $agent->id, 'village' => 'Dhanikhola', 'union_name' => 'Dhanikhola']);
         $buyer = User::create($base + ['name' => 'Food Directorate', 'phone' => '01700000004', 'role' => 'buyer', 'buyer_type' => 'government', 'organization' => 'Directorate General of Food']);
         $broker = User::create($base + ['name' => 'Salam Traders', 'phone' => '01700000006', 'role' => 'buyer', 'buyer_type' => 'broker', 'organization' => 'Salam Traders']);
 
@@ -190,7 +193,7 @@ class DatabaseSeeder extends Seeder
         $field = Field::create([
             'farmer_id' => $farmer->id, 'created_by' => $by->id, 'name' => $name, 'boundary' => $polygon,
             'lat' => $lat, 'lng' => $lng, 'area_acres' => Geo::acres($ring),
-            'district' => $farmer->district, 'upazila' => $farmer->upazila, 'village' => $farmer->village,
+            'district' => $farmer->district, 'upazila' => $farmer->upazila, 'union_name' => $farmer->union_name, 'village' => $farmer->village,
         ]);
         CropCycle::create([
             'field_id' => $field->id, 'crop' => $crop, 'variety' => $variety,

@@ -21,7 +21,7 @@ class DisasterSummary
             ->when($onlyDistrict, fn ($q) => $q->where('district', $onlyDistrict));
 
         $rows = $base()
-            ->selectRaw("district, upazila, crop, status, COUNT(*) as reports, SUM(area_acres) as acres, SUM(loss_kg) as claimed_kg, SUM(loss_bdt) as claimed_bdt, SUM(COALESCE(verified_loss_kg, 0)) as verified_kg, SUM(COALESCE(verified_loss_bdt, 0)) as verified_bdt")
+            ->selectRaw('district, upazila, crop, status, COUNT(*) as reports, SUM(area_acres) as acres, SUM(loss_kg) as claimed_kg, SUM(loss_bdt) as claimed_bdt, SUM(COALESCE(verified_loss_kg, 0)) as verified_kg, SUM(COALESCE(verified_loss_bdt, 0)) as verified_bdt')
             ->groupBy('district', 'upazila', 'crop', 'status')
             ->get();
 

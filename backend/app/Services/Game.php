@@ -8,6 +8,7 @@ use App\Models\Scan;
 use App\Models\User;
 use App\Models\XpEvent;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\DB;
 
 class Game
 {
@@ -19,8 +20,12 @@ class Game
     public function award(User $user, string $reason, string|int $ref): void
     {
         try {
-            XpEvent::create(['user_id' => $user->id, 'reason' => $reason, 'ref' => (string) $ref, 'points' => self::POINTS[$reason]]);
-            $user->increment('xp', self::POINTS[$reason]);
+            // Its own (nested) transaction: on Postgres a duplicate inside a caller's transaction
+            // would otherwise abort that whole transaction, not just this insert.
+            DB::transaction(function () use ($user, $reason, $ref) {
+                XpEvent::create(['user_id' => $user->id, 'reason' => $reason, 'ref' => (string) $ref, 'points' => self::POINTS[$reason]]);
+                $user->increment('xp', self::POINTS[$reason]);
+            });
         } catch (UniqueConstraintViolationException) {
             // Already awarded.
         }

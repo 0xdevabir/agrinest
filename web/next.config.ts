@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
     const api = process.env.API_PROXY_TARGET || 'http://127.0.0.1:8000'
     return [
       { source: '/api/:path*', destination: `${api}/api/:path*` },
-      { source: '/storage/:path*', destination: `${api}/storage/:path*` },
     ]
   },
   // The service worker must never be served stale, or a fixed bug lives on in every phone.

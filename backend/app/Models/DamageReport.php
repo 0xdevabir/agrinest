@@ -69,7 +69,7 @@ class DamageReport extends Model
         return match ($user->role) {
             'farmer' => $query->where('farmer_id', $user->id),
             'agent' => $query->where(fn ($q) => $q->where('submitted_by', $user->id)->orWhereIn('farmer_id', User::where('agent_id', $user->id)->select('id'))),
-            'officer' => $query->where('district', $user->district),
+            'officer' => $query->whereIn('field_id', Field::query()->visibleTo($user)->select('id')),
             default => $query->whereRaw('1 = 0'),
         };
     }
@@ -79,10 +79,10 @@ class DamageReport extends Model
         return self::query()->visibleTo($user)->whereKey($this->id)->exists();
     }
 
-    /** Only an officer of the report's own district verifies it. */
+    /** Only an officer whose area (district, upazila or union) holds the land verifies it. */
     public function isVerifiableBy(User $user): bool
     {
-        return $user->isRole('officer') && $user->district !== null && $user->district === $this->district;
+        return $user->isRole('officer') && $this->field !== null && $this->field->isVisibleTo($user);
     }
 
     public function isVerified(): bool

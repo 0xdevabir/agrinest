@@ -149,7 +149,7 @@ class DisasterController extends Controller
         $scope = $this->scope($user, $disaster);
         $data = $summary->build($disaster, $scope);
         $detail = $request->boolean('detail') && $user->isRole('officer');
-        $reports = $detail ? $this->beneficiaries($disaster, $user->district, false) : collect();
+        $reports = $detail ? $this->beneficiaries($disaster, $user, false) : collect();
 
         $rows = [['level', 'district', 'upazila', 'crop', 'farmers', 'reports', 'pending', 'verified', 'rejected', 'hectares', 'verified_hectares', 'claimed_loss_kg', 'claimed_loss_bdt', 'verified_loss_kg', 'verified_loss_tonnes', 'verified_loss_bdt']];
         $line = fn (string $level, ?string $d, ?string $u, ?string $c, array $x) => [
@@ -204,7 +204,7 @@ class DisasterController extends Controller
         $user = $request->user();
         $scope = $this->scope($user, $disaster);
         $data = $summary->build($disaster, $scope);
-        $beneficiaries = $user->isRole('officer') ? $this->beneficiaries($disaster, $user->district, true) : collect();
+        $beneficiaries = $user->isRole('officer') ? $this->beneficiaries($disaster, $user, true) : collect();
 
         $sha = hash('sha256', json_encode([$data, $beneficiaries->pluck('id')], JSON_UNESCAPED_UNICODE));
         $entry = $audit->record('disaster.exported', $disaster, ['after' => ['format' => 'html', 'scope' => $scope ?? 'national', 'content_sha256' => $sha]]);
@@ -240,9 +240,10 @@ class DisasterController extends Controller
         return $user->district;
     }
 
-    private function beneficiaries(DisasterEvent $event, ?string $district, bool $verifiedOnly): Collection
+    /** Named farmers (with phones) only from the officer's own area: a union officer gets their union. */
+    private function beneficiaries(DisasterEvent $event, User $officer, bool $verifiedOnly): Collection
     {
-        return DamageReport::query()->where('disaster_event_id', $event->id)->where('district', $district)
+        return DamageReport::query()->where('disaster_event_id', $event->id)->visibleTo($officer)
             ->when($verifiedOnly, fn ($q) => $q->whereIn('status', DamageReport::VERIFIED))
             ->with(['farmer:id,name,phone', 'field:id,name,village'])
             ->orderBy('upazila')->orderBy('id')->get();

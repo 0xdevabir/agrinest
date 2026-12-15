@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "Class ids are the labels the API stores in scans.ai.label. They match backend/config/agri.php diseases and, where one exists, backend/config/outbreak.php diseases.",
+  "classes": [
+    {"id": "healthy", "en": "Looks healthy", "bn": "ফসল সুস্থ মনে হচ্ছে", "severity": "none",
+     "sources": {"agml_bd": ["Healthy"], "folder": ["healthy", "healthy rice leaf", "healthy_leaf"]}},
+    {"id": "rice_blast", "en": "Rice blast", "bn": "ধানের ব্লাস্ট রোগ", "severity": "high",
+     "sources": {"agml_bd": ["Rice Blast"], "folder": ["blast", "rice blast", "leaf blast", "rice_blast"]}},
+    {"id": "leaf_scald", "en": "Leaf scald", "bn": "পাতা ঝলসানো (লিফ স্ক্যাল্ড) রোগ", "severity": "medium",
+     "sources": {"agml_bd": ["Leaf scald", "Leaf Scald"], "folder": ["leaf scald", "leaf_scald"]}},
+    {"id": "tungro", "en": "Rice tungro", "bn": "ধানের টুংরো রোগ", "severity": "high",
+     "sources": {"agml_bd": ["Rice Tungro"], "folder": ["tungro", "tungro virus", "rice tungro"]}},
+    {"id": "rice_stripe", "en": "Rice stripe virus", "bn": "ধানের স্ট্রাইপ ভাইরাস রোগ", "severity": "medium",
+     "sources": {"agml_bd": ["Rice Stripes"], "folder": ["stripe", "rice stripes", "rice_stripe"]}},
+    {"id": "leaffolder", "en": "Rice leaffolder damage", "bn": "পাতা মোড়ানো পোকার আক্রমণ", "severity": "medium",
+     "sources": {"agml_bd": ["Rice Leaffolder"], "folder": ["leaffolder", "leaf folder", "rice leaffolder"]}},
+    {"id": "insect_damage", "en": "Insect damage", "bn": "পোকার আক্রমণ", "severity": "medium",
+     "sources": {"agml_bd": ["Insect"], "folder": ["insect", "pest", "insect damage"]}}
+  ],
+  "ignored_source_labels": {"agml_bd": ["Rice"]}
+}

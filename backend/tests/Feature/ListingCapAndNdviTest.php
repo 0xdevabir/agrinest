@@ -49,9 +49,10 @@ class ListingCapAndNdviTest extends TestCase
 
         // Leaving field_id out does not skip the cap: it checks the farmer's total for the crop.
         $this->postJson('/api/listings', ['crop' => 'rice', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertUnprocessable();
-        // A crop the farmer has no cycle for has no basis for a cap (stored produce).
-        $this->postJson('/api/listings', ['crop' => 'potato', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertCreated();
-        $this->postJson('/api/listings', ['field_id' => $field->id, 'crop' => 'potato', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertCreated();
+        // A crop the land never grew is capped by what its area could yield in one season.
+        $this->postJson('/api/listings', ['crop' => 'potato', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertUnprocessable();
+        $this->postJson('/api/listings', ['field_id' => $field->id, 'crop' => 'potato', 'quantity_kg' => 100000, 'price_per_kg' => 30])->assertUnprocessable();
+        $this->postJson('/api/listings', ['crop' => 'potato', 'quantity_kg' => 2000, 'price_per_kg' => 30])->assertCreated();
 
         config(['agri.listing_cap.enabled' => false]);
         $this->postJson('/api/listings', ['field_id' => $field->id, 'crop' => 'rice', 'quantity_kg' => ceil($cap) * 5, 'price_per_kg' => 30])->assertCreated();

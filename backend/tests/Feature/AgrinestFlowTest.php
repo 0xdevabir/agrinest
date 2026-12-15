@@ -9,6 +9,7 @@ use App\Models\Scan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
@@ -24,6 +25,7 @@ class AgrinestFlowTest extends TestCase
     {
         parent::setUp();
         Storage::fake('public');
+        Storage::fake('local');
         Http::fake([
             '*/v1/weather/forecast*' => Http::response(['data' => [
                 'place' => 'Mymensingh',
@@ -307,7 +309,7 @@ class AgrinestFlowTest extends TestCase
         Sanctum::actingAs($this->user('farmer'));
         Http::fake(['*/v1/maps/atlas/labels/*' => Http::response('tile', 200, ['Content-Type' => 'image/png'])]);
         // Tiles live in the file cache, which outlasts a test run.
-        \Illuminate\Support\Facades\Cache::store('file')->forget('atlas:tile:labels:en:15:1:1');
+        Cache::store('file')->forget('atlas:tile:labels:en:15:1:1');
 
         $this->get('/api/map/tiles/labels/15/1/1?lang=en')->assertOk();
 

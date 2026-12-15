@@ -43,10 +43,11 @@ class Agronomy
     public function applyScan(Field $field, Scan $scan): void
     {
         $status = $scan->verdict ?? (self::SEVERITY_TO_STATUS[$scan->ai['severity'] ?? 'low'] ?? 'watch');
+        $last = $field->last_scan_at && $field->last_scan_at->gt($scan->created_at) ? $field->last_scan_at : $scan->created_at;
         $field->forceFill([
             'health_status' => $status,
             'health_score' => self::STATUS_SCORE[$status],
-            'last_scan_at' => $scan->created_at,
+            'last_scan_at' => $last,
         ])->save();
     }
 

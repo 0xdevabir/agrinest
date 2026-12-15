@@ -81,19 +81,23 @@ class DashboardController extends Controller
         $counts = $base()->toBase()->selectRaw(
             "COUNT(*) as lands, COUNT(DISTINCT farmer_id) as farmers,
              SUM(CASE WHEN health_status IN ('urgent', 'treat') THEN 1 ELSE 0 END) as urgent,
-             SUM(CASE WHEN weather_risk = 'high' THEN 1 ELSE 0 END) as weather_risk"
+             SUM(CASE WHEN weather_risk = 'high' THEN 1 ELSE 0 END) as weather_risk,
+             SUM(CASE WHEN upazila IS NULL OR union_name IS NULL THEN 1 ELSE 0 END) as unplaced"
         )->first();
 
         return response()->json([
             'district' => $user->district,
+            'area' => $user->officerAreaLabel(),
             'fields' => $fields->map(fn ($f) => $this->present->field($f))->values(),
             'meta' => $meta,
             'stats' => [
                 'lands' => (int) $counts->lands,
                 'farmers' => (int) $counts->farmers,
-                'pending' => Scan::where('status', 'pending')->whereHas('field', fn ($q) => $q->where('district', $user->district))->count(),
+                'pending' => Scan::where('status', 'pending')->whereHas('field', fn ($q) => $q->visibleTo($user))->count(),
                 'urgent' => (int) $counts->urgent,
                 'weather_risk' => (int) $counts->weather_risk,
+                // Land missing an upazila or union: only the district officer sees it.
+                'unplaced' => (int) $counts->unplaced,
                 'reviewed_today' => Scan::where('reviewed_by', $user->id)->whereDate('reviewed_at', today())->count(),
                 'reviewed_week' => Scan::where('reviewed_by', $user->id)->where('reviewed_at', '>=', now()->subWeek())->count(),
             ],
@@ -139,6 +143,7 @@ class DashboardController extends Controller
             'phone' => ['required', 'string', Phone::rule()],
             'village' => 'nullable|string|max:120',
             'upazila' => 'nullable|string|max:80',
+            'union_name' => 'nullable|string|max:80',
         ], ['phone.regex' => __('agrinest.phone.invalid')]);
 
         $existing = User::where('phone', $data['phone'])->first();
@@ -189,12 +194,15 @@ class DashboardController extends Controller
             'reference_price' => $c['price'],
         ])->values();
 
-        return response()->json(['crops' => $crops]);
+        // What an officer can diagnose when confirming or correcting a scan.
+        $diseases = collect(config('agri.diseases'))->map(fn ($d, $id) => ['id' => $id, 'en' => $d['en'], 'bn' => $d['bn']])->values();
+
+        return response()->json(['crops' => $crops, 'diseases' => $diseases]);
     }
 
     private function farmerOut(User $farmer): array
     {
-        return $farmer->only(['id', 'name', 'phone', 'village', 'district']);
+        return $farmer->only(['id', 'name', 'phone', 'village', 'union_name', 'upazila', 'district']);
     }
 
     private function pendingClaimsFor(User $farmer): array

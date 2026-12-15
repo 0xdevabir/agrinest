@@ -3,6 +3,7 @@
 namespace App\Services\Prices;
 
 use App\Models\MarketPrice;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Throwable;
@@ -70,11 +71,11 @@ class PriceInsights
             'latest' => ['price_per_kg' => $latest['price'], 'date' => $latest['date'], 'kind' => $latest['kind'], 'markets' => $latest['markets']],
             'trend' => ['d7_pct' => $d7, 'd30_pct' => $d30, 'mean30' => $mean30, 'slope_per_day' => $slope],
             'series' => $series->map(fn ($p) => ['date' => $p['date'], 'price_per_kg' => $p['price']])->values()->all(),
-            'last_updated' => $lastFetched ? \Illuminate\Support\Carbon::parse($lastFetched)->toIso8601String() : null,
+            'last_updated' => $lastFetched ? Carbon::parse($lastFetched)->toIso8601String() : null,
             'source' => $latest['sources'][0] ?? null,
             'sources' => $latest['sources'],
             // Cached: not from a live source, or the last live fetch is over a day old.
-            'cached' => ! $isLive || ! $lastFetched || \Illuminate\Support\Carbon::parse($lastFetched)->lt(now()->subHours(26)),
+            'cached' => ! $isLive || ! $lastFetched || Carbon::parse($lastFetched)->lt(now()->subHours(26)),
             'stale' => $stale,
             'hint' => $this->hint($latest['price'], $mean30, $slope, $series->count(), $stale),
         ];
@@ -149,16 +150,16 @@ class PriceInsights
             ->when($district, fn ($q) => $q->whereRaw('lower(district) = ?', [mb_strtolower($district)]))
             ->max('price_date');
 
-        return \Illuminate\Support\Carbon::parse($newest ?? today())->subDays($days - 1)->toDateString();
+        return Carbon::parse($newest ?? today())->subDays($days - 1)->toDateString();
     }
 
     private function changePct(Collection $series, int $days): ?float
     {
         $latest = $series->last();
-        $cutoff = \Illuminate\Support\Carbon::parse($latest['date'])->subDays($days)->toDateString();
+        $cutoff = Carbon::parse($latest['date'])->subDays($days)->toDateString();
         // The newest point at or before the cutoff; else the oldest we have, if it is far enough back.
         $past = $series->filter(fn ($p) => $p['date'] <= $cutoff)->last()
-            ?? ($series->count() > 1 && $series->first()['date'] <= \Illuminate\Support\Carbon::parse($latest['date'])->subDays(max(1, (int) floor($days / 2)))->toDateString() ? $series->first() : null);
+            ?? ($series->count() > 1 && $series->first()['date'] <= Carbon::parse($latest['date'])->subDays(max(1, (int) floor($days / 2)))->toDateString() ? $series->first() : null);
 
         return $past && $past['price'] > 0 ? round(($latest['price'] - $past['price']) / $past['price'] * 100, 1) : null;
     }

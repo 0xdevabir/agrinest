@@ -14,7 +14,7 @@ A map-first farming platform for Bangladesh. Farmers see their own land on satel
 
 ## Features
 
-- **Crop Guard**: photos get an instant first look, and every scan stays in the officer's review queue. The first look is only a hint.
+- **Crop Guard**: photos get a first look from our own rice-leaf model (`ml/`, macro-F1 0.756 on held-out Bangladeshi field photos), with Nova and a colour check as fallbacks. Every scan stays in the officer's review queue, and the officer's diagnosis becomes training data. The first look is only a hint.
 - **Climate Smart**: weather from Atlas for each land, with risk flags on the map.
 - **Precision Farm**: what to do today, based on crop stage, weather and the land's history.
 - **YieldMax**: expected yield and crop potential for each growth phase. It uses the land's past seasons as they build up.
@@ -48,7 +48,9 @@ The password for all of them is `password`. The login page also has one-tap demo
 |------|-------|
 | Farmer (Abir, 20 acres) | 01700000001 |
 | Agent | 01700000002 |
-| Officer | 01700000003 |
+| District officer (Mymensingh) | 01700000003 |
+| Upazila officer (Trishal) | 01700000024 |
+| Union officer / SAAO (Dhanikhola) | 01700000025 |
 | Government buyer | 01700000004 |
 | Farmer (Rahim) | 01700000005 |
 | Broker | 01700000006 |
@@ -58,8 +60,17 @@ Real government accounts are created on the server, never through sign-up:
 
 ```bash
 php artisan agrinest:provision admin 01XXXXXXXXX "Full Name" --organization="Ministry of Agriculture"
-php artisan agrinest:provision officer 01XXXXXXXXX "Full Name" --district=Rajshahi
+php artisan agrinest:provision officer 01XXXXXXXXX "Full Name" --district=Rajshahi                                   # district officer (DD)
+php artisan agrinest:provision officer 01XXXXXXXXX "Full Name" --district=Rajshahi --level=upazila --upazila=Paba     # UAO
+php artisan agrinest:provision officer 01XXXXXXXXX "Full Name" --district=Rajshahi --level=union --upazila=Paba --union=Harian   # SAAO
+php artisan agrinest:provision buyer 01XXXXXXXXX "Full Name" --district=Dhaka --organization="Directorate General of Food"
 ```
+
+Officers see only land in their area. A union officer (SAAO) sees one union, an upazila officer (UAO) their upazila, and a district officer the whole district. Farmers and agents enter the upazila and union, and can correct them on a field. The demo has all three officer levels. Land without an upazila or union is visible only to the district officer, whose dashboard counts it; `php artisan agrinest:fields:locate` fills the gaps from the farmer's profile, then from Atlas.
+
+Sign-up offers only broker and company buyers. Government buyers are created with the command above.
+
+Scan photos are private: they are stored without EXIF/GPS and served only through short-lived signed links. On upgrade, `php artisan agrinest:scans:privatize` (run by the container entrypoint) moves older photos off the public disk.
 
 ## Environment
 
@@ -68,7 +79,8 @@ php artisan agrinest:provision officer 01XXXXXXXXX "Full Name" --district=Rajsha
 | `APP_KEY` | Laravel encryption key (required) |
 | `DB_PASSWORD` | Postgres password (required) |
 | `ATLAS_API_KEY` | Map tiles, search, directions and weather. Used only on the server |
-| `NOVA_API_KEY` | AI scan feedback. Without a working key, scans use a colour check and are labelled as such |
+| `VISION_URL`, `VISION_TOKEN`, `VISION_CROPS` | Crop Guard model service (defaults to the `vision` container) and the crops it was trained on (`rice`). Without it, or for other crops, scans use Nova, then a colour check |
+| `NOVA_API_KEY` | AI second opinion when the model service is down. Without a working key, scans use a colour check and are labelled as such |
 | `SEED_DEMO` | Create demo accounts on first boot |
 | `WEB_PORT`, `API_PORT` | Host ports (defaults 5173, 8000) |
 
@@ -79,10 +91,11 @@ backend/                 Laravel 13 API (PHP 8.4, Sanctum, FrankenPHP)
   app/Services/          AtlasClient, NovaClient, CropGuard, Agronomy, WeatherSync, Game
   routes/api.php         All HTTP routes
   tests/Feature/         End-to-end API tests
+ml/                      Crop Guard model: data prep, training, ONNX service (see ml/README.md)
 web/                     Next.js 15 PWA with MapLibre
   src/app/(app)/         Map home, market, profile, farmers, reviews
   src/components/        FarmMap, MapStage, FieldSheet, role homes
-docker-compose.yml       db (Postgres 17), api, scheduler, web
+docker-compose.yml       vision, db (Postgres 17), api, queue, scheduler, web
 ```
 
 The browser never sees the Atlas key: map tiles load through `/api/map/tiles/...`, which requires sign-in.

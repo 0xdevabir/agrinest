@@ -1,0 +1,309 @@
+{
+  "name": "cropguard-v1",
+  "version": "v1",
+  "architecture": "mobilenet_v3_large (ImageNet-1k V2 weights, fine-tuned)",
+  "input": {
+    "size": 224,
+    "resize": 256,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "layout": "NCHW",
+    "color": "RGB"
+  },
+  "classes": [
+    {
+      "id": "healthy",
+      "en": "Looks healthy",
+      "bn": "ফসল সুস্থ মনে হচ্ছে",
+      "severity": "none"
+    },
+    {
+      "id": "insect_damage",
+      "en": "Insect damage",
+      "bn": "পোকার আক্রমণ",
+      "severity": "medium"
+    },
+    {
+      "id": "leaf_scald",
+      "en": "Leaf scald",
+      "bn": "পাতা ঝলসানো (লিফ স্ক্যাল্ড) রোগ",
+      "severity": "medium"
+    },
+    {
+      "id": "leaffolder",
+      "en": "Rice leaffolder damage",
+      "bn": "পাতা মোড়ানো পোকার আক্রমণ",
+      "severity": "medium"
+    },
+    {
+      "id": "rice_blast",
+      "en": "Rice blast",
+      "bn": "ধানের ব্লাস্ট রোগ",
+      "severity": "high"
+    },
+    {
+      "id": "rice_stripe",
+      "en": "Rice stripe virus",
+      "bn": "ধানের স্ট্রাইপ ভাইরাস রোগ",
+      "severity": "medium"
+    },
+    {
+      "id": "tungro",
+      "en": "Rice tungro",
+      "bn": "ধানের টুংরো রোগ",
+      "severity": "high"
+    }
+  ],
+  "temperature": 0.8762,
+  "unsure_threshold": 0.4431,
+  "metrics": {
+    "test_images": 403,
+    "macro_f1": 0.7562,
+    "accuracy": 0.794,
+    "top3_accuracy": 0.9578,
+    "ece_before_calibration": 0.1046,
+    "ece_after_calibration": 0.0638,
+    "unsure_threshold": 0.4431,
+    "coverage_at_threshold": 0.9156,
+    "accuracy_when_sure": 0.832,
+    "per_class": {
+      "healthy": {
+        "precision": 0.8218,
+        "recall": 0.9326,
+        "f1-score": 0.8737,
+        "support": 89.0
+      },
+      "insect_damage": {
+        "precision": 0.8889,
+        "recall": 0.7619,
+        "f1-score": 0.8205,
+        "support": 42.0
+      },
+      "leaf_scald": {
+        "precision": 0.7778,
+        "recall": 0.7903,
+        "f1-score": 0.784,
+        "support": 62.0
+      },
+      "leaffolder": {
+        "precision": 0.6757,
+        "recall": 0.6944,
+        "f1-score": 0.6849,
+        "support": 36.0
+      },
+      "rice_blast": {
+        "precision": 0.8866,
+        "recall": 0.86,
+        "f1-score": 0.8731,
+        "support": 100.0
+      },
+      "rice_stripe": {
+        "precision": 0.5938,
+        "recall": 0.4872,
+        "f1-score": 0.5352,
+        "support": 39.0
+      },
+      "tungro": {
+        "precision": 0.7027,
+        "recall": 0.7429,
+        "f1-score": 0.7222,
+        "support": 35.0
+      }
+    },
+    "onnx_max_abs_diff": 4.928559064865112e-06
+  },
+  "training": {
+    "epochs": 18,
+    "freeze_epochs": 2,
+    "batch": 32,
+    "lr": 0.001,
+    "seed": 42,
+    "best_val_macro_f1": 0.7123,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.7954,
+        "val_macro_f1": 0.3749,
+        "val_accuracy": 0.4521,
+        "seconds": 20.9
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.6398,
+        "val_macro_f1": 0.3947,
+        "val_accuracy": 0.4472,
+        "seconds": 6.3
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.4875,
+        "val_macro_f1": 0.5662,
+        "val_accuracy": 0.6093,
+        "seconds": 30.2
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.2787,
+        "val_macro_f1": 0.59,
+        "val_accuracy": 0.656,
+        "seconds": 23.2
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.1602,
+        "val_macro_f1": 0.5986,
+        "val_accuracy": 0.6609,
+        "seconds": 21.4
+      },
+      {
+        "epoch": 6,
+        "train_loss": 1.1368,
+        "val_macro_f1": 0.6621,
+        "val_accuracy": 0.6855,
+        "seconds": 21.7
+      },
+      {
+        "epoch": 7,
+        "train_loss": 1.0999,
+        "val_macro_f1": 0.6725,
+        "val_accuracy": 0.7174,
+        "seconds": 24.1
+      },
+      {
+        "epoch": 8,
+        "train_loss": 1.0239,
+        "val_macro_f1": 0.6931,
+        "val_accuracy": 0.7297,
+        "seconds": 31.5
+      },
+      {
+        "epoch": 9,
+        "train_loss": 1.0246,
+        "val_macro_f1": 0.7089,
+        "val_accuracy": 0.7346,
+        "seconds": 29.4
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.9845,
+        "val_macro_f1": 0.6573,
+        "val_accuracy": 0.683,
+        "seconds": 25.9
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.985,
+        "val_macro_f1": 0.674,
+        "val_accuracy": 0.7101,
+        "seconds": 129.8
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.9417,
+        "val_macro_f1": 0.6944,
+        "val_accuracy": 0.7297,
+        "seconds": 29.8
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.9078,
+        "val_macro_f1": 0.7123,
+        "val_accuracy": 0.742,
+        "seconds": 50.2
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.8808,
+        "val_macro_f1": 0.6844,
+        "val_accuracy": 0.7174,
+        "seconds": 33.9
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.8542,
+        "val_macro_f1": 0.6874,
+        "val_accuracy": 0.7224,
+        "seconds": 29.5
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.843,
+        "val_macro_f1": 0.6988,
+        "val_accuracy": 0.7346,
+        "seconds": 24.3
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.8271,
+        "val_macro_f1": 0.6965,
+        "val_accuracy": 0.7346,
+        "seconds": 23.6
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.8319,
+        "val_macro_f1": 0.6975,
+        "val_accuracy": 0.7371,
+        "seconds": 24.4
+      }
+    ],
+    "device": "mps",
+    "data": {
+      "seed": 42,
+      "classes": [
+        "healthy",
+        "rice_blast",
+        "leaf_scald",
+        "tungro",
+        "rice_stripe",
+        "leaffolder",
+        "insect_damage"
+      ],
+      "splits": {
+        "train": {
+          "healthy": 418,
+          "insect_damage": 196,
+          "leaf_scald": 294,
+          "leaffolder": 173,
+          "rice_blast": 472,
+          "rice_stripe": 186,
+          "tungro": 168
+        },
+        "val": {
+          "healthy": 89,
+          "insect_damage": 42,
+          "leaf_scald": 63,
+          "leaffolder": 37,
+          "rice_blast": 101,
+          "rice_stripe": 40,
+          "tungro": 35
+        },
+        "test": {
+          "healthy": 89,
+          "insect_damage": 42,
+          "leaf_scald": 62,
+          "leaffolder": 36,
+          "rice_blast": 100,
+          "rice_stripe": 39,
+          "tungro": 35
+        }
+      },
+      "sources": {
+        "agml_bd": 2717
+      },
+      "near_duplicates_kept_together": 325,
+      "skipped": {
+        "exact duplicate": 36
+      }
+    }
+  },
+  "trained_at": "2026-12-15T22:34:13+0600"
+}

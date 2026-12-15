@@ -108,7 +108,9 @@ class OutbreakDetector
         $cfg = config('outbreak.cluster');
         $scans = Scan::query()
             ->where('created_at', '>=', $since)
-            ->whereIn('ai->label', $disease['labels'])
+            // The officer's diagnosis wins; the AI label counts only where the officer gave none.
+            ->where(fn ($q) => $q->whereIn('officer_label', $disease['labels'])
+                ->orWhere(fn ($q) => $q->whereNull('officer_label')->whereIn('ai->label', $disease['labels'])))
             ->where(fn ($q) => $q
                 ->where(fn ($q) => $q->where('status', 'reviewed')->whereIn('verdict', ['watch', 'treat', 'urgent']))
                 ->orWhereIn('status', ['pending', 'needs_officer']))

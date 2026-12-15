@@ -35,7 +35,7 @@ class Consent extends Model
 
     public function auditDistrict(): ?string
     {
-        return $this->user?->district;
+        return $this->auditRelated($this, 'user')?->district;
     }
 
     /** Whether the user currently allows this purpose. */

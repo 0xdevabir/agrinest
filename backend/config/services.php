@@ -23,6 +23,16 @@ return [
         'key' => env('ATLAS_API_KEY'),
     ],
 
+    // Crop Guard's own classifier (ml/serve). Empty URL = not deployed: scans use Nova, then the colour check.
+    'vision' => [
+        'url' => env('VISION_URL'),
+        'token' => env('VISION_TOKEN'),
+        // Two tries at this timeout plus Nova's 45 s must stay under AnalyzeScan's 85 s.
+        'timeout' => (int) env('VISION_TIMEOUT', 15),
+        // Crops the deployed model was trained on; other crops go straight to Nova.
+        'crops' => array_filter(explode(',', (string) env('VISION_CROPS', 'rice'))),
+    ],
+
     'nova' => [
         'url' => env('NOVA_URL', 'https://nova.zohirrayhan.me/v1'),
         'key' => env('NOVA_API_KEY'),

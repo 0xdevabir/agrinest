@@ -9,6 +9,7 @@ use App\Models\Field;
 use App\Models\Listing;
 use App\Models\Offer;
 use App\Models\User;
+use App\Services\Audit;
 use App\Services\Game;
 use App\Support\DemoAccounts;
 use App\Support\Districts;
@@ -95,7 +96,7 @@ class PlatformSecurityTest extends TestCase
     {
         $old = User::create(['name' => 'Old demo', 'phone' => '01700000001', 'password' => 'password', 'role' => 'farmer', 'district' => 'Mymensingh']);
 
-        $this->assertSame(1, DemoAccounts::secure(app(\App\Services\Audit::class)));
+        $this->assertSame(1, DemoAccounts::secure(app(Audit::class)));
         $this->assertFalse(Hash::check('password', $old->fresh()->password));
         $this->assertSame(1, AuditLog::where('action', 'user.demo_secured')->count());
     }
