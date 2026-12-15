@@ -8,6 +8,18 @@ return [
         'demo_missing' => 'There is no demo account for this role.',
         'expired' => 'Your session has ended. Please sign in again.',
         'government_provisioned' => 'Government buyer accounts are created by the ministry. Choose broker or company.',
+        'otp_sent' => 'If this number has an account, a 6-digit code is on its way by SMS.',
+        'otp_invalid' => 'The code is wrong or has expired. Ask for a new one.',
+        'otp_wait' => 'A code was sent just now. Try again in :minutes minutes.',
+        'password_reset' => 'Password changed. You are signed in.',
+    ],
+    'broadcast' => [
+        'daily_limit' => 'You can send :n advisories a day. Try again tomorrow.',
+        'nobody' => 'No farmers match these choices.',
+    ],
+    'incentive' => [
+        'bad_range' => 'The largest land size must be at least the smallest.',
+        'not_approved' => 'Approve this farmer before handing over.',
     ],
     'phone' => [
         'invalid' => 'Enter an 11-digit Bangladeshi mobile number, like 017XXXXXXXX.',

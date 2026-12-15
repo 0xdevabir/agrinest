@@ -16,6 +16,10 @@ export const MORE_LINKS: MoreLink[] = [
   { href: '/prices', icon: 'price', bn: 'বাজারদর', en: 'Market prices', roles: ['farmer', 'agent', 'officer', 'buyer', 'admin'] },
   { href: '/privacy', icon: 'lock', bn: 'গোপনীয়তা ও সম্মতি', en: 'Privacy & consent' },
   { href: '/passport', icon: 'badge', bn: 'কৃষি পাসপোর্ট', en: 'Krishi Passport', roles: ['farmer'] },
+  { href: '/ledger', icon: 'price', bn: 'খরচ-আয়ের খাতা', en: 'Farm diary', roles: ['farmer'] },
+  { href: '/incentives', icon: 'badge', bn: 'প্রণোদনা', en: 'Incentives', roles: ['farmer', 'officer', 'admin'] },
+  { href: '/broadcast', icon: 'bell', bn: 'পরামর্শ পাঠান', en: 'Send advisory', roles: ['officer'] },
+  { href: '/fertilizer', icon: 'field', bn: 'সার হিসাব', en: 'Fertilizer calculator', roles: ['farmer', 'agent', 'officer'] },
   { href: '/outbreaks', icon: 'shield', bn: 'রোগ রাডার', en: 'Outbreak radar', roles: ['farmer', 'agent', 'officer', 'admin'] },
   { href: '/disaster', icon: 'shield', bn: 'দুর্যোগ সুরক্ষা', en: 'Disaster Shield', roles: ['officer', 'admin', 'agent'] },
   // Other workstreams: add your page on its own line here (assistant, outbreaks, disaster, passport…).

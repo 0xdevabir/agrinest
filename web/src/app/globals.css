@@ -498,3 +498,21 @@ a, button, .chip, .input { touch-action: manipulation; }
 .consent-row { align-items: flex-start; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* A text-only button, for small secondary actions such as "Forgot password?". */
+button.link {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: var(--sage);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+button.link:disabled { opacity: .5; cursor: default; }
+
+/* A2: a photo the browser thinks is blurry, dark or not a leaf. */
+.photo-picks li { position: relative; }
+.photo-flag { position: absolute; left: 4px; bottom: 4px; width: 20px; height: 20px; border-radius: 50%; background: #c27c0e; color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }

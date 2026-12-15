@@ -8,6 +8,7 @@ import { TabGlyph, type TabIcon } from '@/components/tab-icons'
 import { useApp, type Role } from '@/lib/app'
 import { moreLinksFor } from '@/lib/nav'
 import { HEALTH, type Health } from '@/lib/types'
+import { areaIn, weightIn } from '@/lib/units'
 
 export function Sheet({ title, subtitle, onClose, children, overMap }: { title: ReactNode; subtitle?: ReactNode; onClose: () => void; children: ReactNode; overMap?: boolean }) {
   const [drag, setDrag] = useState(0)
@@ -200,10 +201,16 @@ export function Empty({ icon, children }: { icon: ReactNode; children: ReactNode
   return <div className="empty"><b aria-hidden>{icon}</b>{children}</div>
 }
 
+/** A weight in kg, shown in the unit chosen in the profile (kg/tonnes or maund). */
 export function kg(value: number, num: (v: number | string) => string, t: (bn: string, en: string) => string) {
-  return value >= 1000
-    ? `${num(Math.round(value / 100) / 10)} ${t('টন', 't')}`
-    : `${num(Math.round(value))} ${t('কেজি', 'kg')}`
+  const w = weightIn(value)
+  return `${num(w.value)} ${t(w.bn, w.en)}`
+}
+
+/** An area in acres, shown in the unit chosen in the profile (acre, bigha or decimal). */
+export function area(acres: number, num: (v: number | string) => string, t: (bn: string, en: string) => string) {
+  const a = areaIn(acres)
+  return `${num(a.value)} ${t(a.bn, a.en)}`
 }
 
 export function dateLabel(iso: string, lang: string) {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\Audit;
 use App\Services\Game;
+use App\Services\Otp;
 use App\Support\Districts;
 use App\Support\Phone;
 use Illuminate\Http\JsonResponse;
@@ -81,6 +82,81 @@ class AuthController extends Controller
         $audit->record('auth.login', $user, context: ['actor' => $user]);
 
         return response()->json($this->session($user));
+    }
+
+    /** Codes per phone number in OTP_DECAY_SECONDS: enough for a retry, not for SMS flooding. */
+    private const OTP_PER_PHONE = 3;
+
+    private const OTP_DECAY_SECONDS = 900;
+
+    /**
+     * Sends a sign-in or reset code. The answer is the same whether or not the number has an
+     * account, so the endpoint cannot be used to find out who is registered.
+     */
+    public function requestOtp(Request $request, Otp $otp, Audit $audit): JsonResponse
+    {
+        $request->merge(['phone' => Phone::normalize($request->input('phone'))]);
+        $data = $request->validate(['phone' => ['required', 'string', Phone::rule()], 'purpose' => 'required|in:login,reset']);
+
+        $key = 'otp:phone:'.$data['phone'];
+        if (RateLimiter::tooManyAttempts($key, self::OTP_PER_PHONE)) {
+            $audit->record('auth.otp_throttled', context: ['actor' => null, 'label' => $data['phone']]);
+
+            throw ValidationException::withMessages([
+                'phone' => [__('agrinest.auth.otp_wait', ['minutes' => (int) ceil(RateLimiter::availableIn($key) / 60)])],
+            ])->status(429);
+        }
+        RateLimiter::hit($key, self::OTP_DECAY_SECONDS);
+
+        $user = User::where('phone', $data['phone'])->first();
+        $code = $user ? $otp->issue($user, $data['purpose']) : null;
+
+        $out = ['sent' => true, 'message' => __('agrinest.auth.otp_sent'), 'expires_in' => Otp::TTL_MINUTES * 60];
+        // Local demos have no real SMS gateway: show the code, but only when nothing is really sent.
+        if ($code && config('services.sms.driver') === 'log' && ! app()->isProduction()) {
+            $out['dev_code'] = $code;
+        }
+
+        return response()->json($out);
+    }
+
+    /** Signs in with a code instead of a password: farmers added by an agent have no password. */
+    public function verifyOtp(Request $request, Otp $otp, Audit $audit): JsonResponse
+    {
+        $request->merge(['phone' => Phone::normalize($request->input('phone'))]);
+        $data = $request->validate(['phone' => 'required|string|max:20', 'code' => 'required|digits:6']);
+
+        $user = $this->userWithCode($data['phone'], 'login', $data['code'], $otp, $audit);
+        $audit->record('auth.login', $user, ['method' => 'otp'], ['actor' => $user]);
+
+        return response()->json($this->session($user));
+    }
+
+    /** Sets a new password with a reset code, signs out every other device and signs in here. */
+    public function resetPassword(Request $request, Otp $otp, Audit $audit): JsonResponse
+    {
+        $request->merge(['phone' => Phone::normalize($request->input('phone'))]);
+        $data = $request->validate(['phone' => 'required|string|max:20', 'code' => 'required|digits:6', 'password' => 'required|string|min:8|max:100']);
+
+        $user = $this->userWithCode($data['phone'], 'reset', $data['code'], $otp, $audit);
+        $user->forceFill(['password' => $data['password']])->save(); // the 'hashed' cast hashes it
+        $user->tokens()->delete();
+        $audit->record('auth.password_reset', $user, context: ['actor' => $user]);
+
+        return response()->json($this->session($user) + ['message' => __('agrinest.auth.password_reset')]);
+    }
+
+    private function userWithCode(string $phone, string $purpose, string $code, Otp $otp, Audit $audit): User
+    {
+        $user = User::where('phone', $phone)->first();
+        if (! $user || ! $otp->check($user, $purpose, $code)) {
+            $audit->record('auth.otp_failed', context: ['actor' => null, 'label' => $phone, 'district' => $user?->district]);
+
+            throw ValidationException::withMessages(['code' => [__('agrinest.auth.otp_invalid')]]);
+        }
+        RateLimiter::clear('login:phone:'.$phone);
+
+        return $user;
     }
 
     /** Public: what the sign-in page may offer. */

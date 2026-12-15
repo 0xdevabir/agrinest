@@ -17,7 +17,8 @@ use Throwable;
  */
 class SmsNotifier
 {
-    public function notify(?User $user, string $template, array $params = []): ?SmsLog
+    /** `$logAs` names the message in the log when one template serves many sends (a broadcast). */
+    public function notify(?User $user, string $template, array $params = [], ?string $logAs = null): ?SmsLog
     {
         try {
             if (! $user || ! $user->phone) {
@@ -30,7 +31,7 @@ class SmsNotifier
             $log = SmsLog::create([
                 'user_id' => $user->id,
                 'phone_masked' => self::mask($user->phone),
-                'template' => $template,
+                'template' => $logAs ?? $template,
                 'body' => $body,
                 'status' => $consented ? 'queued' : 'skipped_no_consent',
                 'driver' => config('services.sms.driver'),

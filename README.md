@@ -6,9 +6,9 @@ A map-first farming platform for Bangladesh. Farmers see their own land on satel
 
 | Role | Home screen | Can do |
 |------|-------------|--------|
-| **Farmer** | Their land on the map | Mark land, record crops, send photos, follow guidance, sell |
+| **Farmer** | Their land on the map | Mark land, record crops, send photos, follow guidance, sell, keep a cost diary, see incentives |
 | **Agent** | Today's visits | Add farmers and land, take photos on their behalf |
-| **Officer** | Area map with filters | Open any land, review scans, send personal guidance |
+| **Officer** | Area map with filters | Open any land, review scans with a drafted reply, send personal guidance and area SMS advisories, run incentive distribution |
 | **National admin** | Nationwide totals | Monitor crops, sales, districts and officer performance (read-only, no individual farmer data) |
 | **Government / broker** | Market | Post what they want to buy, bid, negotiate |
 
@@ -19,6 +19,13 @@ A map-first farming platform for Bangladesh. Farmers see their own land on satel
 - **Precision Farm**: what to do today, based on crop stage, weather and the land's history.
 - **YieldMax**: expected yield and crop potential for each growth phase. It uses the land's past seasons as they build up.
 - **Farm Market**: farmer listings, buy posts, bids, counter-offers and accepted deals.
+- **Fertilizer calculator**: kg of urea, TSP, MoP, gypsum and zinc for a field's area, from the cited BRRI recommendation in `backend/config/fertilizer.php` (Boro rice only for now; other crops show no plan rather than a guess). Urea is split by days after transplanting.
+- **Farm diary**: costs and income per season, profit per bigha. Deals closed in the market count as verified income, and the totals go into the Krishi Passport.
+- **Officer Copilot**: when an officer opens a scan, a draft verdict and message is ready, built from the diagnosis, the land's recent scans and the weather. The officer edits or sends it. It never contains doses.
+- **Area advisories**: officers send one SMS to the farmers in their area, filtered by crop, union and risk; the app shows the count first. Five a day per officer, and farmers who refused SMS still get it in the app only.
+- **Incentive distribution**: a district officer opens a program (crop, area, land size limits, items). The eligible list comes from the land record, land added just before the program is flagged, the officer approves, and a handover counts only when the farmer reads out the code sent to their phone. The list exports to CSV.
+- **Local units**: area in acres, bigha or decimal, weight in kg or maund (profile setting).
+- **SMS sign-in**: farmers can sign in or reset their password with a 6-digit SMS code (5 minutes, 5 tries, hashed).
 - **Game layer**: XP and levels for scans and completed guidance. Crop markers show season progress as a ring and health as a colour.
 
 Crop stages, yields and prices are approximate reference values, not measured data. Chemical advice cites BRRI/DAE and tells the farmer to confirm with their local officer.
@@ -42,7 +49,7 @@ docker compose exec -T api php artisan migrate:fresh --seed --force
 
 ## Demo accounts
 
-The password for all of them is `password`. The login page also has one-tap demo buttons. Set `SEED_DEMO=false` and remove those buttons before any real deployment.
+Demo accounts get a random password on every seed, so nobody can sign in to them with a password. Use the one-tap demo buttons on the login page (only when `DEMO_LOGIN=true`), or sign in with an SMS code: with `SMS_DRIVER=log` outside production, the login page shows the code. Set `SEED_DEMO=false` and `DEMO_LOGIN=false` for any real deployment.
 
 | Role | Phone |
 |------|-------|
@@ -88,22 +95,28 @@ Scan photos are private: they are stored without EXIF/GPS and served only throug
 
 ```
 backend/                 Laravel 13 API (PHP 8.4, Sanctum, FrankenPHP)
-  app/Services/          AtlasClient, NovaClient, CropGuard, Agronomy, WeatherSync, Game
+  app/Services/          AtlasClient, NovaClient, CropGuard, Agronomy, WeatherSync, Game,
+                         Otp, Fertilizer, FarmLedger, ReviewCopilot, BroadcastAudience, IncentiveEligibility
+  config/fertilizer.php  Cited fertilizer recommendations (verify with an agronomist before adding crops)
   routes/api.php         All HTTP routes
   tests/Feature/         End-to-end API tests
 ml/                      Crop Guard model: data prep, training, ONNX service (see ml/README.md)
 web/                     Next.js 15 PWA with MapLibre
-  src/app/(app)/         Map home, market, profile, farmers, reviews
+  src/app/(app)/         Map home, market, profile, farmers, reviews, fertilizer, ledger, broadcast, incentives
   src/components/        FarmMap, MapStage, FieldSheet, role homes
 docker-compose.yml       vision, db (Postgres 17), api, queue, scheduler, web
 ```
 
 The browser never sees the Atlas key: map tiles load through `/api/map/tiles/...`, which requires sign-in.
 
-`apps/`, `libs/`, `hono-try/`, `supabase/` and the root npm workspaces are the earlier prototype. Nothing in the Docker stack uses them. `docs/` also describes that prototype's plan.
+The earlier prototype has been removed; its plan is kept in `docs/archive/`. `docs/DEMO_SCRIPT.md` is the 4-minute demo.
 
 ## Tests
 
 ```bash
-cd backend && php artisan test
+(cd backend && php artisan test)
+(cd web && npm test)                    # unit tests: units, photo quality, land geometry, API client
+(cd ml && python -m pytest -q tests)    # model service, see ml/README.md
 ```
+
+CI runs the backend tests on Postgres, plus `composer audit`, `npm audit` and `pip-audit`.

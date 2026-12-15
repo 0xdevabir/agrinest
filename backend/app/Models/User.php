@@ -38,6 +38,11 @@ class User extends Authenticatable
         return Attribute::set(fn ($v) => Area::union($v));
     }
 
+    public function smsLogs(): HasMany
+    {
+        return $this->hasMany(SmsLog::class);
+    }
+
     public function fields(): HasMany
     {
         return $this->hasMany(Field::class, 'farmer_id');

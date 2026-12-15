@@ -247,6 +247,8 @@ export type Passport = {
     median_response_days: number | null
   }
   market: { deals: number; volume_kg: number; total_taka: number; listings_sold: number }
+  /** F2 farm diary totals; absent when the farmer keeps no diary. */
+  ledger?: { cycles_recorded: number; cost_tk: number; income_tk: number; verified_income_tk: number; profit_tk: number } | null
   score: PassportScore
   disclaimer: Localized
 }
