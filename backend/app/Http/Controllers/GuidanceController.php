@@ -25,7 +25,7 @@ class GuidanceController extends Controller
     public function store(Request $request, Field $field): JsonResponse
     {
         $user = $request->user();
-        abort_unless($user->isRole('officer') && $field->district === $user->district, 403);
+        abort_unless($user->isRole('officer') && $field->isVisibleTo($user), 403);
 
         $data = $request->validate([
             'title' => 'required|string|max:120',

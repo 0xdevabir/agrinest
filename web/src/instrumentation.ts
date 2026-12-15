@@ -12,7 +12,8 @@ export async function register() {
     dsn,
     environment: process.env.SENTRY_ENVIRONMENT || process.env.NODE_ENV,
     tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE || 0),
-    sendDefaultPii: false,
+    // Bodies carry phone numbers and query strings carry photo signatures: collect none of it.
+    dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
   })
 }
 

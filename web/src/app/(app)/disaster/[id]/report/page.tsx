@@ -195,7 +195,7 @@ function ReportForm() {
                   <div className="ds-photos">
                     {photos.map((p, i) => (
                       <div key={p.id} className="ds-photo">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
+                        { }
                         <img src={p.url} alt={t(`ছবি ${num(i + 1)}`, `Photo ${i + 1}`)} />
                         <button type="button" aria-label={t(`ছবি ${num(i + 1)} সরান`, `Remove photo ${i + 1}`)} onClick={() => removePhoto(p)}>✕</button>
                       </div>

@@ -12,7 +12,9 @@ import { useApp, type Session } from '@/lib/app'
 const DEMO: { role: string; mark: MarkName; bn: string; en: string }[] = [
   { role: 'farmer', mark: 'farmer', bn: 'কৃষক', en: 'Farmer' },
   { role: 'agent', mark: 'agent', bn: 'এজেন্ট', en: 'Agent' },
-  { role: 'officer', mark: 'officer', bn: 'কর্মকর্তা', en: 'Officer' },
+  { role: 'officer', mark: 'officer', bn: 'জেলা কর্মকর্তা', en: 'District officer' },
+  { role: 'uao', mark: 'officer', bn: 'উপজেলা কর্মকর্তা', en: 'Upazila officer' },
+  { role: 'saao', mark: 'officer', bn: 'ইউনিয়ন (SAAO)', en: 'Union (SAAO)' },
   { role: 'buyer', mark: 'buyer', bn: 'ক্রেতা', en: 'Buyer' },
   { role: 'admin', mark: 'admin', bn: 'প্রশাসক', en: 'Admin' },
 ]
@@ -26,7 +28,7 @@ export default function LoginPage() {
   const router = useRouter()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [role, setRole] = useState<'farmer' | 'buyer'>('farmer')
-  const [form, setForm] = useState({ name: '', phone: '', password: '', district: '', village: '', organization: '', buyer_type: 'broker' })
+  const [form, setForm] = useState({ name: '', phone: '', password: '', district: '', upazila: '', union_name: '', village: '', organization: '', buyer_type: 'broker' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [step, setStep] = useState(1)
@@ -121,12 +123,18 @@ export default function LoginPage() {
             ) : (
               <input className="input" required aria-label={t('জেলা', 'District')} placeholder={t('জেলা', 'District')} value={form.district} onChange={set('district')} />
             )}
-            {role === 'farmer' && <input className="input" placeholder={t('গ্রাম', 'Village')} value={form.village} onChange={set('village')} />}
+            {role === 'farmer' && (
+              <>
+                {/* The upazila and union decide which UAO and SAAO look after the farmer's land. */}
+                <input className="input" aria-label={t('উপজেলা', 'Upazila')} placeholder={t('উপজেলা', 'Upazila')} maxLength={80} value={form.upazila} onChange={set('upazila')} />
+                <input className="input" aria-label={t('ইউনিয়ন', 'Union')} placeholder={t('ইউনিয়ন', 'Union')} maxLength={80} value={form.union_name} onChange={set('union_name')} />
+                <input className="input" placeholder={t('গ্রাম', 'Village')} value={form.village} onChange={set('village')} />
+              </>
+            )}
             {role === 'buyer' && (
               <>
                 <select className="input" aria-label={t('ক্রেতার ধরন', 'Buyer type')} value={form.buyer_type} onChange={set('buyer_type')}>
                   <option value="broker">{t('ব্যবসায়ী / ব্রোকার', 'Broker')}</option>
-                  <option value="government">{t('সরকারি সংস্থা', 'Government')}</option>
                   <option value="company">{t('কোম্পানি', 'Company')}</option>
                 </select>
                 <input className="input" placeholder={t('প্রতিষ্ঠানের নাম', 'Organization')} value={form.organization} onChange={set('organization')} />
@@ -143,7 +151,7 @@ export default function LoginPage() {
         {mode === 'login' && demos.length > 0 && (
           <div>
             <div className="sub small" style={{ textAlign: 'center', marginBottom: 8 }}>{t('ডেমো হিসেবে দেখুন', 'Try a demo account')}</div>
-            <div className="grid-2" style={{ gridTemplateColumns: `repeat(${demos.length}, 1fr)` }}>
+            <div className="grid-2" style={{ gridTemplateColumns: `repeat(${Math.min(demos.length, 4)}, 1fr)` }}>
               {demos.map((d) => (
                 <button type="button" key={d.role} aria-label={t(`ডেমো ${d.bn} হিসেবে প্রবেশ`, `Sign in as demo ${d.en}`)} className="btn soft small" style={{ flexDirection: 'column', gap: 0, padding: '8px 2px', minHeight: 62, fontSize: 12 }} disabled={busy} onClick={() => enter(`/auth/demo/${d.role}`, {})}>
                   <Mark name={d.mark} frame="demo" />{t(d.bn, d.en)}

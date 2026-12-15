@@ -1,10 +1,11 @@
 import { ApiError, api } from './api'
+import type { ApiBody } from './api'
 import type { Prediction, Scan, ScanAI, ScanStatus } from './types'
 
 const STATUSES: ScanStatus[] = ['analyzing', 'pending', 'needs_officer', 'reviewed', 'failed']
 const ANALYZING = new Set(['analyzing', 'analysing', 'queued', 'processing'])
 
-function predictionsOf(ai: any): Prediction[] {
+function predictionsOf(ai: ApiBody | null | undefined): Prediction[] {
   const list = ai?.predictions ?? ai?.top3 ?? ai?.top_k ?? ai?.candidates
   if (!Array.isArray(list)) return []
   return list
@@ -14,7 +15,7 @@ function predictionsOf(ai: any): Prediction[] {
     .slice(0, 3)
 }
 
-function aiOf(raw: any): ScanAI | null {
+function aiOf(raw: ApiBody | null | undefined): ScanAI | null {
   if (!raw || typeof raw !== 'object' || (!raw.label && !raw.name_en && !raw.name_bn)) return null
   return {
     label: String(raw.label ?? ''),
@@ -31,6 +32,8 @@ function aiOf(raw: any): ScanAI | null {
     chemical_note_bn: raw.chemical_note_bn ?? raw.chemical_note_en ?? '',
     predictions: predictionsOf(raw),
     model_version: raw.model_version ?? null,
+    unsure: raw.unsure === true,
+    quality_flags: Array.isArray(raw.quality_flags) ? raw.quality_flags : [],
   }
 }
 
@@ -38,7 +41,7 @@ function aiOf(raw: any): ScanAI | null {
  * Accepts both the old synchronous answer (`{ scan }` with the AI result, status pending)
  * and the async one (202 with `status: "analyzing"`), and fills in anything missing.
  */
-export function normalizeScan(body: any): Scan {
+export function normalizeScan(body: ApiBody | null | undefined): Scan {
   const raw = body?.scan ?? body ?? {}
   const ai = aiOf(raw.ai)
   if (ai && !ai.model_version && raw.model_version) ai.model_version = raw.model_version
@@ -49,7 +52,7 @@ export function normalizeScan(body: any): Scan {
     ...raw,
     status,
     ai,
-    photos: Array.isArray(raw.photos) ? raw.photos.map((p: any) => (typeof p === 'string' ? p : p?.url)).filter(Boolean) : [],
+    photos: Array.isArray(raw.photos) ? raw.photos.map((p: string | { url?: string } | null) => (typeof p === 'string' ? p : p?.url)).filter(Boolean) : [],
     created_at: raw.created_at ?? new Date().toISOString(),
   } as Scan
 }

@@ -50,7 +50,10 @@ export default function MarketPage() {
   const [offer, setOffer] = useState<Offer | null>(null)
 
   const view: Tab = wide && tab === 'offers' ? mainTab : tab
-  const items: Base[] = view === 'listings' ? data?.listings ?? [] : view === 'buy_posts' ? data?.buy_posts ?? [] : []
+  const items: Base[] = useMemo(
+    () => (view === 'listings' ? data?.listings ?? [] : view === 'buy_posts' ? data?.buy_posts ?? [] : []),
+    [view, data],
+  )
 
   const crops = useMemo(() => {
     const seen = new Map<string, Base & { count: number }>()

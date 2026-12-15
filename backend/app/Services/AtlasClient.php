@@ -65,7 +65,7 @@ class AtlasClient
     /** @return array{district: ?string, upazila: ?string, village: ?string, address: ?string} */
     public function locate(float $lat, float $lng): array
     {
-        $empty = ['district' => null, 'upazila' => null, 'village' => null, 'address' => null];
+        $empty = ['district' => null, 'upazila' => null, 'union' => null, 'village' => null, 'address' => null];
         try {
             $response = $this->http()->get('/v1/reverse-geocode', ['lat' => $lat, 'lng' => $lng]);
             $first = $response->successful() ? $response->json('data.0') : null;
@@ -86,6 +86,7 @@ class AtlasClient
         return [
             'district' => $byType['administrative_area_level_2'] ?? $byType['locality'] ?? null,
             'upazila' => $byType['administrative_area_level_3'] ?? $byType['sublocality'] ?? null,
+            'union' => $byType['administrative_area_level_4'] ?? null,
             'village' => $byType['neighborhood'] ?? $byType['sublocality_level_1'] ?? null,
             'address' => $first['formattedAddress'] ?? null,
         ];

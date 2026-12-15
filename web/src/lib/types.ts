@@ -28,6 +28,7 @@ export type Field = {
   area_acres: number
   district?: string | null
   upazila?: string | null
+  union_name?: string | null
   village?: string | null
   health_status: Health
   health_score: number | null
@@ -47,6 +48,8 @@ export type Scan = {
    */
   status: ScanStatus
   verdict?: Health | null
+  /** The officer's diagnosis (a disease id), when they confirmed or corrected the AI. */
+  officer_label?: string | null
   reviewer?: string | null
   submitted_by?: string | null
   created_at: string
@@ -78,6 +81,10 @@ export type ScanAI = {
   /** Top classes, best first; empty for the older heuristic answers. */
   predictions: Prediction[]
   model_version?: string | null
+  /** The model was not confident enough: the scan went straight to the officer. */
+  unsure?: boolean
+  /** Photo problems the model noticed: blurry, too_dark, too_bright, too_small, not_a_leaf. */
+  quality_flags?: string[]
 }
 
 export type Guidance = {

@@ -26,6 +26,7 @@ class Presenter
             'area_acres' => round($field->area_acres, 2),
             'district' => $field->district,
             'upazila' => $field->upazila,
+            'union_name' => $field->union_name,
             'village' => $field->village,
             'health_status' => $field->health_status,
             'health_score' => $field->health_score,
@@ -87,11 +88,13 @@ class Presenter
             'ai' => $scan->ai,
             'status' => $scan->status,
             'verdict' => $scan->verdict,
+            'officer_label' => $scan->officer_label,
             'reviewed_at' => $scan->reviewed_at?->toIso8601String(),
             'reviewer' => $scan->reviewer?->name,
             'submitted_by' => $scan->submitter?->name,
             'created_at' => $scan->created_at->toIso8601String(),
-            'photos' => $scan->photos->map(fn ($p) => '/storage/'.$p->path)->all(),
+            // Short-lived signed links: the photos are private and an <img> cannot send the token.
+            'photos' => $scan->photos->map(fn ($p) => app(ScanPhotos::class)->url($scan, $p))->all(),
         ];
     }
 

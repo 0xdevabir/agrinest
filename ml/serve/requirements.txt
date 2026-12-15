@@ -1,0 +1,8 @@
+# Exact versions the service tests run on (ml/tests). Check with: pip-audit -r serve/requirements.txt
+fastapi==0.168.1
+starlette==1.10.0
+uvicorn[standard]==0.57.0
+python-multipart==0.0.34
+onnxruntime==1.32.0
+numpy==2.5.5
+pillow==13.0.0

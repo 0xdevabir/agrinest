@@ -26,9 +26,13 @@ export function clearApiCache() {
 let locale: 'bn' | 'en' = 'bn'
 export function setApiLocale(l: 'bn' | 'en') { locale = l }
 
+/** A parsed JSON body whose shape the caller checks field by field. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped JSON from the server
+export type ApiBody = Record<string, any>
+
 export class ApiError extends Error {
   /** `data` is the parsed error body, for extra fields such as `max_quantity_kg`. */
-  constructor(message: string, public status: number, public data: any = null) { super(message) }
+  constructor(message: string, public status: number, public data: ApiBody | null = null) { super(message) }
   /** True when the request never reached the server: offline, dropped or timed out. */
   get network() { return this.status === 0 || this.status === 408 }
 }
@@ -61,7 +65,7 @@ function throttled(retryAfter: string | null) {
     : `অনেকবার চেষ্টা করা হয়েছে। ${String(minutes).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])} মিনিট পরে আবার চেষ্টা করুন।`
 }
 
-function errorFor(status: number, data: any, retryAfter: string | null = null): ApiError {
+function errorFor(status: number, data: ApiBody | null, retryAfter: string | null = null): ApiError {
   // Some answers carry their own English text next to Bangla field errors (the listing cap, consent).
   if (locale === 'en' && status < 500 && typeof data?.message_en === 'string' && data.message_en) return new ApiError(data.message_en, status, data)
   // Field errors come first: the login throttle, for one, explains itself under errors.phone.
@@ -93,7 +97,7 @@ function onUnauthorized(status: number, hadToken: boolean) {
 type Opts = { method?: string; body?: unknown; form?: FormData; headers?: Record<string, string>; timeoutMs?: number }
 
 /** Like `api`, but also says when the answer came from the offline cache. */
-export async function apiRequest<T = any>(path: string, opts: Opts = {}): Promise<{ data: T; cachedAt: string | null; status: number }> {
+export async function apiRequest<T = unknown>(path: string, opts: Opts = {}): Promise<{ data: T; cachedAt: string | null; status: number }> {
   const token = getToken()
   const headers: Record<string, string> = { Accept: 'application/json', ...opts.headers }
   if (token) headers.Authorization = `Bearer ${token}`
@@ -122,7 +126,7 @@ export async function apiRequest<T = any>(path: string, opts: Opts = {}): Promis
   return { data: data as T, cachedAt: res.headers.get(CACHED_AT), status: res.status }
 }
 
-export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
+export async function api<T = unknown>(path: string, opts: Opts = {}): Promise<T> {
   return (await apiRequest<T>(path, opts)).data
 }
 
@@ -130,7 +134,7 @@ export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
  * POSTs a form with upload progress (fetch cannot report it). The same `idempotencyKey`
  * must be sent on every retry of one attempt, so the server never stores it twice.
  */
-export function upload<T = any>(path: string, form: FormData, opts: { idempotencyKey?: string; onProgress?: (sent: number, total: number) => void; signal?: AbortSignal } = {}): Promise<{ data: T; status: number }> {
+export function upload<T = unknown>(path: string, form: FormData, opts: { idempotencyKey?: string; onProgress?: (sent: number, total: number) => void; signal?: AbortSignal } = {}): Promise<{ data: T; status: number }> {
   return new Promise((resolve, reject) => {
     const token = getToken()
     const xhr = new XMLHttpRequest()
@@ -143,7 +147,7 @@ export function upload<T = any>(path: string, form: FormData, opts: { idempotenc
     xhr.timeout = 180_000
     xhr.upload.onprogress = (e) => { if (e.lengthComputable) opts.onProgress?.(e.loaded, e.total) }
     xhr.onload = () => {
-      let data: any = null
+      let data: ApiBody | null = null
       try { data = JSON.parse(xhr.responseText) } catch { /* not JSON */ }
       onUnauthorized(xhr.status, !!token)
       if (xhr.status >= 200 && xhr.status < 300) resolve({ data: data as T, status: xhr.status })

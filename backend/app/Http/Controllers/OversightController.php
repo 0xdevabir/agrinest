@@ -108,7 +108,9 @@ class OversightController extends Controller
             });
 
         User::where('role', 'farmer')->selectRaw('district, COUNT(*) as n')->groupBy('district')->get()
-            ->each(function ($row) use (&$districts, $district) { $districts[$district($row->district)]['farmers'] = (int) $row->n; });
+            ->each(function ($row) use (&$districts, $district) {
+                $districts[$district($row->district)]['farmers'] = (int) $row->n;
+            });
 
         // Backlog belongs to a district, and every officer posted there shares it.
         $cutoff = now()->subDays(self::OVERDUE_DAYS);

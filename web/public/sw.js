@@ -7,7 +7,7 @@
  *  - Map tiles: cache-first, capped by entry count.
  *  - Offline scan queue: Background Sync (tag "scan-queue"); see src/lib/scanQueue.ts.
  *
- * Nothing private is cached beyond the API allowlist: scan photos (/storage) and
+ * Nothing private is cached beyond the API allowlist: scan photos (short-lived signed links with a query string) and
  * POST/PATCH/DELETE always go to the network. The page clears the API cache on sign-in/out.
  */
 const VERSION = 'v1'
@@ -182,7 +182,6 @@ self.addEventListener('fetch', (event) => {
     if (API_CACHEABLE.some((re) => re.test(path)) && !url.search) event.respondWith(apiNetworkFirst(event))
     return
   }
-  if (path.startsWith('/storage/')) return // private scan photos are never cached
   if (request.mode === 'navigate') return event.respondWith(navigate(event))
   if (request.headers.get('RSC')) return // client-side route payloads; a failure falls back to a full page load
   if (path.startsWith('/_next/static/')) return event.respondWith(cacheFirst(event, STATIC))

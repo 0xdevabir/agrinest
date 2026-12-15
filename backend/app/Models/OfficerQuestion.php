@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -28,6 +29,24 @@ class OfficerQuestion extends Model
     public function officer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'answered_by');
+    }
+
+    /**
+     * Questions in an officer's area. District officers see their district. Upazila and union
+     * officers see questions about land in their area, or, with no land named, from farmers
+     * whose profile lies in their area.
+     */
+    public function scopeForOfficer(Builder $query, User $user): Builder
+    {
+        $query->where('district', $user->district ?? '');
+        if ($user->officerLevel() === 'district') {
+            return $query;
+        }
+
+        return $query->where(fn ($q) => $q
+            ->whereIn('field_id', Field::query()->visibleTo($user)->select('id'))
+            ->orWhere(fn ($w) => $w->whereNull('field_id')
+                ->whereIn('farmer_id', $user->applyOfficerArea(User::query()->where('role', 'farmer'))->select('id'))));
     }
 
     public function message(): BelongsTo

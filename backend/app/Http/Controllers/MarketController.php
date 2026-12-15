@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\BuyPost;
 use App\Models\Listing;
 use App\Models\Offer;
+use App\Models\User;
 use App\Services\Game;
+use App\Services\ListingCap;
 use App\Services\Presenter;
 use App\Support\Districts;
 use Closure;
@@ -65,8 +67,13 @@ class MarketController extends Controller
             'field_id' => ['nullable', 'integer', Rule::exists('fields', 'id')->where('farmer_id', $user->id)],
             'note' => 'nullable|string|max:500',
         ]);
-        app(\App\Services\ListingCap::class)->assert($data['field_id'] ?? null, $data['crop'], (float) $data['quantity_kg'], $user->id);
-        $listing = Listing::create($data + ['farmer_id' => $user->id, 'district' => $user->district]);
+        // The farmer's row is the lock: two listings sent at once cannot both pass the cap.
+        $listing = DB::transaction(function () use ($data, $user) {
+            User::whereKey($user->id)->lockForUpdate()->first();
+            app(ListingCap::class)->assert($data['field_id'] ?? null, $data['crop'], (float) $data['quantity_kg'], $user->id);
+
+            return Listing::create($data + ['farmer_id' => $user->id, 'district' => $user->district]);
+        });
 
         return response()->json(['listing' => $this->listing($listing->load('farmer', 'field'), $user->id)], 201);
     }
@@ -145,7 +152,13 @@ class MarketController extends Controller
         $data = $this->validateTerms($request, $post->quantity_kg);
 
         return $this->openOffer(
-            fn () => BuyPost::lockForUpdate()->findOrFail($post->id),
+            function () use ($post, $user, $data) {
+                // Same cap as a listing without a field: a farmer cannot promise more than their land grows.
+                User::whereKey($user->id)->lockForUpdate()->first();
+                app(ListingCap::class)->assert(null, $post->crop, (float) $data['quantity_kg'], $user->id);
+
+                return BuyPost::lockForUpdate()->findOrFail($post->id);
+            },
             fn (BuyPost $p) => $p->offers()->where('farmer_id', $user->id),
             fn (BuyPost $p) => ['buy_post_id' => $p->id, 'buyer_id' => $p->buyer_id, 'farmer_id' => $user->id, 'turn_user_id' => $p->buyer_id],
             $data, $user->id, 'post_closed', 'duplicate_offer',

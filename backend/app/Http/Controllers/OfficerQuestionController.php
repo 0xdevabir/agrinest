@@ -24,7 +24,7 @@ class OfficerQuestionController extends Controller
         abort_unless($user->isRole('officer'), 403, __('assistant.officers_only'));
         $status = $request->query('status');
 
-        $questions = OfficerQuestion::where('district', $user->district)
+        $questions = OfficerQuestion::query()->forOfficer($user)
             ->when(in_array($status, ['open', 'answered'], true), fn ($q) => $q->where('status', $status))
             ->with(['farmer:id,name,upazila', 'field:id,name', 'officer:id,name', 'message:id,citations,confidence,safety_flags,mode,context'])
             ->orderByRaw("CASE WHEN status = 'open' THEN 0 ELSE 1 END")->latest('id')
@@ -32,7 +32,7 @@ class OfficerQuestionController extends Controller
 
         return response()->json([
             'questions' => $questions->map(fn (OfficerQuestion $q) => $this->present($q)),
-            'open' => OfficerQuestion::where('district', $user->district)->where('status', 'open')->count(),
+            'open' => OfficerQuestion::query()->forOfficer($user)->where('status', 'open')->count(),
         ]);
     }
 
@@ -40,7 +40,7 @@ class OfficerQuestionController extends Controller
     {
         $user = $request->user();
         abort_unless($user->isRole('officer'), 403, __('assistant.officers_only'));
-        abort_unless($question->district === $user->district, 403, __('assistant.other_district'));
+        abort_unless(OfficerQuestion::query()->forOfficer($user)->whereKey($question->id)->exists(), 403, __('assistant.other_district'));
         $data = $request->validate(['answer' => ['required', 'string', 'min:2', 'max:2000']]);
 
         $updated = DB::transaction(function () use ($question, $user, $data) {

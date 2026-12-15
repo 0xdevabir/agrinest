@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ApiError, NET_MESSAGES, upload, uuid } from '@/lib/api'
+import { ApiError, NET_MESSAGES, upload, uuid, type ApiBody } from '@/lib/api'
 import { useApp } from '@/lib/app'
 import { compressPhoto } from '@/lib/compress'
 import { useOnline } from '@/lib/network'
@@ -48,10 +48,11 @@ export function ScanSheet({ field, onClose, onDone }: { field: Field; onClose: (
 
   useEffect(() => {
     alive.current = true
+    const previews = urls.current // the same array for the component's whole life
     return () => {
       alive.current = false
       poll.current?.abort()
-      urls.current.forEach((u) => URL.revokeObjectURL(u))
+      previews.forEach((u) => URL.revokeObjectURL(u))
     }
   }, [])
 
@@ -99,7 +100,7 @@ export function ScanSheet({ field, onClose, onDone }: { field: Field; onClose: (
     setPhase('sending')
     let result: Scan
     try {
-      const { data } = await upload(`/fields/${field.id}/scans`, scanForm(blobs, note), {
+      const { data } = await upload<ApiBody>(`/fields/${field.id}/scans`, scanForm(blobs, note), {
         idempotencyKey: key.current,
         onProgress: (sent, total) => setProgress({ sent, total }),
       })
@@ -266,7 +267,7 @@ export function ScanCard({ scan: raw, action }: { scan: Scan; action?: ReactNode
           <span>{t('AI ছবি দেখছে… সাধারণত এক মিনিটের কম লাগে।', 'The AI is checking the photos… usually under a minute.')}</span>
         </div>
       )}
-      {scan.status === 'needs_officer' && (
+      {(scan.status === 'needs_officer' || (scan.status !== 'reviewed' && ai?.unsure)) && (
         <div className="notice info">{t('AI নিশ্চিত হতে পারেনি, তাই ছবি সরাসরি কর্মকর্তার কাছে গেছে। তিনি দেখে পরামর্শ দেবেন।', 'The AI was unsure, so the photos went straight to the officer, who will advise you.')}</div>
       )}
       {ai && (

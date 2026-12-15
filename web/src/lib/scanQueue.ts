@@ -6,7 +6,7 @@
  *
  * public/sw.js reads the same database; keep DB, stores and record shape in sync with it.
  */
-import { ApiError, upload } from './api'
+import { ApiError, upload, type ApiBody } from './api'
 import { normalizeScan } from './scans'
 import type { Scan } from './types'
 
@@ -115,7 +115,7 @@ export function flushQueue(userId: number): Promise<void> {
     for (const item of items) {
       if (!navigator.onLine) break
       try {
-        const { data } = await upload(`/fields/${item.fieldId}/scans`, scanForm(item.photos, item.note), { idempotencyKey: item.key })
+        const { data } = await upload<ApiBody>(`/fields/${item.fieldId}/scans`, scanForm(item.photos, item.note), { idempotencyKey: item.key })
         await remove(item.key)
         emit({ type: 'sent', item, scan: normalizeScan(data) })
       } catch (e) {

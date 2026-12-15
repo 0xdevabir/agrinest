@@ -36,10 +36,13 @@ class AuthController extends Controller
             'phone' => ['required', 'string', Phone::rule(), 'unique:users,phone'],
             'password' => 'required|string|min:8|max:100',
             'role' => ['required', Rule::in(['farmer', 'buyer'])],
-            'buyer_type' => ['nullable', 'required_if:role,buyer', Rule::in(['broker', 'government', 'company'])],
+            // Government buyers are provisioned on the server (agrinest:provision buyer ... --buyer-type=government),
+            // so nobody can sign themselves up as a ministry and mislead farmers in the market.
+            'buyer_type' => ['nullable', 'required_if:role,buyer', Rule::in(['broker', 'company'])],
             'organization' => 'nullable|string|max:160',
             'district' => ['required', 'string', Rule::in(Districts::names())],
             'upazila' => 'nullable|string|max:80',
+            'union_name' => 'nullable|string|max:80',
             'village' => 'nullable|string|max:120',
         ], $this->messages());
 
@@ -95,7 +98,12 @@ class AuthController extends Controller
         abort_unless(config('demo.login'), 404, __('agrinest.auth.demo_off'));
         abort_unless(in_array($role, config('demo.roles'), true), 404, __('agrinest.auth.demo_missing'));
 
-        $user = User::where('is_demo', true)->where('role', $role)->orderBy('id')->first();
+        $levels = ['officer' => 'district', 'uao' => 'upazila', 'saao' => 'union'];
+        $user = User::where('is_demo', true)->where('role', isset($levels[$role]) ? 'officer' : $role)
+            ->when(isset($levels[$role]), fn ($q) => $role === 'officer'
+                ? $q->where(fn ($w) => $w->where('officer_level', 'district')->orWhereNull('officer_level'))
+                : $q->where('officer_level', $levels[$role]))
+            ->orderBy('id')->first();
         abort_unless($user, 404, __('agrinest.auth.demo_missing'));
 
         $audit->record('auth.demo_login', $user, context: ['actor' => $user]);
@@ -135,7 +143,8 @@ class AuthController extends Controller
 
     private function userOut(User $user): array
     {
-        return $user->only(['id', 'name', 'phone', 'role', 'buyer_type', 'organization', 'district', 'upazila', 'village', 'xp']) + ['is_demo' => (bool) $user->is_demo];
+        return $user->only(['id', 'name', 'phone', 'role', 'buyer_type', 'organization', 'district', 'upazila', 'union_name', 'village', 'xp'])
+            + ['is_demo' => (bool) $user->is_demo, 'officer_level' => $user->officerLevel(), 'area' => $user->officerAreaLabel()];
     }
 
     private function messages(): array
@@ -143,6 +152,7 @@ class AuthController extends Controller
         return [
             'phone.regex' => __('agrinest.phone.invalid'),
             'district.in' => __('agrinest.district.invalid'),
+            'buyer_type.in' => __('agrinest.auth.government_provisioned'),
         ];
     }
 }

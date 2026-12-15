@@ -8,7 +8,8 @@ if (dsn) {
       dsn,
       environment: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT || process.env.NODE_ENV,
       tracesSampleRate: 0,
-      sendDefaultPii: false,
+      // Bodies carry phone numbers and query strings carry photo signatures: collect none of it.
+      dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
     })
   })
 }

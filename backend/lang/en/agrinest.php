@@ -7,6 +7,7 @@ return [
         'demo_off' => 'Demo sign-in is turned off.',
         'demo_missing' => 'There is no demo account for this role.',
         'expired' => 'Your session has ended. Please sign in again.',
+        'government_provisioned' => 'Government buyer accounts are created by the ministry. Choose broker or company.',
     ],
     'phone' => [
         'invalid' => 'Enter an 11-digit Bangladeshi mobile number, like 017XXXXXXXX.',
@@ -34,5 +35,17 @@ return [
         'has_agent' => 'This farmer already works with another agent.',
         'sent' => 'Request sent. The farmer must approve it in the app.',
         'closed' => 'This request has already been answered.',
+    ],
+    'scan' => [
+        'already_reviewed' => 'This scan was already reviewed.',
+        'key_reused' => 'This upload key was already used for another piece of land.',
+    ],
+    'field' => [
+        'not_your_farmer' => 'This farmer is not assigned to you.',
+        'crop_growing' => 'This land already has a growing crop. Harvest it first.',
+        'already_harvested' => 'This crop was already harvested.',
+        'outside_bd' => 'Boundary must be at least 3 points inside Bangladesh.',
+        'self_intersects' => 'The boundary crosses itself. Please redraw it.',
+        'bad_size' => 'That land size does not look right. Please redraw it.',
     ],
 ];

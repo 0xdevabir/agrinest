@@ -67,6 +67,9 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
+      - name: Dependency audit
+        run: composer audit
+
       - name: Prepare app
         run: |
           cp .env.example .env
@@ -111,8 +114,41 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      - name: Unit tests
+        run: npm test
+
+      # Runtime packages only; high and critical advisories fail the build.
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Build
         run: npm run build
+
+  vision:
+    name: Vision service (Crop Guard model tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ml/serve/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r serve/requirements.txt pytest httpx
+
+      - name: Dependency audit
+        run: pip install pip-audit && pip-audit -r serve/requirements.txt
+
+      # The training photos are not in git, so the real-photo test skips; the rest run on the committed ONNX model.
+      - name: Tests
+        run: python -m pytest -q tests
 
   docker:
     name: Docker images (build only)
@@ -143,3 +179,12 @@ jobs:
           tags: agrinest-web:ci
           cache-from: type=gha,scope=web
           cache-to: type=gha,scope=web,mode=max
+
+      - name: Build vision image
+        uses: docker/build-push-action@v6
+        with:
+          context: ml
+          push: false
+          tags: agrinest-vision:ci
+          cache-from: type=gha,scope=vision
+          cache-to: type=gha,scope=vision,mode=max

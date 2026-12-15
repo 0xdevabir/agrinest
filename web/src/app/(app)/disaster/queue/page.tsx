@@ -190,7 +190,7 @@ function Media({ report: r }: { report: DamageReport }) {
       <div className="ds-photos">
         {urls.photos.map((u, i) => (
           <a key={u} href={u} target="_blank" rel="noreferrer">
-            {/* eslint-disable-next-line @next/next/no-img-element -- private blob, not optimisable */}
+            { }
             <img src={u} alt={t(`ক্ষতির ছবি ${num(i + 1)}`, `Damage photo ${i + 1}`)} />
           </a>
         ))}
